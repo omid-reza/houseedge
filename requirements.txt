@@ -1,0 +1,9 @@
+jupyter
+matplotlib
+seaborn
+numpy
+click
+pandas
+scipy
+torch
+huggingface_hub
