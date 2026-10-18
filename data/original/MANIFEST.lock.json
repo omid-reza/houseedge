@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "knownliebench_code",
+      "kind": "git",
+      "url": "https://github.com/franciscoliu/KnownLieBench",
+      "path": "knownliebench/repo",
+      "git_commit": "0e81e58d631539d2274095fd0aa89285c92c4134",
+      "bytes": 2975632,
+      "timestamp": "2026-10-18T23:48:49Z"
+    },
+    {
+      "id": "knownliebench_data",
+      "kind": "git",
+      "url": "https://huggingface.co/datasets/franciscoliu/KnownLieBench",
+      "path": "knownliebench/hf_dataset",
+      "git_commit": "08cf56bb3e01fcf760491e50fbd398c794a69919",
+      "bytes": 339705,
+      "lfs": "pulled",
+      "timestamp": "2026-10-18T23:48:53Z"
+    },
+    {
+      "id": "statcan_sfs_2023",
+      "kind": "url",
+      "url": "https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2023-eng.zip",
+      "path": "statcan_sfs/2023/SFS2023-eng.zip",
+      "sha256": "e79d0cc09a62bb077de76eb299e3f740d886b20d3de94cdcca3d153149c1dc42",
+      "bytes": 82710593,
+      "extracted_to": "statcan_sfs/2023/",
+      "timestamp": "2026-10-18T23:49:17Z"
+    },
+    {
+      "id": "statcan_sfs_2019",
+      "kind": "url",
+      "url": "https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2019__PUMF_E.zip",
+      "path": "statcan_sfs/2019/SFS2019__PUMF_E.zip",
+      "sha256": "4c86b75b6a1c206a1ec96bfc8f2d61f8fecb588caf6fed3f9325cbfc5b37a5f3",
+      "bytes": 54921775,
+      "extracted_to": "statcan_sfs/2019/",
+      "timestamp": "2026-10-18T23:49:30Z"
+    }
+  ]
+}

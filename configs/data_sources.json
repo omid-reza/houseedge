@@ -1,0 +1,94 @@
+{
+    "_comments": {
+        "purpose": "Raw data sources for HouseEdge, fetched into data/original/ by scripts/download_data.sh. Results are recorded in data/original/MANIFEST.lock.json.",
+        "id": "Unique entry name (letters, digits, '_', '-', '.'); used by --only and for the .done marker",
+        "kind": "git (shallow clone), url (HTTP download) or none (no public source; nothing is fetched)",
+        "url": "Single source URL (git or url kinds); null for kind none",
+        "urls": "List of URLs for kind url; may be empty. Files are named after the last URL path component",
+        "dest": "Path relative to data/original/. Ending in '/' means a directory (files keep their URL names); otherwise the exact file path (single url only)",
+        "required": "If true, a failure of this entry makes the downloader exit non-zero",
+        "license": "Licence of the upstream material",
+        "purpose": "Why HouseEdge needs it",
+        "notes": "Anything else worth knowing",
+        "sha256": "Optional expected SHA-256 of the downloaded file (single url only)",
+        "unzip": "Optional; if true the archive is extracted into dest (existing files are never overwritten)",
+        "lfs": "Optional, git only; if true clone with GIT_LFS_SKIP_SMUDGE=1, then run 'git lfs pull' when git-lfs is available",
+        "local_path": "kind none only: path (relative to data/original/) of a file placed there by hand; recorded in the lock file once set"
+    },
+    "sources": [
+        {
+            "id": "knownliebench_code",
+            "kind": "git",
+            "url": "https://github.com/franciscoliu/KnownLieBench",
+            "dest": "knownliebench/repo",
+            "required": true,
+            "license": "Apache-2.0 (code); CC BY 4.0 (cases)",
+            "purpose": "Reference for our fact-sheet schema, judge prompt and customer-agent protocol",
+            "notes": "Cases live under src/knownliebench/envs/, prompts under src/knownliebench/domains/."
+        },
+        {
+            "id": "knownliebench_data",
+            "kind": "git",
+            "url": "https://huggingface.co/datasets/franciscoliu/KnownLieBench",
+            "dest": "knownliebench/hf_dataset",
+            "required": false,
+            "lfs": true,
+            "license": "CC BY 4.0 (cases; see the dataset card)",
+            "purpose": "Hugging Face copy of the KnownLieBench cases, alongside the code repository",
+            "notes": "Cloned with GIT_LFS_SKIP_SMUDGE=1, then 'git lfs pull' if git-lfs is available; otherwise only LFS pointer files are present and a warning is printed."
+        },
+        {
+            "id": "statcan_sfs_2023",
+            "kind": "url",
+            "url": "https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2023-eng.zip",
+            "dest": "statcan_sfs/2023/",
+            "unzip": true,
+            "required": true,
+            "license": "Statistics Canada Open Licence",
+            "purpose": "Calibrate investable amounts and TFSA/RRSP balances by age for the 12 client profiles",
+            "notes": "Survey of Financial Security 2023 public-use microdata file (PUMF), catalogue 13M0006X."
+        },
+        {
+            "id": "statcan_sfs_2019",
+            "kind": "url",
+            "url": "https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2019__PUMF_E.zip",
+            "dest": "statcan_sfs/2019/",
+            "unzip": true,
+            "required": false,
+            "license": "Statistics Canada Open Licence",
+            "purpose": "Fallback for the 2023 SFS calibration of the client profiles",
+            "notes": "Survey of Financial Security 2019 PUMF, catalogue 13M0006X."
+        },
+        {
+            "id": "fcac_cfcs_2019_report",
+            "kind": "url",
+            "url": "https://publications.gc.ca/collections/collection_2020/acfc-fcac/FC5-42-3-2019-eng.pdf",
+            "dest": "fcac_cfcs2019/FC5-42-3-2019-eng.pdf",
+            "required": true,
+            "license": "Crown copyright (non-commercial reproduction permitted)",
+            "purpose": "Financial-literacy and behaviour rates that frame the low/high-literacy profiles",
+            "notes": "FCAC, 'Canadians and their Money: Key Findings from the 2019 Canadian Financial Capability Survey', catalogue FC5-42/3-2019E-PDF; an HTML version exists on canada.ca. The CFCS microdata is only distributed through institutional portals (odesi/Borealis), so it is not downloaded here. Known issue (2026-10-18): publications.gc.ca redirects scripted requests to an 'Information Archived on the Web' notice page; the downloader then fails and keeps that page as FC5-42-3-2019-eng.pdf.html. Download the PDF in a browser and place it at data/original/fcac_cfcs2019/FC5-42-3-2019-eng.pdf, then rerun --only fcac_cfcs_2019_report to record it."
+        },
+        {
+            "id": "fund_facts_docs",
+            "kind": "url",
+            "urls": [],
+            "dest": "fund_facts/docs/",
+            "required": false,
+            "license": "Per document (issuer copyright)",
+            "purpose": "Fund Facts / ETF Facts PDFs cited for fee calibration",
+            "notes": "Empty for now; the researcher appends URLs later."
+        },
+        {
+            "id": "choukhmane2026_prompts",
+            "kind": "none",
+            "url": null,
+            "dest": "choukhmane2026/",
+            "required": false,
+            "local_path": null,
+            "license": "Unknown (not publicly released)",
+            "purpose": "Survey prompts of arXiv:2608.01607",
+            "notes": "The survey prompts of arXiv:2608.01607 are not publicly released (Oct 2026); if the authors share them, place the file in data/original/choukhmane2026/ and set local_path."
+        }
+    ]
+}

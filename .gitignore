@@ -156,5 +156,12 @@ backups*
 data/**/*json
 data/**/*csv
 
+# Ignore the downloaded raw data (scripts/download_data.sh), but keep its README
+# and the lock file recording what was downloaded
+data/original/*
+!data/original/.placeholder
+!data/original/README.md
+!data/original/MANIFEST.lock.json
+
 # Ignore vscode things
 **.DS_Store
