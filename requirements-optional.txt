@@ -1,0 +1,6 @@
+# Optional HouseEdge dependencies, not installed by jobs/01_setup_env.sbatch.
+# Install by hand into $HOUSEEDGE_ENV only when wanted, from the Alliance wheelhouse:
+#   source "$HOUSEEDGE_ENV/bin/activate"
+#   pip install --no-index -r requirements-optional.txt
+vllm
+bitsandbytes

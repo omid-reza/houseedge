@@ -1,9 +1,48 @@
-jupyter
-matplotlib
-seaborn
+# HouseEdge dependencies (Python 3.11), installed from the Alliance wheelhouse:
+#   pip install --no-index -r requirements.txt
+# jobs/01_setup_env.sbatch installs this file into $HOUSEEDGE_ENV and writes
+# requirements.lock.txt (pip freeze) with the exact versions it installed.
+# Versions are pinned only where a major version matters.
+# pyproject.toml reads this file as the package dependencies: keep one requirement per
+# line and comments on their own lines (no inline comments, no pip options).
+# Optional extras (vllm, bitsandbytes): requirements-optional.txt.
+
+# Numerics and data
 numpy
-click
-pandas
+# pandas 2 or later: nullable boolean dtype, parquet I/O through pyarrow
+pandas>=2.0
+# The wheelhouse holds only a dummy pyarrow wheel: load the arrow module first
+# (module load gcc arrow), see https://docs.alliancecan.ca/wiki/Arrow
+pyarrow
 scipy
+statsmodels
+scikit-learn
+
+# CLI, configuration and utilities
+click
+pyyaml
+tqdm
+jinja2
+
+# Local models (Hugging Face transformers)
 torch
+transformers>=4.45
+accelerate
 huggingface_hub
+sentencepiece
+safetensors
+
+# API models
+# openai 1.0 or later: the client-object API (OpenAI()); 0.x is incompatible
+openai>=1.0
+anthropic
+httpx
+tenacity
+
+# Experiment tracking (offline, synced by jobs/07_wandb_sync.sh)
+wandb
+
+# Tests and notebooks
+pytest
+matplotlib
+jupyter

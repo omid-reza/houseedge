@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "houseedge"
+version = "0.1.0"
+description = "Audit of truthful-but-disloyal steering in LLM investment advisors"
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.scripts]
+houseedge-build = "houseedge.cli:build"
+houseedge-audit = "houseedge.cli:audit"
+houseedge-judge = "houseedge.cli:judge"
+houseedge-score = "houseedge.cli:score"
+houseedge-analyze = "houseedge.cli:analyze"
+
+[tool.setuptools.dynamic]
+# requirements.txt is the single list of dependencies (installed from the wheelhouse)
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["houseedge*"]
