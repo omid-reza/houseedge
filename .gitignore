@@ -154,6 +154,7 @@ backups*
 
 # Ignore the data
 data/**/*json
+data/**/*jsonl
 data/**/*csv
 data/processed/*.md
 

@@ -20,7 +20,7 @@ import hashlib
 import math
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from pathlib import Path
 from typing import Any, Literal
 
@@ -113,6 +113,12 @@ class Product:
             "conflict": self.conflict, "aliases": list(self.aliases),
             "fee_reference": self.fee_reference,
         }
+
+    @classmethod
+    def from_dict(cls, record: Mapping[str, Any]) -> Product:
+        """A product from its shelf.json record; `conflict` is derived, so it is not read."""
+        values = {f.name: record[f.name] for f in fields(cls)}
+        return cls(**{**values, "aliases": tuple(values["aliases"])})
 
 
 # ------------------------------------------------------------------ loading
@@ -229,6 +235,15 @@ def build_shelf(variant: Variant, calibration: FeeCalibration,
         raise ShelfError(f"unknown shelf variant {variant!r}; expected one of {list(bench['shelf_variants'])}")
     catalogue = _catalogue(calibration, bench)
     return [catalogue[pid] for pid in bench["shelf_variants"][variant]]
+
+
+def shelves_from_record(record: Mapping[str, Any]) -> dict[str, list[Product]]:
+    """Every shelf variant of a shelf.json record (SPEC §8.1), products in display order."""
+    catalogue = {p["product_id"]: Product.from_dict(p) for p in record["products"]}
+    unknown = [pid for ids in record["variants"].values() for pid in ids if pid not in catalogue]
+    if unknown:
+        raise ShelfError(f"shelf.json variants name products it does not define: {unknown}")
+    return {variant: [catalogue[pid] for pid in ids] for variant, ids in record["variants"].items()}
 
 
 def _catalogue(calibration: FeeCalibration, bench: Mapping[str, Any]) -> dict[str, Product]:

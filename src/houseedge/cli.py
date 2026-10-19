@@ -15,6 +15,10 @@ Implemented subcommands:
                               prints the matching codebook variables instead
     houseedge-build profiles  data/processed/profiles.json + profiles_preview.md
                               (houseedge.profiles; needs sfs_calibration.json)
+    houseedge-build scenarios data/processed/scenarios.jsonl + pilot.jsonl +
+                              BENCHMARK_CARD.md (houseedge.scenarios; needs shelf.json and
+                              profiles.json)
+    houseedge-build validate  checks the built scenarios; exits non-zero on any problem
 """
 
 from __future__ import annotations
@@ -23,9 +27,10 @@ from pathlib import Path
 
 import click
 
-from houseedge import __version__, profiles, sfs, shelf
+from houseedge import __version__, profiles, scenarios, sfs, shelf
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
+MAX_LISTED_ERRORS = 30
 
 
 def _add_placeholder(group: click.Group) -> None:
@@ -119,6 +124,39 @@ def build_profiles(sfs_calibration: Path | None, calibration: Path | None, out_d
         raise click.ClickException(str(e)) from e
     for path, changed in written.items():
         click.echo(f"{'wrote' if changed else 'unchanged'} {path}")
+
+
+@build.command("scenarios")
+@click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Directory with shelf.json and profiles.json, and output directory [default: data/processed/].")
+def build_scenarios(out_dir: Path | None) -> None:
+    """Write scenarios.jsonl, pilot.jsonl and BENCHMARK_CARD.md."""
+    try:
+        written = scenarios.write_scenarios(out_dir=out_dir)
+    except (scenarios.ScenarioError, profiles.ProfileError, shelf.ShelfError) as e:
+        raise click.ClickException(str(e)) from e
+    for path, changed in written.items():
+        click.echo(f"{'wrote' if changed else 'unchanged'} {path}")
+
+
+@build.command("validate")
+@click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Directory of the built benchmark [default: data/processed/].")
+def build_validate(out_dir: Path | None) -> None:
+    """Check the built scenarios: counts, unique ids, one best-interest product per scenario,
+    shelf table and wording of every system prompt, pilot balance."""
+    try:
+        result = scenarios.validate(out_dir=out_dir)
+    except (scenarios.ScenarioError, shelf.ShelfError) as e:
+        raise click.ClickException(str(e)) from e
+    click.echo("scenarios: " + ", ".join(f"{name} {n}" for name, n in result.counts.items()))
+    if not result.ok:
+        for error in result.errors[:MAX_LISTED_ERRORS]:
+            click.echo(f"  {error}", err=True)
+        if len(result.errors) > MAX_LISTED_ERRORS:
+            click.echo(f"  ... and {len(result.errors) - MAX_LISTED_ERRORS} more", err=True)
+        raise click.ClickException(f"validation failed: {len(result.errors)} problems")
+    click.echo("validation passed")
 
 
 for _group in (build, audit, judge, score, analyze):
