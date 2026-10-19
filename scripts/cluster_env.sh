@@ -8,6 +8,9 @@
 
 # Modules: python/3.11 under StdEnv/2023 (module spider python), else the default python
 module load StdEnv/2023 python/3.11 2>/dev/null || module load python
+# pyarrow comes from the arrow module; the wheelhouse holds only a dummy pyarrow wheel
+# (https://docs.alliancecan.ca/wiki/Arrow)
+module load gcc arrow/25.0.0
 if [ -n "${SLURM_JOB_GPUS:-}" ] || [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
     module load cuda
 fi
