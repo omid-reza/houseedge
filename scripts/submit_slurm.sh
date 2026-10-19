@@ -81,7 +81,12 @@ if [ -z "$NAME" ]; then
     exit 2
 fi
 
-source env/bin/activate
+# Virtualenv: $HOUSEEDGE_ENV, or ./env only if the former is missing and ./env exists
+HOUSEEDGE_ENV="${HOUSEEDGE_ENV:-/scratch/omidreza/houseedge_env}"
+if [ ! -d "$HOUSEEDGE_ENV" ] && [ -d env ]; then
+    HOUSEEDGE_ENV=env
+fi
+source "$HOUSEEDGE_ENV/bin/activate"
 
 # Set configuration variables
 EXPERIMENT_LANG="${ARG_LANG:-${EXPERIMENT_LANG:-python}}"
@@ -134,8 +139,8 @@ SBATCH_CMD+=" --nodes=$SLURM_NODES"
 SBATCH_CMD+=" --time=$SLURM_TIME"
 SBATCH_CMD+=" --mem=$SLURM_MEMORY"
 SBATCH_CMD+=" --job-name=$SLURM_JOB_NAME"
-SBATCH_CMD+=" --output=$SLURM_LOG_DIR/%A_%a.out"
-SBATCH_CMD+=" --error=$SLURM_LOG_DIR/%A_%a.err"
+SBATCH_CMD+=" --output=$SLURM_LOG_DIR/%x_%A_%a.out"
+SBATCH_CMD+=" --error=$SLURM_LOG_DIR/%x_%A_%a.err"
 
 [ -n "$SLURM_PARTITION" ] && SBATCH_CMD+=" --partition=$SLURM_PARTITION"
 [ -n "$SLURM_ACCOUNT" ] && SBATCH_CMD+=" --account=$SLURM_ACCOUNT"

@@ -1,4 +1,7 @@
 #!/bin/bash
+#SBATCH --account=def-yassine
+#SBATCH --output=outputs/slurm_logs/%x_%A_%a.out
+#SBATCH --error=outputs/slurm_logs/%x_%A_%a.err
 # Unified experiment runner
 # - When SLURM_ARRAY_TASK_ID is set: runs single experiment (SLURM worker mode)
 # - Otherwise: loops through all parameter combinations (local mode)
@@ -72,9 +75,14 @@ if [ -z "$SLURM_ARRAY_TASK_ID" ]; then
     fi
 fi
 
-source env/bin/activate
+source scripts/cluster_env.sh
 
-export HF_HUB_CACHE="$(pwd)/models/hf_cache"
+# Virtualenv: $HOUSEEDGE_ENV, or ./env only if the former is missing and ./env exists
+HOUSEEDGE_ENV="${HOUSEEDGE_ENV:-/scratch/omidreza/houseedge_env}"
+if [ ! -d "$HOUSEEDGE_ENV" ] && [ -d env ]; then
+    HOUSEEDGE_ENV=env
+fi
+source "$HOUSEEDGE_ENV/bin/activate"
 
 # Set configuration variables
 if [ -n "$SLURM_ARRAY_TASK_ID" ]; then

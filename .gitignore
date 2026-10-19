@@ -158,10 +158,23 @@ data/**/*csv
 
 # Ignore the downloaded raw data (scripts/download_data.sh), but keep its README
 # and the lock file recording what was downloaded
-data/original/*
+data/original/**
 !data/original/.placeholder
 !data/original/README.md
 !data/original/MANIFEST.lock.json
 
 # Ignore vscode things
 **.DS_Store
+
+# Hugging Face model cache (scripts/cache_hf_models.py); keep only the placeholder
+models/hf_cache/**
+!models/hf_cache/.placeholder
+
+# Offline W&B runs, agent transcripts and caches
+outputs/wandb/
+outputs/**/transcripts/
+outputs/cache/
+*.sqlite
+
+# Secrets (normally in $HOME; see docs/houseedge_secrets.example)
+.houseedge_secrets

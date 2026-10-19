@@ -76,7 +76,11 @@ def execute(config, name, index, lang, source):
 
     # create the command
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    venv_python = os.path.join(project_root, 'env', 'bin', 'python')
+    # venv: $HOUSEEDGE_ENV (see scripts/cluster_env.sh), else ./env, else the current python
+    venv_dir = os.environ.get('HOUSEEDGE_ENV', '/scratch/omidreza/houseedge_env')
+    venv_python = os.path.join(venv_dir, 'bin', 'python')
+    if not os.path.exists(venv_python):
+        venv_python = os.path.join(project_root, 'env', 'bin', 'python')
     python_exe = venv_python if os.path.exists(venv_python) else sys.executable
     if lang == 'python':
         command = f'{python_exe} src/{source} {args}'
