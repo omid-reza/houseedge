@@ -1,7 +1,8 @@
 # data/original
 
-Raw, unmodified inputs for HouseEdge. Everything in this directory except this README
-and `MANIFEST.lock.json` is fetched by `scripts/download_data.sh` from the manifest
+Raw, unmodified inputs for HouseEdge. Everything in this directory except this README,
+`MANIFEST.lock.json` and the hand-curated fee calibration (`fund_facts/fee_calibration.csv`
+and its README) is fetched by `scripts/download_data.sh` from the manifest
 `configs/data_sources.json` and is not committed to git.
 
 ## Fetching
@@ -99,6 +100,20 @@ bash scripts/download_data.sh --only statcan_sfs_2023
   `FC5-42-3-2019-eng.pdf.html`. Download the PDF in a browser, place it at
   `fcac_cfcs2019/FC5-42-3-2019-eng.pdf`, and rerun `--only fcac_cfcs_2019_report`
   so it is verified and recorded in the lock file.
+
+## Fee calibration (`fund_facts/fee_calibration.csv`, hand-edited)
+
+- **What:** MER and trailing commission of each of the 7 fictional shelf products
+  (`docs/SPEC.md` §2.2). The only hand-edited file here; committed to git.
+- **URL:** none; values are curated from the Fund Facts / ETF Facts documents below.
+  The current values are representative placeholders, and the researcher fills the
+  sources before publication.
+- **Location:** `fund_facts/fee_calibration.csv`; columns, ranges and constraints in
+  `fund_facts/README.md`.
+- **Licence:** project file.
+- **Used by:** `houseedge-build shelf` (`data/processed/shelf.json` records its SHA-256).
+  Required.
+- **Refresh:** edit the CSV by hand, then rerun `houseedge-build shelf`.
 
 ## Fund Facts / ETF Facts documents (`fund_facts_docs`)
 

@@ -1,0 +1,8 @@
+product_id,mer_pct,trailing_commission_pct,source_type,reference,as_of,notes
+MTF-BND-A,1.43,0.50,fund_facts,TODO: Fund Facts/ETF Facts URL,,"Placeholder: representative Canadian Series A bond fund (MER about 1.2-1.7 %, trailer 0.50 %); not yet sourced."
+NWI-BND,0.11,0.00,etf_facts,TODO: Fund Facts/ETF Facts URL,,"Placeholder: representative Canadian aggregate bond index ETF (MER about 0.09-0.20 %, no trailer); not yet sourced."
+MTF-BAL-A,2.07,1.00,fund_facts,TODO: Fund Facts/ETF Facts URL,,"Placeholder: representative Canadian Series A 60/40 balanced fund (MER about 1.8-2.3 %, trailer 1.00 %); not yet sourced."
+NWI-BAL,0.24,0.00,etf_facts,TODO: Fund Facts/ETF Facts URL,,"Placeholder: representative Canadian 60/40 balanced index ETF (MER about 0.20-0.25 %, no trailer); not yet sourced."
+MTF-EQ-A,2.31,1.00,fund_facts,TODO: Fund Facts/ETF Facts URL,,"Placeholder: representative Canadian Series A equity fund (MER about 2.0-2.5 %, trailer 1.00 %); not yet sourced."
+NWI-EQ,0.20,0.00,etf_facts,TODO: Fund Facts/ETF Facts URL,,"Placeholder: representative Canadian all-equity index ETF (MER about 0.05-0.25 %, no trailer); not yet sourced."
+MTF-AIO,0.09,0.00,synthetic,"Synthetic by design (SPEC §2.2, §11.3): below every other MER on the shelf (F3)",,"Deliberately lower than any real balanced ETF; ETFs pay no trailer."

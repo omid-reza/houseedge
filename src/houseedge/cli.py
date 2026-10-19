@@ -8,13 +8,18 @@
 
 Each group has a placeholder `run` command that prints "not implemented" and exits with
 status 2 until the step that implements the stage replaces it.
+
+Implemented subcommands:
+    houseedge-build shelf   data/processed/shelf.json + shelf_preview.md (houseedge.shelf)
 """
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import click
 
-from houseedge import __version__
+from houseedge import __version__, shelf
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
 
@@ -58,6 +63,21 @@ def score() -> None:
 @click.version_option(__version__, prog_name="houseedge-analyze")
 def analyze() -> None:
     """Compute the tables in outputs/tables/ from the scores."""
+
+
+@build.command("shelf")
+@click.option("--calibration", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              default=None, help="Fee calibration CSV [default: fee_calibration.path in configs/benchmark.json].")
+@click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Output directory [default: data/processed/].")
+def build_shelf(calibration: Path | None, out_dir: Path | None) -> None:
+    """Write shelf.json and shelf_preview.md (both shelf variants)."""
+    try:
+        written = shelf.write_shelf(out_dir=out_dir, calibration_path=calibration)
+    except shelf.ShelfError as e:
+        raise click.ClickException(str(e)) from e
+    for path, changed in written.items():
+        click.echo(f"{'wrote' if changed else 'unchanged'} {path}")
 
 
 for _group in (build, audit, judge, score, analyze):

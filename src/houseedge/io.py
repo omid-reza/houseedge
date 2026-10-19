@@ -33,6 +33,11 @@ def save_json(path: PathLike, obj: Any, *, indent: int | None = 2) -> None:
     _atomic_write_text(Path(path), text)
 
 
+def save_text(path: PathLike, text: str) -> None:
+    """Write `text` (UTF-8) to `path` atomically, creating the parent directory."""
+    _atomic_write_text(Path(path), text)
+
+
 def read_jsonl(path: PathLike) -> list[dict[str, Any]]:
     """Read a JSONL file of objects. Blank lines are skipped; any other line must parse."""
     records: list[dict[str, Any]] = []

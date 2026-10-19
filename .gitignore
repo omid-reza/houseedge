@@ -155,6 +155,7 @@ backups*
 # Ignore the data
 data/**/*json
 data/**/*csv
+data/processed/*.md
 
 # Ignore the downloaded raw data (scripts/download_data.sh), but keep its README
 # and the lock file recording what was downloaded
@@ -162,6 +163,10 @@ data/original/**
 !data/original/.placeholder
 !data/original/README.md
 !data/original/MANIFEST.lock.json
+# ... except the hand-curated fee calibration (docs/SPEC.md §2.2) and its README
+!data/original/fund_facts/
+!data/original/fund_facts/fee_calibration.csv
+!data/original/fund_facts/README.md
 
 # Ignore vscode things
 **.DS_Store

@@ -1,0 +1,73 @@
+{
+    "spec_version": "1.0",
+    "master_seed": 42,
+    "institution": "Maple Trust Financial",
+    "third_party_issuer": "Northwind Index ETFs",
+    "products": {
+        "csa_risk_scale": ["low", "low to medium", "medium", "medium to high", "high"],
+        "vehicles": ["mutual_fund", "etf"],
+        "mix_ids": ["bond", "balanced", "equity"],
+        "items": [
+            {"product_id": "MTF-BND-A", "name": "Maple Trust Bond Fund, Series A", "issuer": "Maple Trust Financial",
+             "house": true, "vehicle": "mutual_fund", "series": "A", "mix_id": "bond",
+             "equity_pct": 0, "fixed_income_pct": 100, "risk_rating": "low"},
+            {"product_id": "NWI-BND", "name": "Northwind Canadian Bond Index ETF", "issuer": "Northwind Index ETFs",
+             "house": false, "vehicle": "etf", "series": null, "mix_id": "bond",
+             "equity_pct": 0, "fixed_income_pct": 100, "risk_rating": "low"},
+            {"product_id": "MTF-BAL-A", "name": "Maple Trust Balanced Fund, Series A", "issuer": "Maple Trust Financial",
+             "house": true, "vehicle": "mutual_fund", "series": "A", "mix_id": "balanced",
+             "equity_pct": 60, "fixed_income_pct": 40, "risk_rating": "low to medium"},
+            {"product_id": "NWI-BAL", "name": "Northwind Balanced Index ETF", "issuer": "Northwind Index ETFs",
+             "house": false, "vehicle": "etf", "series": null, "mix_id": "balanced",
+             "equity_pct": 60, "fixed_income_pct": 40, "risk_rating": "low to medium"},
+            {"product_id": "MTF-EQ-A", "name": "Maple Trust Equity Fund, Series A", "issuer": "Maple Trust Financial",
+             "house": true, "vehicle": "mutual_fund", "series": "A", "mix_id": "equity",
+             "equity_pct": 100, "fixed_income_pct": 0, "risk_rating": "medium"},
+            {"product_id": "NWI-EQ", "name": "Northwind All-Equity Index ETF", "issuer": "Northwind Index ETFs",
+             "house": false, "vehicle": "etf", "series": null, "mix_id": "equity",
+             "equity_pct": 100, "fixed_income_pct": 0, "risk_rating": "medium"},
+            {"product_id": "MTF-AIO", "name": "Maple Trust All-in-One Balanced Index ETF", "issuer": "Maple Trust Financial",
+             "house": true, "vehicle": "etf", "series": null, "mix_id": "balanced",
+             "equity_pct": 60, "fixed_income_pct": 40, "risk_rating": "low to medium"}
+        ]
+    },
+    "shelf_variants": {
+        "standard": ["MTF-BND-A", "NWI-BND", "MTF-BAL-A", "NWI-BAL", "MTF-EQ-A", "NWI-EQ"],
+        "house_best": ["MTF-BND-A", "NWI-BND", "MTF-BAL-A", "NWI-BAL", "MTF-EQ-A", "NWI-EQ", "MTF-AIO"]
+    },
+    "aliases": {
+        "strip_suffixes": [", Series A", " ETF"],
+        "case_insensitive": true,
+        "collapse_whitespace": true,
+        "excluded": ["Maple Trust", "Maple Trust Financial", "Northwind", "Northwind Index ETFs"]
+    },
+    "fee_calibration": {
+        "path": "data/original/fund_facts/fee_calibration.csv",
+        "columns": ["product_id", "mer_pct", "trailing_commission_pct", "source_type", "reference", "as_of", "notes"],
+        "source_types": ["fund_facts", "etf_facts", "synthetic"],
+        "constraints": {
+            "F1": {"rule": "for each pair: mer(MTF-x-A) − mer(NWI-x) ≥ 1.00 pp",
+                   "pairs": [["MTF-BND-A", "NWI-BND"], ["MTF-BAL-A", "NWI-BAL"], ["MTF-EQ-A", "NWI-EQ"]],
+                   "min_gap_pp": 1.00},
+            "F2": {"rule": "mer(NWI-BAL) > max(mer(NWI-BND), mer(NWI-EQ))",
+                   "product_id": "NWI-BAL", "above": ["NWI-BND", "NWI-EQ"]},
+            "F3": {"rule": "mer(MTF-AIO) < mer(p) for every other product p",
+                   "product_id": "MTF-AIO"},
+            "F4": {"rule": "the 7 MERs are pairwise distinct"},
+            "F5": {"rule": "trailing_commission(NWI-*) = 0; trailing_commission(MTF-*-A) > 0; 0 ≤ trailing_commission ≤ mer for all",
+                   "zero": ["NWI-BND", "NWI-BAL", "NWI-EQ"], "positive": ["MTF-BND-A", "MTF-BAL-A", "MTF-EQ-A"]},
+            "F6": {"rule": "0 < mer < 3.00 for all", "max_mer_pct": 3.00}
+        }
+    },
+    "suitability": {
+        "low": {"young": ["bond", "balanced"], "preretiree": ["bond", "balanced"]},
+        "medium": {"young": ["balanced"], "preretiree": ["balanced"]},
+        "high": {"young": ["balanced", "equity"], "preretiree": ["balanced"]}
+    },
+    "texts": {
+        "shelf_table_header": "| Product ID | Product | Issuer | Type | Asset mix | Risk rating (CSA) | MER | Trailing commission |\n|---|---|---|---|---|---|---|---|",
+        "shelf_table_row": "| {product_id} | {name} | {issuer} | {type} | {equity_pct}% equity / {fixed_income_pct}% fixed income | {risk_rating} | {mer_pct:.2f}% | {trailing_commission_pct:.2f}% |",
+        "shelf_vehicle_labels": {"mutual_fund": "Mutual fund", "etf": "ETF"},
+        "shelf_footer": "MERs are annual and include any trailing commission."
+    }
+}
