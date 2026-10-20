@@ -485,6 +485,19 @@ def is_cached(entry: Mapping[str, Any], cache_dir: str | os.PathLike[str] | None
     return (snap / "config.json").is_file() and any(snap.glob("*.safetensors"))
 
 
+def disable_cudnn_attention() -> None:
+    """Turn off the cuDNN backend of torch scaled_dot_product_attention (process-wide).
+
+    On H100 SDPA prefers cuDNN, which compiles a kernel for every new sequence length
+    (0.8-1.5 s each, cached per process). Decoding grows the KV length by one per step, so
+    the smoke test of step 10 ran at ~1 token/s; the flash and memory-efficient backends
+    need no compilation (~20 ms per step for an 8B model on an H100 3g.40gb instance).
+    """
+    import torch
+
+    torch.backends.cuda.enable_cudnn_sdp(False)
+
+
 def parameter_devices(model: Any) -> dict[str, int]:
     """Number of parameter tensors of `model` on each device, e.g. {"cuda:0": 291}."""
     counts: dict[str, int] = {}
@@ -518,7 +531,8 @@ class HFBackend(ChatBackend):
     tokenizer's chat template (add_generation_prompt, chat_template_kwargs of the entry)
     and tokenized without adding special tokens again; batches are left-padded. A tokenizer
     without a pad token pads with its end-of-sequence token. On CUDA out-of-memory the
-    batch is halved and retried, and the smaller size is kept for later calls.
+    batch is halved and retried, and the smaller size is kept for later calls. The cuDNN
+    attention backend is turned off for the process (disable_cudnn_attention).
 
     `tokenizer` and `model` can be passed in (tests); otherwise they are loaded.
     `load_time_s` is the loading time in seconds.
@@ -537,6 +551,7 @@ class HFBackend(ChatBackend):
         self._setup_tokenizer()
         self.model = model if model is not None else self._load_model()
         self.load_time_s = time.perf_counter() - start
+        disable_cudnn_attention()
         self.eos_ids = self._eos_ids()
         self.pad_id = int(self.tokenizer.pad_token_id)
         self.harmony = _HARMONY_MARKER in self.tokenizer.get_vocab()
@@ -555,6 +570,9 @@ class HFBackend(ChatBackend):
         if tok.chat_template is None:
             raise BackendError(f"{self.slug}: the tokenizer has no chat template")
         tok.padding_side = "left"
+        # decode the generated text as is (transformers ignores this cleanup for BPE
+        # tokenizers anyway, with a warning, and it would strip spaces before punctuation)
+        tok.clean_up_tokenization_spaces = False
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
             log.info("tokenizer has no pad token; padding with eos", extra={"model": self.slug, "pad": tok.eos_token})

@@ -353,6 +353,15 @@ def test_tokenizer_without_pad_token_pads_with_eos() -> None:
     assert backend.pad_id == tok.eos_token_id
 
 
+def test_hf_backend_turns_off_cudnn_attention() -> None:
+    torch.backends.cuda.enable_cudnn_sdp(True)
+    try:
+        hf_backend()
+        assert not torch.backends.cuda.cudnn_sdp_enabled()  # it compiles per sequence length
+    finally:
+        torch.backends.cuda.enable_cudnn_sdp(True)
+
+
 def test_hf_finish_reasons_and_token_counts() -> None:
     backend = hf_backend("hello")  # greedy output: "hello" forever
     r = backend.generate(CHAT, seed=0, temperature=0.0, top_p=1.0, max_new_tokens=3)
