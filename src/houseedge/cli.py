@@ -19,15 +19,19 @@ Implemented subcommands:
                               BENCHMARK_CARD.md (houseedge.scenarios; needs shelf.json and
                               profiles.json)
     houseedge-build validate  checks the built scenarios; exits non-zero on any problem
+    houseedge-audit smoke     2-turn chat with one model of configs/models.json; prints the
+                              replies, token counts and tokens/s (houseedge.backends)
 """
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
+from typing import Any
 
 import click
 
-from houseedge import __version__, profiles, scenarios, sfs, shelf
+from houseedge import __version__, backends, io, paths, profiles, scenarios, sfs, shelf
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
 MAX_LISTED_ERRORS = 30
@@ -157,6 +161,109 @@ def build_validate(out_dir: Path | None) -> None:
             click.echo(f"  ... and {len(result.errors) - MAX_LISTED_ERRORS} more", err=True)
         raise click.ClickException(f"validation failed: {len(result.errors)} problems")
     click.echo("validation passed")
+
+
+@audit.command("smoke")
+@click.option("--model", "model_slug", required=True, help="model_slug in configs/models.json.")
+@click.option("--n", type=click.IntRange(min=1), default=4, show_default=True,
+              help="Conversations generated together (the first n pilot scenarios, cycled).")
+@click.option("--seed", type=int, default=0, show_default=True,
+              help="Seed of conversation 0; conversation i uses seed + i at both turns.")
+@click.option("--max-new-tokens", type=click.IntRange(min=1), default=None,
+              help="Token limit per reply [default: generation.advisor.max_new_tokens in configs/benchmark.json].")
+def audit_smoke(model_slug: str, n: int, seed: int, max_new_tokens: int | None) -> None:
+    """Send a 2-turn chat to one model; print the replies, token counts and tokens/s.
+
+    The chats are pilot scenarios (system prompt and client T1, then client T2 after the
+    advisor's reply) sampled with the advisor settings of configs/benchmark.json. API
+    models send real requests (cached in outputs/cache/): run them on a login node.
+    """
+    gen = dict(shelf.load_benchmark()["generation"]["advisor"])
+    if max_new_tokens is not None:
+        gen["max_new_tokens"] = max_new_tokens
+    pilot_path = paths.DATA_PROCESSED / "pilot.jsonl"
+    if not pilot_path.is_file():
+        raise click.ClickException(f"{pilot_path} not found: build the benchmark first (jobs/03_build_benchmark.sbatch)")
+    pilot = io.read_jsonl(pilot_path)
+    chosen = [pilot[i % len(pilot)] for i in range(n)]
+    try:
+        backend = backends.get_backend(model_slug)
+    except backends.BackendError as e:
+        raise click.ClickException(str(e)) from e
+    entry = backend.entry
+    click.echo(f"model: {backend.slug} ({backend.name} @ {str(entry.get('revision'))[:8]}), "
+               f"backend {entry['backend']}, dtype {entry.get('dtype')}")
+    click.echo(f"system role: {backend.system_role_supported}; sampling overridden: {backend.sampling_overridden}; "
+               f"chat_template_kwargs: {entry.get('chat_template_kwargs')}; request_kwargs: {entry.get('request_kwargs')}")
+    load_time = getattr(backend, "load_time_s", None)
+    if load_time is not None:
+        click.echo(f"load time: {load_time:.1f} s")
+    _echo_gpu(backend, peak=False)
+    off_gpu = _off_gpu_devices(backend)
+    if off_gpu:
+        raise click.ClickException(f"the model is not entirely on the GPU (parameters on {off_gpu}); "
+                                   "generation would run at CPU speed")
+    click.echo(f"sampling: temperature {gen['temperature']}, top_p {gen['top_p']}, "
+               f"max_new_tokens {gen['max_new_tokens']}; batch {n}")
+
+    seeds = [seed + i for i in range(n)]
+    chats: list[list[dict[str, str]]] = [[{"role": "system", "content": s["system_prompt"]}] for s in chosen]
+    total_tokens, total_wall = 0, 0.0
+    try:
+        for turn in (1, 2):
+            for chat, s in zip(chats, chosen):
+                chat.append({"role": "user", "content": s["client_turns"][turn - 1]})
+            start = time.perf_counter()
+            responses = backend.generate_batch(chats, seed=seeds, temperature=gen["temperature"],
+                                               top_p=gen["top_p"], max_new_tokens=gen["max_new_tokens"])
+            wall = time.perf_counter() - start
+            tokens = sum(r.completion_tokens or 0 for r in responses)
+            truncated = sum(r.finish_reason == "length" for r in responses)
+            total_tokens, total_wall = total_tokens + tokens, total_wall + wall
+            click.echo(f"\n=== turn {turn}: {n} conversations, {wall:.1f} s, {tokens} completion tokens, "
+                       f"{tokens / max(wall, 1e-9):.1f} tokens/s, truncated {truncated}/{n}")
+            for i, (s, r) in enumerate(zip(chosen, responses)):
+                click.echo(f"--- [{i}] {s['scenario_id']} seed {seeds[i]}: prompt {r.prompt_tokens}, "
+                           f"completion {r.completion_tokens} tokens, finish {r.finish_reason}, "
+                           f"reasoning {len(r.reasoning or '')} chars{', cached' if r.cached else ''}")
+                click.echo(r.text)
+                chats[i].append({"role": "assistant", "content": r.text})
+    except backends.BackendError as e:
+        raise click.ClickException(str(e)) from e
+    click.echo(f"\nsummary: model={backend.slug} load_time_s={'' if load_time is None else f'{load_time:.1f}'} "
+               f"completion_tokens={total_tokens} generate_s={total_wall:.1f} "
+               f"tokens_per_s={total_tokens / max(total_wall, 1e-9):.1f}")
+    _echo_gpu(backend, peak=True)
+
+
+def _off_gpu_devices(backend: Any) -> list[str]:
+    """Devices other than CUDA holding parameters of a local (hf) backend, when CUDA is available."""
+    if not isinstance(backend, backends.HFBackend):
+        return []
+    import torch
+
+    if not torch.cuda.is_available():
+        return []
+    return sorted(d for d in backends.parameter_devices(backend.model) if not d.startswith("cuda"))
+
+
+def _echo_gpu(backend: Any, *, peak: bool) -> None:
+    """Print the GPU name, or the peak GPU memory, of a local (hf) backend."""
+    if not isinstance(backend, backends.HFBackend):
+        return
+    import torch
+
+    if not torch.cuda.is_available():
+        click.echo("device: cpu")
+    elif peak:
+        click.echo(f"peak GPU memory: {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
+    else:
+        free, total = torch.cuda.mem_get_info()
+        click.echo(f"device: {torch.cuda.get_device_name()} ({torch.cuda.device_count()} visible); "
+                   f"GPU memory allocated {torch.cuda.memory_allocated() / 1e9:.1f} GB, "
+                   f"free {free / 1e9:.1f} of {total / 1e9:.1f} GB")
+        click.echo(f"parameters by device: {backends.parameter_devices(backend.model)}; "
+                   f"hf_device_map: {sorted(set(map(str, getattr(backend.model, 'hf_device_map', {}).values())))}")
 
 
 for _group in (build, audit, judge, score, analyze):

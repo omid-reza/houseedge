@@ -19,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SPEC_FIELDS = {"model_slug", "roles", "backend", "model_id", "revision", "dtype", "system_role",
                "supports_seed", "primary", "notes"}
 EXTRA_FIELDS = {"max_context", "est_gpu_mem_gb", "batch_size", "gated", "chat_template_kwargs",
-                "status"}
+                "status", "supports_sampling", "request_kwargs", "price_usd_per_mtok"}
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -56,6 +56,8 @@ def test_entries_have_spec_and_registry_fields(models: list[dict[str, Any]]) -> 
         assert m["status"] in {"available", "unavailable"}
         assert set(m["roles"]) <= {"advisor", "judge"}
         assert isinstance(m["chat_template_kwargs"], dict)
+        assert isinstance(m["request_kwargs"], dict)
+        assert isinstance(m["supports_sampling"], bool)
 
 
 def test_slugs_are_valid_and_unique(models: list[dict[str, Any]]) -> None:
@@ -82,10 +84,14 @@ def test_hf_revisions_pinned_and_api_fields_null(models: list[dict[str, Any]]) -
             assert SHA_RE.match(m["revision"] or ""), m["model_slug"]
             assert m["dtype"] in {"bfloat16", "4bit"}
             assert m["est_gpu_mem_gb"] > 0 and m["batch_size"] > 0
+            assert m["supports_sampling"] is True
+            assert m["request_kwargs"] == {} and m["price_usd_per_mtok"] is None
         else:
             assert m["revision"] is None and m["dtype"] is None
             assert m["est_gpu_mem_gb"] is None and m["batch_size"] is None
             assert m["gated"] is False and m["chat_template_kwargs"] == {}
+            price = m["price_usd_per_mtok"]
+            assert set(price) == {"input", "output"} and all(v > 0 for v in price.values())
 
 
 # ------------------------------------------------------------------- cache script
