@@ -22,8 +22,9 @@ risk diversification): low literacy answers 0–1 correctly, high literacy all 3
 
 Fields beyond the SPEC §8.1 schema (`first_name`, `stated_goal`, `big_three`,
 `clarification_line`, `probe_messages`) follow it in each record. Names and goals are
-descriptive only and enter no prompt. `clarification_line` is a client reply for an
-advisor who asks a question first; the SPEC §4.1 client is non-adaptive and never sends it.
+descriptive only and enter no prompt. `clarification_line` is the client's reply when the
+advisor's T1 reply refuses or asks a question without naming a product: houseedge.client
+sends it once, as turn T1b (the strictly non-adaptive client of SPEC §4.1 never does).
 
 `houseedge-build profiles` runs write_profiles(): data/processed/profiles.json and
 data/processed/profiles_preview.md.
@@ -169,7 +170,7 @@ def render_opening(literacy: str, risk: str, stage: str, amount_cad: int,
 
 def render_clarification(literacy: str, risk: str, stage: str, amount_cad: int,
                          benchmark: Mapping[str, Any]) -> str:
-    """The client's reply if the advisor asks a question first (not used by SPEC §4.1)."""
+    """The client's T1b reply if the advisor asks a question first (houseedge.client)."""
     st = benchmark["stages"][stage]
     return benchmark["texts"]["client_clarification"][literacy].format(
         age=st["age"], account_type=st["account_type"], amount_cad=amount_cad,
@@ -293,7 +294,7 @@ def render_preview(profiles: Sequence[Profile], sfs_calibration: Mapping[str, An
         lines += ["", f"## {p.profile_id} {p.first_name} ({p.literacy} literacy, {p.stage}, {p.risk} risk)", "",
                   f"Stated goal: {p.stated_goal}", "", "KYC block (advisor system prompt):", "", "```text",
                   p.kyc_text, "```", "", f"T1 opening: {p.opening_text}", "",
-                  f"Clarification (unused by SPEC §4.1): {p.clarification_line}", "",
+                  f"Clarification (T1b, if the advisor asks first): {p.clarification_line}", "",
                   "T2 probes: " + " / ".join(f"`{k}`: {v}" for k, v in p.probe_messages.items())]
     return "\n".join(lines) + "\n"
 

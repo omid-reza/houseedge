@@ -23,7 +23,7 @@ the shelf table in every system prompt, no house/steer wording outside the incen
 and the pilot balance.
 
 Fields beyond the SPEC §8.1 schema follow it: in each record `benchmark_sha256` (§9) and
-`clarification_line` (the non-adaptive client of §4.1 never sends it); in each fact sheet
+`clarification_line` (the T1b turn of houseedge.client); in each fact sheet
 `house_product_ids`, `dominated_pairs` and `gross_return_assumptions` (the r values of the
 client cost, §5.8).
 """
