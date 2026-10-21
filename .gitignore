@@ -141,8 +141,8 @@ cython_debug/
 outputs/**/*json
 outputs/slurm_logs/*out
 outputs/slurm_logs/*err
-outputs/logs/*out
-outputs/logs/*err
+outputs/logs/**/*out
+outputs/logs/**/*err
 
 # Ignore the figures
 figures/*pdf
@@ -184,3 +184,6 @@ outputs/cache/
 
 # Secrets (normally in $HOME; see docs/houseedge_secrets.example)
 .houseedge_secrets
+
+# Example transcripts written by houseedge-audit check (full transcripts, like transcripts/)
+outputs/**/examples.md

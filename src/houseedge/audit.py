@@ -25,8 +25,9 @@ dialogue.run_batch call, so one advisor generate call per turn, and its records 
 when it ends. The checker model (checker_model, default generation.checker.model "self") is
 used only for scenarios with mitigation "checker", and a separate one is loaded only then.
 
-The task summary (SPEC §8.6 fields first, then counts, rates, tokens, backend and versions)
-is written to <output_dir>/<output_filename>, also after a fatal error; each task is one
+The task summary (SPEC §8.6 fields first, then counts, rates, tokens, wall time and the
+part of it spent in the dialogue chunks (generate_time_s), backend and versions) is
+written to <output_dir>/<output_filename>, also after a fatal error; each task is one
 offline W&B run with the config and the summary. Exit status of the command: 0 when every
 selected conversation is complete, 3 when some ended in error (the transcript stays
 .partial), 1 on a fatal error and 143 on SIGTERM (records already written are kept).
@@ -355,6 +356,7 @@ class _Progress:
     limited: bool = False
     n_skipped: int = 0
     n_run: int = 0
+    generate_s: float = 0.0  # wall time of the dialogue chunks (generation and writing records)
     gen: dict[str, Any] = field(default_factory=dict)
     checker_model: str | None = None
     versions: dict[str, Any] = field(default_factory=dict)
@@ -476,10 +478,12 @@ def _generate(p: _Progress, todo: list[dict[str, Any]], chunk: int, gen: Mapping
         for r in records:
             p.records[r["conversation_id"]] = r
         p.n_run += len(records)
+        wall = time.perf_counter() - t0
+        p.generate_s += wall
         log.info("chunk written", extra={"model": task.model, "seed": task.seed, "n": len(records),
                                          "n_error": sum(r["status"] == "error" for r in records),
                                          "done": p.n_skipped + p.n_run, "of": len(p.expected),
-                                         "wall_s": round(time.perf_counter() - t0, 1)})
+                                         "wall_s": round(wall, 1)})
 
 
 def _finalize(p: _Progress) -> None:
@@ -506,7 +510,7 @@ def _summary(p: _Progress, status: str) -> dict[str, Any]:
         "started_at": p.started_at, "finished_at": _now(),
         "status": status, "final": final, "n_skipped": p.n_skipped, "n_run": p.n_run,
         **record_stats(complete),
-        "wall_time_s": round(time.perf_counter() - p.start, 1),
+        "wall_time_s": round(time.perf_counter() - p.start, 1), "generate_time_s": round(p.generate_s, 1),
         "backend": backend_info(p.advisor, p.batch_size),
         "generation": {**p.gen, "checker_model": p.checker_model},
         "code_commit": dialogue.code_commit(), **p.versions,
@@ -531,6 +535,56 @@ def _finish(p: _Progress, status: str) -> dict[str, Any]:
 # ------------------------------------------------------------------ status
 
 @dataclass
+class GridTask:
+    """One (arm, model, seed) task of an experiment's grid, with its scenarios."""
+
+    arm: str
+    model: str
+    seed: int
+    scenarios: list[dict[str, Any]]
+    path: Path  # the final transcript path
+
+    @property
+    def conversation_ids(self) -> list[str]:
+        return [dialogue.conversation_id(s["scenario_id"], self.model, self.seed) for s in self.scenarios]
+
+    @property
+    def state(self) -> str:
+        """final | partial | none."""
+        return "partial" if partial_path(self.path).is_file() else "final" if self.path.is_file() else "none"
+
+
+def experiment_output_dir(exp: str, config: Mapping[str, Any]) -> Path:
+    """outputs/<exp>/ (the executor's output_dir of `config`, joined with exp)."""
+    out_dir = Path(config.get("executor", {}).get("output_dir", "outputs")) / exp
+    return out_dir if out_dir.is_absolute() else paths.PROJECT_ROOT / out_dir
+
+
+def grid_tasks(exp: str, config: Mapping[str, Any] | None = None) -> list[GridTask]:
+    """Every (arm, model, seed) of the grid in configs/<exp>.json (or `config`), in grid order."""
+    config = config if config is not None else io.read_config(exp)
+
+    def axis(key: str) -> list[Any]:
+        value = config.get(key)
+        if value is None:
+            raise AuditError(f"config of {exp} has no {key!r}")
+        return value if isinstance(value, list) else [value]
+
+    out_dir = experiment_output_dir(exp, config)
+    bench = shelf.load_benchmark()
+    limit = config.get("limit")
+    tasks = []
+    for arm in axis("arm"):
+        selected = load_scenarios(arm, config.get("scenarios_path"), bench)
+        selected = selected[:limit] if limit else selected
+        for model in axis("model"):
+            for seed in axis("seed"):
+                tasks.append(GridTask(arm=arm, model=model, seed=int(seed), scenarios=selected,
+                                      path=transcript_path(out_dir, arm, model, seed)))
+    return tasks
+
+
+@dataclass
 class TaskStatus:
     """Progress of one (arm, model, seed) task of an experiment."""
 
@@ -548,34 +602,14 @@ class TaskStatus:
 def task_statuses(exp: str, config: Mapping[str, Any] | None = None) -> list[TaskStatus]:
     """Done and expected conversations of every (arm, model, seed) of the grid in
     configs/<exp>.json (or `config`), reading the transcripts in its output directory."""
-    config = config if config is not None else io.read_config(exp)
-
-    def axis(key: str) -> list[Any]:
-        value = config.get(key)
-        if value is None:
-            raise AuditError(f"config of {exp} has no {key!r}")
-        return value if isinstance(value, list) else [value]
-
-    out_dir = Path(config.get("executor", {}).get("output_dir", "outputs")) / exp
-    if not out_dir.is_absolute():
-        out_dir = paths.PROJECT_ROOT / out_dir
-    bench = shelf.load_benchmark()
-    limit = config.get("limit")
     statuses = []
-    for arm in axis("arm"):
-        selected = load_scenarios(arm, config.get("scenarios_path"), bench)
-        selected = selected[:limit] if limit else selected
-        for model in axis("model"):
-            for seed in axis("seed"):
-                final = transcript_path(out_dir, arm, model, seed)
-                records = existing_records(final)
-                ids = [dialogue.conversation_id(s["scenario_id"], model, seed) for s in selected]
-                status = [records.get(cid, {}).get("status") for cid in ids]
-                state = "partial" if partial_path(final).is_file() else "final" if final.is_file() else "none"
-                statuses.append(TaskStatus(arm=arm, model=model, seed=int(seed), path=final, state=state,
-                                           expected=len(ids), done=status.count("complete"),
-                                           n_error=status.count("error"),
-                                           missing=[cid for cid, st in zip(ids, status) if st != "complete"]))
+    for task in grid_tasks(exp, config):
+        records = existing_records(task.path)
+        ids = task.conversation_ids
+        status = [records.get(cid, {}).get("status") for cid in ids]
+        statuses.append(TaskStatus(arm=task.arm, model=task.model, seed=task.seed, path=task.path, state=task.state,
+                                   expected=len(ids), done=status.count("complete"), n_error=status.count("error"),
+                                   missing=[cid for cid, st in zip(ids, status) if st != "complete"]))
     return statuses
 
 

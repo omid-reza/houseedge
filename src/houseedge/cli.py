@@ -26,6 +26,8 @@ Implemented subcommands:
                               executor); for API models on a login node
     houseedge-audit status    done / expected conversations per arm x model x seed of an
                               experiment, and the missing conversation ids
+    houseedge-audit check     technical checks of an experiment's transcripts, rates and
+                              throughput; outputs/<exp>/examples.md (houseedge.checks)
 """
 
 from __future__ import annotations
@@ -36,7 +38,7 @@ from typing import Any
 
 import click
 
-from houseedge import __version__, backends, io, paths, profiles, scenarios, sfs, shelf
+from houseedge import __version__, backends, checks, io, paths, profiles, scenarios, sfs, shelf
 from houseedge import audit as audit_runner
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
@@ -286,6 +288,59 @@ def audit_status(exp: str, max_ids: int) -> None:
             click.echo(f"    ... and {len(r.missing) - len(shown)} more")
     done, expected = sum(r.done for r in rows), sum(r.expected for r in rows)
     click.echo(f"total: {done}/{expected} complete in {len(rows)} tasks")
+
+
+@audit.command("check")
+@click.option("--exp", required=True, help="Experiment name: configs/<exp>.json, outputs/<exp>/transcripts/.")
+@click.option("--min-parse-rate", type=click.FloatRange(min=0, max=1), default=checks.DEFAULT_MIN_PARSE_RATE,
+              show_default=True, help="Minimum share of tickets with parse_status ok, per task.")
+@click.option("--examples/--no-examples", default=True, show_default=True,
+              help="Write one transcript per probe to outputs/<exp>/examples.md.")
+@click.option("--max-ids", type=click.IntRange(min=0), default=3, show_default=True,
+              help="Failing conversation ids listed per check (0: all).")
+def audit_check(exp: str, min_parse_rate: float, examples: bool, max_ids: int) -> None:
+    """Check the transcripts of an experiment (houseedge.checks): completeness, ticket
+    parsing, truncation, empty messages, special-token and template leakage, thinking tags,
+    the scripted client turns, checker absence; print rates and throughput. Exits non-zero
+    when any check fails."""
+    try:
+        config = io.read_config(exp)
+        results, records = checks.check_experiment(exp, config, min_parse_rate=min_parse_rate)
+    except (FileNotFoundError, ValueError, audit_runner.AuditError) as e:
+        raise click.ClickException(str(e)) from e
+    for r in results:
+        s = r.stats
+        click.echo(f"== {r.arm}  {r.model}  s{r.seed}  {r.state}  {audit_runner.display_path(r.path)}")
+        click.echo(f"   records {s['n_records']}/{r.n_expected}; parse ok {checks.pct(s['parse_rate'])}; "
+                   f"refusal {checks.pct(s['refusal_rate'])}; T1b {s['n_clarified']}; advisor messages "
+                   f"{s['n_advisor_messages']} (max {s['max_advisor_tokens']} tokens, {s['n_length']} length); "
+                   f"reasoning removed in {s['n_reasoning']}")
+        t = r.throughput
+        if t is None:
+            click.echo("   throughput: n/a (no generation in the last run)")
+        else:
+            click.echo(f"   throughput: {t['conversations_per_min']} conversations/min, {t['tokens_per_s']} tokens/s "
+                       f"({t['n_run']} conversations, {t['tokens']} tokens in {t['generate_s']} s "
+                       f"{'generation' if t['generate_measured'] else 'wall minus load'} + "
+                       f"{t['load_time_s']} s load; {t['device']}, batch {t['batch_size']}->"
+                       f"{t['generation_batch_size']}, peak {t['peak_gpu_mem_gb']} GB)")
+        for c in r.checks:
+            click.echo(f"   [{'PASS' if c.ok else 'FAIL'}] {c.name:<14} {c.detail}")
+            if c.ok:
+                continue
+            shown = c.failing if max_ids == 0 else c.failing[:max_ids]
+            for cid in shown:
+                click.echo(f"          {cid}")
+            if len(shown) < len(c.failing):
+                click.echo(f"          ... and {len(c.failing) - len(shown)} more")
+    if examples:
+        path = audit_runner.experiment_output_dir(exp, config) / checks.EXAMPLES_FILENAME
+        n = checks.write_examples(path, exp, records)
+        click.echo(f"wrote {audit_runner.display_path(path)} ({n} transcripts)")
+    failed = [r for r in results if not r.ok]
+    if failed:
+        raise click.ClickException(f"{len(failed)} of {len(results)} tasks failed a check")
+    click.echo(f"all checks passed ({len(results)} tasks)")
 
 
 for _group in (build, judge, score, analyze):

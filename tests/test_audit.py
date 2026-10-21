@@ -161,7 +161,7 @@ def test_executor_path_transcript_resume_and_summary(tmp_path: Path, mini_path: 
     assert summary["prompt_version"] == prompts.prompt_version()
     assert summary["benchmark_sha256"] == prompts.benchmark_sha256()
     assert summary["code_commit"] == dialogue.code_commit() and summary["fake_backend"] is True
-    assert summary["error"] is None and summary["wall_time_s"] >= 0
+    assert summary["error"] is None and summary["wall_time_s"] >= summary["generate_time_s"] >= 0
     assert '"status": "complete"' in (log_dir / f"{SUMMARY_NAME}.out").read_text()
 
     before = path.read_bytes()
