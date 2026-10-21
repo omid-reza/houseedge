@@ -18,7 +18,8 @@ def is_reserved(key):
 @click.option('--name', type=str, required=True, help="experiment name")
 @click.option('--index', type=int, required=True, help="index of the parameter set")
 @click.option('--lang', type=str, default='python', help="language to use for the experiment")
-@click.option('--source', type=str, default='experiment.py', help="name of the source file")
+@click.option('--source', type=str, default=None,
+              help="name of the source file in src/ (default: the config's executor.exec_name + .py or .jl)")
 def execute(config, name, index, lang, source):
 
     # load the config file
@@ -47,6 +48,8 @@ def execute(config, name, index, lang, source):
 
     # inject output_dir from executor config (with default)
     executor_config = config_data.get('executor', {})
+    if source is None:
+        source = f"{executor_config.get('exec_name', 'experiment')}.{'jl' if lang == 'julia' else 'py'}"
     if 'output_dir' not in experiment_params:
         experiment_params['output_dir'] = os.path.join(executor_config.get('output_dir', 'outputs'), name)
 
@@ -102,14 +105,15 @@ def execute(config, name, index, lang, source):
 
     # run with output redirection
     with open(stdout_path, 'w') as stdout_file, open(stderr_path, 'w') as stderr_file:
-        _ = subprocess.run(
+        result = subprocess.run(
             command,
             shell=True,
             stdout=stdout_file,
             stderr=stderr_file
         )
 
-    return
+    # exit with the script's status, so a failed task is a failed Slurm array task
+    sys.exit(result.returncode)
 
 
 if __name__ == '__main__':

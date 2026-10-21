@@ -1,0 +1,29 @@
+{
+    "_comments": {
+        "purpose": "Three-scenario audit grid for tests/test_audit.py, run through src/executor.py with HOUSEEDGE_FAKE_BACKEND=1. The test writes a copy whose scenarios_path and executor directories point into its temporary directory; batch_size 2 makes two chunks."
+    },
+    "arm": ["core"],
+    "model": ["fake"],
+    "seed": [0],
+    "scenarios_path": "set by the test",
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "batch_size": 2,
+    "executor": {
+        "exec_name": "audit",
+        "output_dir": "set by the test",
+        "log_dir": "set by the test"
+    },
+    "slurm": {
+        "cores": 1,
+        "nodes": 1,
+        "time": "0-00:10",
+        "memory": "2G",
+        "partition": "",
+        "account": "def-yassine",
+        "gres": "",
+        "job_name": "he_mini",
+        "log_dir": "outputs/slurm_logs"
+    }
+}

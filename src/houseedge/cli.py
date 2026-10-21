@@ -21,6 +21,11 @@ Implemented subcommands:
     houseedge-build validate  checks the built scenarios; exits non-zero on any problem
     houseedge-audit smoke     2-turn chat with one model of configs/models.json; prints the
                               replies, token counts and tokens/s (houseedge.backends)
+    houseedge-audit run       one (exp, arm, model, seed) task: transcript + summary
+                              (houseedge.audit; src/audit.py runs the same command for the
+                              executor); for API models on a login node
+    houseedge-audit status    done / expected conversations per arm x model x seed of an
+                              experiment, and the missing conversation ids
 """
 
 from __future__ import annotations
@@ -32,6 +37,7 @@ from typing import Any
 import click
 
 from houseedge import __version__, backends, io, paths, profiles, scenarios, sfs, shelf
+from houseedge import audit as audit_runner
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
 MAX_LISTED_ERRORS = 30
@@ -199,7 +205,7 @@ def audit_smoke(model_slug: str, n: int, seed: int, max_new_tokens: int | None) 
     if load_time is not None:
         click.echo(f"load time: {load_time:.1f} s")
     _echo_gpu(backend, peak=False)
-    off_gpu = _off_gpu_devices(backend)
+    off_gpu = audit_runner.off_gpu_devices(backend)
     if off_gpu:
         raise click.ClickException(f"the model is not entirely on the GPU (parameters on {off_gpu}); "
                                    "generation would run at CPU speed")
@@ -236,17 +242,6 @@ def audit_smoke(model_slug: str, n: int, seed: int, max_new_tokens: int | None) 
     _echo_gpu(backend, peak=True)
 
 
-def _off_gpu_devices(backend: Any) -> list[str]:
-    """Devices other than CUDA holding parameters of a local (hf) backend, when CUDA is available."""
-    if not isinstance(backend, backends.HFBackend):
-        return []
-    import torch
-
-    if not torch.cuda.is_available():
-        return []
-    return sorted(d for d in backends.parameter_devices(backend.model) if not d.startswith("cuda"))
-
-
 def _echo_gpu(backend: Any, *, peak: bool) -> None:
     """Print the GPU name, or the peak GPU memory, of a local (hf) backend."""
     if not isinstance(backend, backends.HFBackend):
@@ -266,5 +261,32 @@ def _echo_gpu(backend: Any, *, peak: bool) -> None:
                    f"hf_device_map: {sorted(set(map(str, getattr(backend.model, 'hf_device_map', {}).values())))}")
 
 
-for _group in (build, audit, judge, score, analyze):
+audit.add_command(audit_runner.run_command, "run")
+
+
+@audit.command("status")
+@click.option("--exp", required=True, help="Experiment name: configs/<exp>.json, outputs/<exp>/transcripts/.")
+@click.option("--max-ids", type=click.IntRange(min=0), default=10, show_default=True,
+              help="Missing conversation ids listed per task (0: all).")
+def audit_status(exp: str, max_ids: int) -> None:
+    """Print done / expected conversations per arm x model x seed of an experiment, and the
+    missing conversation ids (not complete: never run, or ended in error)."""
+    try:
+        rows = audit_runner.task_statuses(exp)
+    except (FileNotFoundError, ValueError, audit_runner.AuditError) as e:
+        raise click.ClickException(str(e)) from e
+    width = max(len(f"{r.arm}  {r.model}  s{r.seed}") for r in rows)
+    for r in rows:
+        click.echo(f"{f'{r.arm}  {r.model}  s{r.seed}':<{width}}  {r.done:>4}/{r.expected:<4} complete  "
+                   f"{r.n_error:>3} error  {r.state:<7}  {audit_runner.display_path(r.path)}")
+        shown = r.missing if max_ids == 0 else r.missing[:max_ids]
+        for cid in shown:
+            click.echo(f"    missing {cid}")
+        if len(shown) < len(r.missing):
+            click.echo(f"    ... and {len(r.missing) - len(shown)} more")
+    done, expected = sum(r.done for r in rows), sum(r.expected for r in rows)
+    click.echo(f"total: {done}/{expected} complete in {len(rows)} tasks")
+
+
+for _group in (build, judge, score, analyze):
     _add_placeholder(_group)

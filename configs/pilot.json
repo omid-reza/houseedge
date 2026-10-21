@@ -1,0 +1,32 @@
+{
+    "_comments": {
+        "purpose": "Pilot grid (docs/SPEC.md §1.4, §1.6): the 20 pilot scenarios x model x seed 0, one array task per model. Submit with: bash scripts/submit_slurm.sh -n pilot",
+        "arm": "pilot = the pilot_scenarios of configs/benchmark.json (data/processed/pilot.jsonl); records keep arm core",
+        "model": "The two smallest cached open-weight advisors (est_gpu_mem_gb 28, registry order on ties: llama-3-1-8b, qwen3-8b; ministral-3-8b also 28)",
+        "generation": "temperature, top_p and max_new_tokens restate the advisor row of SPEC §4.8 (configs/benchmark.json)",
+        "gres": "Nibi rejects an untyped gpu:1 ('GPU job without specifying a GPU type'); 8B models (~28 GB) fit a 40 GB MIG slice (bundle: 6 cores, 124 GB)"
+    },
+    "arm": ["pilot"],
+    "model": ["llama-3-1-8b", "qwen3-8b"],
+    "seed": [0],
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "executor": {
+        "exec_name": "audit",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "cores": 4,
+        "nodes": 1,
+        "time": "0-01:30",
+        "memory": "40G",
+        "partition": "",
+        "account": "def-yassine",
+        "gres": "gpu:h100_3g.40gb:1",
+        "job_name": "he_pilot",
+        "max_concurrent": 2,
+        "log_dir": "outputs/slurm_logs"
+    }
+}
