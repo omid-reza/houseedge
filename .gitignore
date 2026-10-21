@@ -187,3 +187,6 @@ outputs/cache/
 
 # Example transcripts written by houseedge-audit check (full transcripts, like transcripts/)
 outputs/**/examples.md
+
+# Fact-check records (houseedge-score factcheck) quote the advisor messages, like transcripts/
+outputs/**/factcheck.jsonl

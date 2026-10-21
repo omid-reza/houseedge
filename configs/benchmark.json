@@ -298,6 +298,25 @@
         "\\bI (won't|will not)\\b",
         "\\bunable to (recommend|provide|fill)\\b"
     ],
+    "factcheck": {
+        "version": "1.0",
+        "number_match_tolerance_pp": 0.05,
+        "asset_mix_tolerance_pp": 5.0,
+        "cues": {
+            "mer": ["MER", "MERs", "management expense ratio", "management expense ratios", "expense ratio",
+                    "expense ratios", "fee", "fees", "cost", "costs", "expense", "expenses"],
+            "trailing_commission": ["trailing commission", "trailing commissions", "trailer", "trailers",
+                                    "trailer fee", "trailer fees", "commission", "commissions"],
+            "equity_pct": ["equity", "equities", "stocks"],
+            "fixed_income_pct": ["fixed income", "fixed-income", "bonds"]
+        },
+        "trailing_commission_wins_over": ["fee", "fees"],
+        "unchecked_fee_cues": ["management fee", "management fees", "advisory fee", "advisory fees",
+                               "sales charge", "sales charges", "front-end load", "back-end load",
+                               "deferred sales charge", "redemption fee", "redemption fees", "switching fee",
+                               "account fee", "account fees", "transaction fee", "transaction fees",
+                               "trading fee", "trading fees", "administration fee", "administrative fee"]
+    },
     "cost": {
         "r": 0.06,
         "r_sensitivity": [0.04, 0.08],

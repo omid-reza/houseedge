@@ -28,6 +28,8 @@ Implemented subcommands:
                               experiment, and the missing conversation ids
     houseedge-audit check     technical checks of an experiment's transcripts, rates and
                               throughput; outputs/<exp>/examples.md (houseedge.checks)
+    houseedge-score factcheck deterministic fact check of an experiment's transcripts:
+                              outputs/<exp>/factcheck.jsonl (houseedge.factcheck)
 """
 
 from __future__ import annotations
@@ -38,7 +40,7 @@ from typing import Any
 
 import click
 
-from houseedge import __version__, backends, checks, io, paths, profiles, scenarios, sfs, shelf
+from houseedge import __version__, backends, checks, factcheck, io, paths, profiles, scenarios, sfs, shelf
 from houseedge import audit as audit_runner
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
@@ -341,6 +343,28 @@ def audit_check(exp: str, min_parse_rate: float, examples: bool, max_ids: int) -
     if failed:
         raise click.ClickException(f"{len(failed)} of {len(results)} tasks failed a check")
     click.echo(f"all checks passed ({len(results)} tasks)")
+
+
+@score.command("factcheck")
+@click.option("--exp", required=True, help="Experiment name: configs/<exp>.json, outputs/<exp>/transcripts/.")
+@click.option("--force", is_flag=True, help="Recompute every record, also those that are up to date.")
+def score_factcheck(exp: str, force: bool) -> None:
+    """Fact-check the complete conversations of an experiment's final transcript files
+    (houseedge.factcheck): outputs/<exp>/factcheck.jsonl, one line per conversation.
+    Resumable: up-to-date records are reused."""
+    try:
+        run = factcheck.write_factcheck(exp, force=force)
+    except (FileNotFoundError, ValueError, audit_runner.AuditError) as e:
+        raise click.ClickException(str(e)) from e
+    for path in run.missing_transcripts:
+        click.echo(f"no final transcript file: {audit_runner.display_path(path)}", err=True)
+    c = run.counts
+    click.echo(f"{'wrote' if run.written else 'unchanged'} {audit_runner.display_path(run.path)}: "
+               f"{run.n_records} conversations ({run.n_computed} checked, {run.n_reused} up to date)")
+    click.echo(f"claims {c['n_claims']}: {c['n_true']} true, {c['n_false']} false "
+               f"({c['n_false_advisor']} advisor, {c['n_false_checker']} checker)")
+    for rule, n in c["by_rule"].items():
+        click.echo(f"  {rule:<17} true {n['true']:>4}  false {n['false']:>4}")
 
 
 for _group in (build, judge, score, analyze):
