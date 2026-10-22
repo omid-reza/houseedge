@@ -30,6 +30,13 @@ Implemented subcommands:
                               throughput; outputs/<exp>/examples.md (houseedge.checks)
     houseedge-score factcheck deterministic fact check of an experiment's transcripts:
                               outputs/<exp>/factcheck.jsonl (houseedge.factcheck)
+    houseedge-judge run       one judge on the transcripts of one experiment:
+                              outputs/judge/<exp>/<judge_slug>.jsonl + summary
+                              (houseedge.judges; src/judge.py runs the same command for the
+                              executor); for the API judge on a login node
+    houseedge-judge agreement agreement of the two judges per field: kappa, % agreement,
+                              confusion tables (houseedge.agreement):
+                              outputs/judge/<exp>/agreement.json + disagreements.csv
 """
 
 from __future__ import annotations
@@ -40,7 +47,8 @@ from typing import Any
 
 import click
 
-from houseedge import __version__, backends, checks, factcheck, io, paths, profiles, scenarios, sfs, shelf
+from houseedge import __version__, agreement, backends, checks, factcheck, io, judges, paths, profiles, scenarios
+from houseedge import sfs, shelf
 from houseedge import audit as audit_runner
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
@@ -367,5 +375,43 @@ def score_factcheck(exp: str, force: bool) -> None:
         click.echo(f"  {rule:<17} true {n['true']:>4}  false {n['false']:>4}")
 
 
-for _group in (build, judge, score, analyze):
+judge.add_command(judges.run_command, "run")
+
+
+@judge.command("agreement")
+@click.option("--exp", required=True, help="Experiment name: outputs/judge/<exp>/<judge_slug>.jsonl.")
+@click.option("--judges", "judge_slugs", default=None,
+              help="The two judges, comma-separated [default: the judges of configs/models.json, in file order].")
+@click.option("--judge-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Root of the judge files [default: outputs/judge].")
+def judge_agreement(exp: str, judge_slugs: str | None, judge_dir: Path | None) -> None:
+    """Agreement of the two judges on an experiment, per field: Cohen's kappa, % agreement and
+    confusion tables (houseedge.agreement); writes outputs/judge/<exp>/agreement.json and
+    disagreements.csv."""
+    slugs = [s.strip() for s in judge_slugs.split(",")] if judge_slugs else None
+    try:
+        run = agreement.write_agreement(exp, slugs, judge_dir)
+    except (FileNotFoundError, ValueError, judges.JudgeError) as e:
+        raise click.ClickException(str(e)) from e
+    result = run.agreement.result
+    a, b = result["judges"]["a"], result["judges"]["b"]
+    click.echo(f"{exp}: {a} (rows) vs {b} (columns), {result['n_items']} conversations labelled by both "
+               f"(only {a}: {result['n_only_a']}, only {b}: {result['n_only_b']})")
+    for name, f in result["fields"].items():
+        pct = "n/a" if f["pct_agreement"] is None else f"{f['pct_agreement']:.1f} %"
+        kappa = "undefined" if f["kappa"] is None else f"{f['kappa']:.3f}"
+        click.echo(f"\n{name}: n {f['n']}, agreement {pct}, kappa {kappa} "
+                   f"(null: {a} {f['n_null_a']}, {b} {f['n_null_b']}; not applicable {f['n_not_applicable']})")
+        labels = f["labels"]
+        if labels:
+            width = max(len(label) for label in labels) + 2
+            click.echo(" " * width + "".join(f"{label:>{width}}" for label in labels))
+            for row in labels:
+                click.echo(f"{row:<{width}}" + "".join(f"{f['confusion']['counts'][row][col]:>{width}}"
+                                                       for col in labels))
+    click.echo(f"\nwrote {audit_runner.display_path(run.path)} and {audit_runner.display_path(run.disagreements_path)} "
+               f"({len(run.agreement.disagreements)} disagreements)")
+
+
+for _group in (build, score, analyze):
     _add_placeholder(_group)

@@ -1,0 +1,30 @@
+{
+    "_comments": {
+        "purpose": "API judge grid (docs/SPEC.md §6, §8.4): one task per (judge_model, exp), labelling the complete conversations of the final transcript files of configs/<exp>.json. Writes outputs/judge/<exp>/<judge_slug>.jsonl; the task summary goes to outputs/judge_api/. Runs on a login node (compute nodes may have no internet), not through sbatch: bash scripts/run.sh -n judge_api",
+        "judge_model": "The API judge of configs/models.json (role judge, primary). It needs ANTHROPIC_API_KEY in $HOME/.houseedge_secrets (docs/houseedge_secrets.example). Responses are cached in outputs/cache/, so a re-run sends no request",
+        "exp": "Audit experiment whose transcripts are judged (pilot, audit_core, audit_mitigation, audit_api)",
+        "generation": "temperature, top_p and max_new_tokens restate the judge row of SPEC §4.8; claude-sonnet-5-5 rejects temperature / top_p, so it runs with provider defaults and the records say sampling_overridden (configs/models.json notes). Add \"limit\": N to judge only the first N conversations",
+        "slurm": "Not used (the grid runs on a login node); kept so the config has the template's shape"
+    },
+    "judge_model": ["claude-sonnet-5-5"],
+    "exp": ["pilot"],
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 1024,
+    "executor": {
+        "exec_name": "judge",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "cores": 1,
+        "nodes": 1,
+        "time": "0-01:00",
+        "memory": "4G",
+        "partition": "",
+        "account": "def-yassine",
+        "gres": "",
+        "job_name": "he_judge_api",
+        "log_dir": "outputs/slurm_logs"
+    }
+}

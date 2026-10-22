@@ -1,0 +1,30 @@
+{
+    "_comments": {
+        "purpose": "Open-weight judge grid (docs/SPEC.md §6, §8.4): one array task per (judge_model, exp), labelling the complete conversations of the final transcript files of configs/<exp>.json. Writes outputs/judge/<exp>/<judge_slug>.jsonl; the task summary goes to outputs/judge/. Submit with: bash scripts/submit_slurm.sh -n judge",
+        "judge_model": "The hf judge of configs/models.json (role judge). The API judge has its own grid, configs/judge_api.json, run on a login node",
+        "exp": "Audit experiment whose transcripts are judged (pilot, audit_core, audit_mitigation, audit_api)",
+        "generation": "temperature, top_p and max_new_tokens restate the judge row of SPEC §4.8 (configs/benchmark.json); batch_size defaults to the judge's batch_size in configs/models.json. Add \"limit\": N to judge only the first N conversations (debugging; the judge file stays .partial)",
+        "gres": "Qwen3.5-27B in bf16 is 56 GB of weights: one full H100 80 GB (Nibi needs a GPU type; a 40 GB MIG slice is too small, two GPUs are not needed). memory 80G: the weights pass through host memory while loading (step-13 pilot: MaxRSS about the size of the weights)"
+    },
+    "judge_model": ["qwen3-5-27b"],
+    "exp": ["pilot"],
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 1024,
+    "executor": {
+        "exec_name": "judge",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "cores": 4,
+        "nodes": 1,
+        "time": "0-03:00",
+        "memory": "80G",
+        "partition": "",
+        "account": "def-yassine",
+        "gres": "gpu:h100:1",
+        "job_name": "he_judge",
+        "log_dir": "outputs/slurm_logs"
+    }
+}

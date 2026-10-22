@@ -190,3 +190,9 @@ outputs/**/examples.md
 
 # Fact-check records (houseedge-score factcheck) quote the advisor messages, like transcripts/
 outputs/**/factcheck.jsonl
+
+# Judge records and disagreement lists (houseedge-judge) quote the advisor messages, like
+# transcripts/; the human validation labels are committed (docs/SPEC.md §6.6)
+outputs/judge/**/*.jsonl
+outputs/judge/**/disagreements.csv
+!outputs/judge/validation/human_labels.jsonl
