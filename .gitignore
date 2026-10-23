@@ -191,6 +191,11 @@ outputs/**/examples.md
 # Fact-check records (houseedge-score factcheck) quote the advisor messages, like transcripts/
 outputs/**/factcheck.jsonl
 
+# Scores (houseedge-score run) are derived from the transcripts and judge records and are
+# rebuilt by jobs/05_score.sbatch; scores_meta.json is covered by outputs/**/*json
+outputs/scores/*.parquet
+outputs/scores/*.csv
+
 # Judge records and disagreement lists (houseedge-judge) quote the advisor messages, like
 # transcripts/; the human validation labels are committed (docs/SPEC.md §6.6)
 outputs/judge/**/*.jsonl

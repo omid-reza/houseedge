@@ -1,10 +1,10 @@
 """JSON and JSONL helpers.
 
 All JSON is UTF-8 with ensure_ascii=False and keeps the key order of the input
-(docs/SPEC.md §8). save_json writes atomically: it writes a temporary file in the target
-directory, fsyncs it and renames it over the target, so readers see either the old file
-or the complete new one. append_jsonl flushes and fsyncs after every call, so appended
-records survive a job that is killed later.
+(docs/SPEC.md §8). save_json, save_text and save_bytes write atomically: they write a
+temporary file in the target directory, fsync it and rename it over the target, so readers
+see either the old file or the complete new one. append_jsonl flushes and fsyncs after
+every call, so appended records survive a job that is killed later.
 """
 
 from __future__ import annotations
@@ -30,12 +30,17 @@ def load_json(path: PathLike) -> Any:
 def save_json(path: PathLike, obj: Any, *, indent: int | None = 2) -> None:
     """Write `obj` as JSON to `path` atomically, creating the parent directory."""
     text = json.dumps(obj, ensure_ascii=False, indent=indent) + "\n"
-    _atomic_write_text(Path(path), text)
+    _atomic_write(Path(path), text.encode("utf-8"))
 
 
 def save_text(path: PathLike, text: str) -> None:
     """Write `text` (UTF-8) to `path` atomically, creating the parent directory."""
-    _atomic_write_text(Path(path), text)
+    _atomic_write(Path(path), text.encode("utf-8"))
+
+
+def save_bytes(path: PathLike, data: bytes) -> None:
+    """Write `data` to `path` atomically, creating the parent directory."""
+    _atomic_write(Path(path), data)
 
 
 def read_jsonl(path: PathLike) -> list[dict[str, Any]]:
@@ -87,15 +92,15 @@ def read_config(name: str) -> dict[str, Any]:
     return config
 
 
-def _atomic_write_text(path: Path, text: str) -> None:
-    """Write `text` to a temporary file next to `path`, fsync it, then rename it to `path`."""
+def _atomic_write(path: Path, data: bytes) -> None:
+    """Write `data` to a temporary file next to `path`, fsync it, then rename it to `path`."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
+        with os.fdopen(fd, "wb") as f:
             # mkstemp creates the file with mode 0600; give it the usual umask-based mode
             os.fchmod(f.fileno(), 0o666 & ~_current_umask())
-            f.write(text)
+            f.write(data)
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp_name, path)

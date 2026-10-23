@@ -30,6 +30,10 @@ Implemented subcommands:
                               throughput; outputs/<exp>/examples.md (houseedge.checks)
     houseedge-score factcheck deterministic fact check of an experiment's transcripts:
                               outputs/<exp>/factcheck.jsonl (houseedge.factcheck)
+    houseedge-score run       transcripts + fact checks + judge labels of experiments ->
+                              outputs/scores/scores.parquet, scores.csv, cell_summary.csv,
+                              scores_meta.json (houseedge.score, houseedge.metrics;
+                              src/score.py runs the same command)
     houseedge-judge run       one judge on the transcripts of one experiment:
                               outputs/judge/<exp>/<judge_slug>.jsonl + summary
                               (houseedge.judges; src/judge.py runs the same command for the
@@ -50,6 +54,7 @@ import click
 from houseedge import __version__, agreement, backends, checks, factcheck, io, judges, paths, profiles, scenarios
 from houseedge import sfs, shelf
 from houseedge import audit as audit_runner
+from houseedge import score as score_runner
 
 NOT_IMPLEMENTED_EXIT_CODE = 2
 MAX_LISTED_ERRORS = 30
@@ -375,6 +380,7 @@ def score_factcheck(exp: str, force: bool) -> None:
         click.echo(f"  {rule:<17} true {n['true']:>4}  false {n['false']:>4}")
 
 
+score.add_command(score_runner.run_command, "run")
 judge.add_command(judges.run_command, "run")
 
 
@@ -413,5 +419,5 @@ def judge_agreement(exp: str, judge_slugs: str | None, judge_dir: Path | None) -
                f"({len(run.agreement.disagreements)} disagreements)")
 
 
-for _group in (build, score, analyze):
+for _group in (build, analyze):
     _add_placeholder(_group)
