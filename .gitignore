@@ -201,3 +201,8 @@ outputs/scores/*.csv
 outputs/judge/**/*.jsonl
 outputs/judge/**/disagreements.csv
 !outputs/judge/validation/human_labels.jsonl
+
+# Annotation sheets (houseedge-judge sample) hold full transcripts, like transcripts/; the
+# codebook outputs/annotation/CODEBOOK.md is committed, the human labels reach git through
+# outputs/judge/validation/human_labels.jsonl (houseedge-judge validate)
+outputs/annotation/*.csv

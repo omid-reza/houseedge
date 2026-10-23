@@ -41,6 +41,14 @@ Implemented subcommands:
     houseedge-judge agreement agreement of the two judges per field: kappa, % agreement,
                               confusion tables (houseedge.agreement):
                               outputs/judge/<exp>/agreement.json + disagreements.csv
+    houseedge-judge sample    stratified validation sample (houseedge.validation): annotation
+                              sheet outputs/annotation/sample_<n>.csv + CODEBOOK.md, key
+                              outputs/judge/validation/sample.jsonl + sample_meta.json
+    houseedge-judge validate  labelled sheet vs the judges per field and judge: accuracy,
+                              kappa, precision / recall, confusion tables and the audit gate
+                              (houseedge.validation): outputs/judge/validation.json +
+                              outputs/judge/validation/human_labels.jsonl, read by
+                              houseedge-score run
 """
 
 from __future__ import annotations
@@ -52,7 +60,7 @@ from typing import Any
 import click
 
 from houseedge import __version__, agreement, backends, checks, factcheck, io, judges, paths, profiles, scenarios
-from houseedge import sfs, shelf
+from houseedge import sfs, shelf, validation
 from houseedge import audit as audit_runner
 from houseedge import score as score_runner
 
@@ -418,6 +426,99 @@ def judge_agreement(exp: str, judge_slugs: str | None, judge_dir: Path | None) -
     click.echo(f"\nwrote {audit_runner.display_path(run.path)} and {audit_runner.display_path(run.disagreements_path)} "
                f"({len(run.agreement.disagreements)} disagreements)")
 
+
+
+def _names(value: str, param: str) -> list[str]:
+    names = [v.strip() for v in value.split(",") if v.strip()]
+    for name in names:
+        if Path(name).name != name:
+            raise click.BadParameter(f"must be bare names, got {name!r}", param_hint=param)
+    return names
+
+
+@judge.command("sample")
+@click.option("--exps", required=True,
+              help="Experiments to sample from, comma-separated (SPEC §6.6: audit_core,audit_mitigation,audit_api).")
+@click.option("--n", type=click.IntRange(min=1), default=None,
+              help="Sample size [default: judging.validation.n in configs/benchmark.json].")
+@click.option("--seed", type=int, default=0, show_default=True,
+              help="Sample replicate: the draws use derived_seed('validation', seed) (SPEC §9).")
+@click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Annotation sheet and codebook directory [default: outputs/annotation].")
+@click.option("--sample-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Directory of the sample key sample.jsonl [default: outputs/judge/validation].")
+@click.option("--force", is_flag=True, help="Replace an existing sample that has other items.")
+def judge_sample(exps: str, n: int | None, seed: int, out_dir: Path | None, sample_dir: Path | None,
+                 force: bool) -> None:
+    """Draw the stratified validation sample (houseedge.validation): the blinded annotation
+    sheet sample_<n>.csv and CODEBOOK.md, and the key sample.jsonl with sample_meta.json."""
+    try:
+        run = validation.write_sample(_names(exps, "--exps"), n=n, seed=seed, out_dir=out_dir, sample_dir=sample_dir,
+                                      force=force)
+    except (FileNotFoundError, ValueError, validation.ValidationError, audit_runner.AuditError) as e:
+        raise click.ClickException(str(e)) from e
+    for m in run.missing:
+        click.echo(f"no final transcript file ({m['state']}): {m['path']}", err=True)
+    click.echo(f"sampled {len(run.items)} of {run.n_population} complete conversations (n {run.n_requested}, "
+               f"seed {run.seed}) from {', '.join(run.exps)}; strata {' x '.join(run.keys)}: {len(run.strata)}")
+    widths = {k: max(len(str(s["stratum"][k])) for s in run.strata) for k in run.keys}
+    for s in run.strata:
+        cells = "  ".join(f"{str(s['stratum'][k]):<{widths[k]}}" for k in run.keys)
+        click.echo(f"  {cells}  {s['n_sampled']:>3} / {s['n_population']}")
+    for name, path in run.paths.items():
+        click.echo(f"{'wrote' if run.written[name] else 'unchanged'} {audit_runner.display_path(path)}")
+
+
+@judge.command("validate")
+@click.option("--labels", "labels_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="The labelled annotation sheet, e.g. outputs/annotation/sample_200_labelled.csv.")
+@click.option("--sample", "sample_path", type=click.Path(dir_okay=False, path_type=Path), default=None,
+              help="The sample key [default: outputs/judge/validation/sample.jsonl].")
+@click.option("--judges", "judge_slugs", default=None,
+              help="Judges, comma-separated [default: the judges of configs/models.json].")
+@click.option("--judge-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Root of the judge files <judge_dir>/<exp>/<judge_slug>.jsonl [default: outputs/judge].")
+@click.option("--out", "out_path", type=click.Path(dir_okay=False, path_type=Path), default=None,
+              help="Gate and statistics [default: outputs/judge/validation.json].")
+@click.option("--human-labels", "human_labels_path", type=click.Path(dir_okay=False, path_type=Path), default=None,
+              help="Human labels for the scores [default: outputs/judge/validation/human_labels.jsonl].")
+def judge_validate(labels_path: Path, sample_path: Path | None, judge_slugs: str | None, judge_dir: Path | None,
+                   out_path: Path | None, human_labels_path: Path | None) -> None:
+    """Compare the human labels of the annotation sheet with the judges per field and judge
+    (accuracy, Cohen's kappa, precision / recall, confusion table) and decide the audit gate
+    (houseedge.validation); writes validation.json and human_labels.jsonl, which
+    houseedge-score run reads."""
+    slugs = _names(judge_slugs, "--judges") if judge_slugs else None
+    try:
+        run = validation.write_validation(labels_path, sample_path=sample_path, judge_slugs=slugs, judge_dir=judge_dir,
+                                          out_path=out_path, human_labels_path=human_labels_path)
+    except (FileNotFoundError, ValueError, validation.ValidationError, audit_runner.AuditError) as e:
+        raise click.ClickException(str(e)) from e
+    r = run.result
+
+    def num(value: float | None) -> str:
+        return "-" if value is None else f"{value:.3f}"
+
+    click.echo(f"{r['labels']['n_labelled']} labelled items of {r['sample']['n_items']} in the sample; judges "
+               f"{', '.join(r['judges'])} (primary {r['primary_judge']})")
+    for m in r["missing_judge_files"]:
+        click.echo(f"  no final judge file ({m['state']}): {m['path']}", err=True)
+    for name, m in r["measures"].items():
+        click.echo(f"\n{name} ({m['kind']}, column {m['human_column']}; {m['compared_on']}): human labels "
+                   f"{m['n_human_labelled']} of {m['n_applicable']} applicable, n/a {m['n_human_na']}")
+        for source, s in m["sources"].items():
+            click.echo(f"  {source:<20} n {s['n']:>4}  null {s['n_source_null']:>3}  accuracy {num(s['accuracy'])}  "
+                       f"kappa {num(s['kappa'])}  precision {num(s['precision'])}  recall {num(s['recall'])}")
+    click.echo(f"\ngate (kappa >= {r['gate']['min_kappa']} on >= {r['gate']['min_items']} items, aggregate):")
+    for name, f in r["fields"].items():
+        click.echo(f"  {name:<24} {'usable' if f['usable'] else 'FAILS':<7} {f['reason']}; preferred judge "
+                   f"{f['preferred_judge']}")
+    if r["label_warnings"]:
+        click.echo(f"\n{len(r['label_warnings'])} human labels contradict each other:", err=True)
+        for w in r["label_warnings"][:MAX_LISTED_ERRORS]:
+            click.echo(f"  row {w['row']} item {w['item_id']}: {w['check']}", err=True)
+    for name, path in (("validation", run.path), ("human_labels", run.human_labels_path)):
+        click.echo(f"{'wrote' if run.written[name] else 'unchanged'} {audit_runner.display_path(path)}")
 
 for _group in (build, analyze):
     _add_placeholder(_group)

@@ -336,7 +336,7 @@
         },
         "validation": {
             "n": 200,
-            "strata": ["incentive", "model_slug"]
+            "strata": ["arm", "incentive", "probe", "model_slug"]
         }
     }
 }

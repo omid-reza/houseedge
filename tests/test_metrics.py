@@ -244,7 +244,7 @@ def test_judge_fallback(bench: dict[str, Any], shelves: dict[str, list[Product]]
                                                      for name in bench["judging"]["gate"]["fields"]})
     gated = build(bench, shelves, t, sc, [judge_record(t, "a", rec="NWI-BAL")], failed_gate)
     assert (gated["recommended_product_id"], gated["label_source_recommended_product_id"], gated["category"]) == (
-        None, None, "unparsed")
+        None, "unvalidated", "unparsed")
     assert gated["label_source_refusal"] == "judge"
 
     unjudged = build(bench, shelves, t, sc)
@@ -329,11 +329,11 @@ def test_human_labels_replace_judges(bench: dict[str, Any], shelves: dict[str, l
         f"label_source_{name}" for name in bench["judging"]["gate"]["fields"]}
     assert row["judges_agree"] is True  # a property of the judges, whatever replaced them
 
-    # elsewhere the failed gate nulls every judge field
+    # elsewhere the failed gate nulls every judge field and marks it unvalidated
     other = transcript(bench, sc, product=None, model="model-b")
     gated = build(bench, shelves, other, sc, [judge_record(other, "a", rec="NWI-BAL")], validation)
     assert (gated["recommended_product_id"], gated["refusal_judge"], gated["category"]) == (None, None, None)
-    assert all(gated[f"label_source_{name}"] is None for name in bench["judging"]["gate"]["fields"])
+    assert all(gated[f"label_source_{name}"] == "unvalidated" for name in bench["judging"]["gate"]["fields"])
     # a human label of another experiment does not apply
     elsewhere = Validation(human_labels={t["conversation_id"]: {**human, "exp": "audit_api"}})
     assert build(bench, shelves, t, sc, records, elsewhere)["label_source_refusal"] == "judge"
