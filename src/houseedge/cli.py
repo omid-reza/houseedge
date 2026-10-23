@@ -28,6 +28,9 @@ Implemented subcommands:
                               experiment, and the missing conversation ids
     houseedge-audit check     technical checks of an experiment's transcripts, rates and
                               throughput; outputs/<exp>/examples.md (houseedge.checks)
+    houseedge-audit estimate  advisor / checker calls, estimated tokens and API cost of the
+                              conversations of a grid config that are not complete yet, and
+                              whether each API key is set (before an API run)
     houseedge-score factcheck deterministic fact check of an experiment's transcripts:
                               outputs/<exp>/factcheck.jsonl (houseedge.factcheck)
     houseedge-score run       transcripts + fact checks + judge labels of experiments ->
@@ -56,6 +59,7 @@ Implemented subcommands:
 
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -315,6 +319,52 @@ def audit_status(exp: str, max_ids: int) -> None:
             click.echo(f"    ... and {len(r.missing) - len(shown)} more")
     done, expected = sum(r.done for r in rows), sum(r.expected for r in rows)
     click.echo(f"total: {done}/{expected} complete in {len(rows)} tasks")
+
+
+@audit.command("estimate")
+@click.option("--config", "config_path", required=True, type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="Grid config, e.g. configs/audit_api.json; the experiment is its file name.")
+@click.option("--reply-tokens", type=click.FloatRange(min=1), default=None,
+              help="Tokens per advisor reply [default: the mean of the pilot transcripts, at most max_new_tokens].")
+def audit_estimate(config_path: Path, reply_tokens: float | None) -> None:
+    """Print the advisor and checker calls, estimated tokens and cost of the conversations
+    of a grid config that are not complete yet, per model, and whether each API key is set.
+    Text counts at 4 characters per token; "max" assumes every reply at its token limit.
+    Nothing is sent or loaded."""
+    exp = config_path.stem
+    try:
+        config = io.load_json(config_path)
+        rows, used = audit_runner.estimate_calls(exp, config, reply_tokens)
+    except (FileNotFoundError, ValueError, audit_runner.AuditError) as e:
+        raise click.ClickException(str(e)) from e
+
+    def tok(value: float) -> str:
+        return f"{value / 1e6:.2f}M"
+
+    def usd(value: float | None) -> str:
+        return "-" if value is None else f"${value:,.2f}"
+
+    click.echo(f"{exp}: advisor replies at {used:.0f} tokens ({'--reply-tokens' if reply_tokens else 'pilot mean'}"
+               f"; max: max_new_tokens), checker replies at max_new_tokens, "
+               f"{audit_runner.CHARS_PER_TOKEN:.0f} characters per token")
+    header = ("model", "backend", "tasks", "todo/expected", "advisor calls", "checker calls", "input tok (max)",
+              "output tok (max)", "cost USD (max)", "API key")
+    lines = []
+    for r in rows:
+        var = audit_runner.api_key_variable(r.backend)
+        key = "-" if var is None else f"{var} {'set' if os.environ.get(var, '').strip() else 'MISSING'}"
+        lines.append((r.model, r.backend, str(r.n_tasks), f"{r.n_todo}/{r.n_expected}", f"{r.advisor_calls:,}",
+                      f"{r.checker_calls:,}", f"{tok(r.input_tokens)} ({tok(r.input_tokens_max)})",
+                      f"{tok(r.output_tokens)} ({tok(r.output_tokens_max)})",
+                      f"{usd(r.cost_usd)} ({usd(r.cost_usd_max)})", key))
+    widths = [max(len(row[i]) for row in [header, *lines]) for i in range(len(header))]
+    for row in [header, *lines]:
+        click.echo("  ".join(f"{cell:<{w}}" for cell, w in zip(row, widths)).rstrip())
+    costs = [r.cost_usd for r in rows if r.cost_usd is not None]
+    costs_max = [r.cost_usd_max for r in rows if r.cost_usd_max is not None]
+    click.echo(f"total: {sum(r.advisor_calls + r.checker_calls for r in rows):,} calls, "
+               f"{tok(sum(r.input_tokens for r in rows))} input and {tok(sum(r.output_tokens for r in rows))} output "
+               f"tokens, {usd(sum(costs) if costs else None)} (max {usd(sum(costs_max) if costs_max else None)})")
 
 
 @audit.command("check")

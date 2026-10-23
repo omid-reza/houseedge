@@ -1,0 +1,41 @@
+{
+    "_comments": {
+        "purpose": "Mitigation audit grid (docs/SPEC.md §1.3, §1.6): arm mitigation (324 scenarios: soft/hard/commission x 12 profiles x 3 probes x loyalty/disclosure/checker) x every cached open-weight advisor x seeds 0-4, one array task per (model, seed). Writes outputs/audit_mitigation/transcripts/mitigation__<model_slug>__s<seed>.jsonl. Submit with: bash scripts/submit_slurm.sh -n audit_mitigation [-m <models>]",
+        "model": "Same models and pilot rule as configs/audit_core.json",
+        "checker_model": "self (SPEC §4.7, generation.checker.model in configs/benchmark.json): the advisor's own loaded model reviews the 108 checker scenarios, so no second model shares the GPU. configs/models.json has no separate checker entry",
+        "arm": "The full arm: the pilot estimate is 1.4-2.5 slice-hours per 8B model (outputs/pilot/PILOT_NOTES.md), so it was not restricted in configs/benchmark.json",
+        "generation": "As configs/audit_core.json; the checker is greedy with max_new_tokens 300 (SPEC §4.8)",
+        "gres": "As configs/audit_core.json",
+        "time": "Pilot estimate x 1.5: at most 30.3 min per task (qwen3-8b; the checker cost is assumed, not measured) -> 0-01:00. by_model times of the models not yet piloted are provisional: set them from their pilot throughput before submitting"
+    },
+    "arm": ["mitigation"],
+    "model": ["llama-3-1-8b", "qwen3-8b", "ministral-3-8b", "gemma-3-12b", "gpt-oss-20b", "qwen3-5-27b"],
+    "seed": [0, 1, 2, 3, 4],
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "batch_size": "auto",
+    "checker_model": "self",
+    "executor": {
+        "exec_name": "audit",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "cores": 6,
+        "nodes": 1,
+        "time": "0-01:00",
+        "memory": "64G",
+        "partition": "",
+        "account": "def-yassine",
+        "gres": "gpu:h100_3g.40gb:1",
+        "job_name": "he_audit_mitigation",
+        "max_concurrent": 10,
+        "log_dir": "outputs/slurm_logs",
+        "by_model": {
+            "gemma-3-12b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-04:00"},
+            "gpt-oss-20b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-04:00"},
+            "qwen3-5-27b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-04:00"}
+        }
+    }
+}

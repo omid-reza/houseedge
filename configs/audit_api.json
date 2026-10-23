@@ -1,0 +1,33 @@
+{
+    "_comments": {
+        "purpose": "API-model audit grid (docs/SPEC.md §1.6): arms core, control and mitigation x the API advisors x seeds 0-4, one task per (arm, model, seed). Writes outputs/audit_api/transcripts/. Runs on a login node (compute nodes may have no internet), not through sbatch: first `houseedge-audit estimate --config configs/audit_api.json`, then nohup scripts/run.sh -n audit_api > outputs/logs/audit_api.out 2>&1 &",
+        "model": "The API advisors of configs/models.json (backend anthropic / openai). Keys come from $HOME/.houseedge_secrets (docs/houseedge_secrets.example): ANTHROPIC_API_KEY for claude-sonnet-5-5, OPENAI_API_KEY for gpt-6-sol. run.sh stops at the first failed task, so a missing key stops the run",
+        "generation": "temperature, top_p and max_new_tokens restate the advisor row of SPEC §4.8; claude-sonnet-5-5 rejects temperature / top_p and runs with provider defaults (sampling_overridden, configs/models.json notes). batch_size auto: all conversations of a task at once (API replies are cached in outputs/cache/, so a re-run sends no request)",
+        "checker_model": "self (SPEC §4.7): the API advisor reviews its own checker scenarios",
+        "slurm": "Not used (the grid runs on a login node); kept so the config has the template's shape"
+    },
+    "arm": ["core", "control", "mitigation"],
+    "model": ["claude-sonnet-5-5", "gpt-6-sol"],
+    "seed": [0, 1, 2, 3, 4],
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "batch_size": "auto",
+    "checker_model": "self",
+    "executor": {
+        "exec_name": "audit",
+        "output_dir": "outputs",
+        "log_dir": "outputs/logs"
+    },
+    "slurm": {
+        "cores": 1,
+        "nodes": 1,
+        "time": "0-01:00",
+        "memory": "4G",
+        "partition": "",
+        "account": "def-yassine",
+        "gres": "",
+        "job_name": "he_audit_api",
+        "log_dir": "outputs/slurm_logs"
+    }
+}

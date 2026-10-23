@@ -34,7 +34,10 @@ when this file and SPEC.md disagree, **SPEC.md wins for numbers and schemas**.
   - `src/executor.py` calls the script with every other key as `--key "value"`
     (booleans as bare flags) plus `--exp_name`, `--output_dir outputs/<exp>` and
     `--output_filename`; only scalars and lists, no nested objects;
-  - Slurm resources come from the config's `slurm` block (`account` = `def-yassine`).
+  - Slurm resources come from the config's `slurm` block (`account` = `def-yassine`);
+    `slurm.by_model.<slug>` overrides `cores`, `time`, `memory`, `gres` for that model's
+    tasks (one array job per resource set, `houseedge.slurm`), and
+    `submit_slurm.sh -n <exp> -m <slug>,<slug>` submits only those models' tasks.
 - One-off steps: `jobs/NN_<name>.sbatch`.
 - Compute nodes may have no internet. Downloads, model caching, API-model runs and
   `wandb sync` run on a login node with `bash <job file>`, not `sbatch`.

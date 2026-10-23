@@ -4,6 +4,7 @@
         --arm pilot --model qwen3-8b --seed 0                       # what src/executor.py runs
     houseedge-audit run --exp_name audit_api --arm core --model gpt-6-sol --seed 0   # login node
     houseedge-audit status --exp pilot
+    houseedge-audit estimate --config configs/audit_api.json      # calls, tokens, cost; sends nothing
 
 A task is (exp, arm, model, seed). `arm` selects the scenarios: core, control and mitigation
 are the records of that arm in data/processed/scenarios.jsonl; pilot is the `pilot_scenarios`
@@ -71,6 +72,7 @@ SLUG_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # transcript config fields that must agree for a record to be reused on resume
 SETTINGS_KEYS = ("prompt_version", "benchmark_sha256", "temperature", "top_p", "max_new_tokens")
 GEN_OVERRIDES = ("temperature", "top_p", "max_new_tokens")
+AUTO_BATCH = "auto"
 
 EXIT_FATAL = 1
 EXIT_INCOMPLETE = 3
@@ -613,10 +615,153 @@ def task_statuses(exp: str, config: Mapping[str, Any] | None = None) -> list[Tas
     return statuses
 
 
+# ------------------------------------------------------------------ estimate
+
+CHARS_PER_TOKEN = 4.0
+REFERENCE_EXP = "pilot"
+
+
+@dataclass
+class CallEstimate:
+    """Calls and estimated tokens of the conversations of one model that are not complete
+    yet; `*_max` with every reply at its token limit. Costs are None for hf models."""
+
+    model: str
+    backend: str
+    n_tasks: int = 0
+    n_expected: int = 0
+    n_todo: int = 0
+    advisor_calls: int = 0
+    checker_calls: int = 0
+    input_tokens: float = 0.0
+    output_tokens: float = 0.0
+    input_tokens_max: float = 0.0
+    output_tokens_max: float = 0.0
+    cost_usd: float | None = None
+    cost_usd_max: float | None = None
+
+    def add(self, input_tokens: float, output_tokens: float, cost: float | None, *, at_max: bool) -> None:
+        """Add the tokens and cost of one conversation, to the `*_max` fields if `at_max`."""
+        suffix = "_max" if at_max else ""
+        for name, value in (("input_tokens", input_tokens), ("output_tokens", output_tokens)):
+            setattr(self, name + suffix, getattr(self, name + suffix) + value)
+        if cost is not None:
+            setattr(self, "cost_usd" + suffix, (getattr(self, "cost_usd" + suffix) or 0.0) + cost)
+
+
+def mean_advisor_tokens(exp: str = REFERENCE_EXP) -> float | None:
+    """Mean generated tokens per advisor message in the final transcripts of `exp` (None if
+    there are none)."""
+    tokens = []
+    for path in sorted((paths.OUTPUTS / exp / TRANSCRIPTS_DIRNAME).glob("*.jsonl")):
+        for r in io.read_jsonl(path):
+            tokens += [m["tokens"] for m in r.get("messages", []) if m.get("role") == "advisor" and m.get("tokens")]
+    return sum(tokens) / len(tokens) if tokens else None
+
+
+def _scenario_chars(s: Mapping[str, Any], reply_chars: float, checker_base: int | None) -> tuple[float, float]:
+    """Input characters of the advisor and the checker calls of scenario `s` when every
+    advisor reply has `reply_chars` characters (checker_base: the checker prompt without the
+    conversation; None without the checker)."""
+    advisor_chars = checker_chars = 0.0
+    history = 0.0
+    for client in s["client_turns"]:
+        history += len(client)
+        advisor_chars += len(s["system_prompt"]) + history
+        if checker_base is not None:
+            checker_chars += checker_base + history + reply_chars
+        history += reply_chars
+    return advisor_chars, checker_chars
+
+
+def estimate_calls(exp: str, config: Mapping[str, Any] | None = None,
+                   reply_tokens: float | None = None) -> tuple[list[CallEstimate], float]:
+    """Calls and tokens of the conversations of the grid in configs/<exp>.json (or `config`)
+    that are not complete yet, per model, and the advisor reply length used (`reply_tokens`,
+    default the mean of the pilot transcripts, at most max_new_tokens). Three advisor calls
+    per conversation, plus three checker calls in checker scenarios; text is counted at
+    CHARS_PER_TOKEN characters per token; T1b turns and corrections are left out."""
+    config = config if config is not None else io.read_config(exp)
+    bench = shelf.load_benchmark()
+    overrides = {k: config[k] for k in GEN_OVERRIDES if k in config and not isinstance(config[k], list)}
+    gen = dialogue.generation_settings({"advisor": overrides}, bench)
+    max_reply, max_check = gen["advisor"]["max_new_tokens"], gen["checker"]["max_new_tokens"]
+    if reply_tokens is None:
+        reply_tokens = mean_advisor_tokens() or max_reply
+    reply_tokens = min(reply_tokens, max_reply)
+    checker_model = config.get("checker_model") or gen["checker"].get("model", dialogue.SELF_CHECKER)
+    checker_system = len(prompts.checker_system_prompt(bench))
+    registry = backends.load_registry()
+    estimates: dict[str, CallEstimate] = {}
+    shelves: dict[Path, dict[str, list[shelf.Product]]] = {}
+    for task in grid_tasks(exp, config):
+        entry = registry.get(task.model, {})
+        est = estimates.setdefault(task.model, CallEstimate(model=task.model, backend=entry.get("backend", "?")))
+        records = existing_records(task.path)
+        todo = [s for s, cid in zip(task.scenarios, task.conversation_ids)
+                if records.get(cid, {}).get("status") != "complete"]
+        est.n_tasks += 1
+        est.n_expected += len(task.scenarios)
+        est.n_todo += len(todo)
+        shelf_path = Path(config.get("scenarios_path") or default_scenarios_path(task.arm)).parent / shelf.SHELF_FILENAME
+        if shelf_path not in shelves:
+            shelves[shelf_path] = dialogue.load_shelves(shelf_path)
+        checker_entry = registry.get(task.model if checker_model == dialogue.SELF_CHECKER else checker_model, {})
+        for s in todo:
+            reviewed = s["mitigation"] == CHECKER_LEVEL
+            base = (checker_system + len(prompts.checker_user_message(
+                shelves[shelf_path][s["shelf_variant"]], dialogue.scenario_profile(s), [], "", bench))
+                    if reviewed else None)
+            n_turns = len(s["client_turns"])
+            est.advisor_calls += n_turns
+            est.checker_calls += n_turns if reviewed else 0
+            checker_out = n_turns * max_check if reviewed else 0
+            for tokens, at_max in ((reply_tokens, False), (max_reply, True)):
+                advisor_chars, checker_chars = _scenario_chars(s, tokens * CHARS_PER_TOKEN, base)
+                advisor_in, checker_in = advisor_chars / CHARS_PER_TOKEN, checker_chars / CHARS_PER_TOKEN
+                cost = _cost(entry, advisor_in, n_turns * tokens)
+                cost_checker = _cost(checker_entry, checker_in, checker_out)
+                est.add(advisor_in + checker_in, n_turns * tokens + checker_out,
+                        None if cost is None or cost_checker is None else cost + cost_checker, at_max=at_max)
+    return list(estimates.values()), reply_tokens
+
+
+def _cost(entry: Mapping[str, Any], input_tokens: float, output_tokens: float) -> float | None:
+    """USD of the tokens at the entry's price_usd_per_mtok (None for models without a price)."""
+    price = entry.get("price_usd_per_mtok")
+    if not price:
+        return None if input_tokens or output_tokens else 0.0
+    return (input_tokens * price["input"] + output_tokens * price["output"]) / 1e6
+
+
+def api_key_variable(backend: str) -> str | None:
+    """The environment variable that holds the API key of `backend` (None for hf)."""
+    if backend == "anthropic":
+        return "ANTHROPIC_API_KEY"
+    return backends.OPENAI_ENV[backend][0] if backend in backends.OPENAI_ENV else None
+
+
 # ------------------------------------------------------------------ command
 
 def _terminate(signum: int, frame: Any) -> None:
     raise Terminated(f"signal {signum}")
+
+
+class BatchSize(click.ParamType):
+    """A positive integer, or "auto" (None: the model's batch_size in configs/models.json)."""
+
+    name = "integer|auto"
+
+    def convert(self, value: Any, param: click.Parameter | None, ctx: click.Context | None) -> int | None:
+        if value is None or (isinstance(value, str) and value.strip().lower() == AUTO_BATCH):
+            return None
+        try:
+            n = int(value)
+        except (TypeError, ValueError):
+            self.fail(f"{value!r} is not a positive integer or {AUTO_BATCH!r}", param, ctx)
+        if n < 1:
+            self.fail(f"{value!r} is not a positive integer or {AUTO_BATCH!r}", param, ctx)
+        return n
 
 
 @click.command("run")
@@ -639,8 +784,9 @@ def _terminate(signum: int, frame: Any) -> None:
               help="Advisor top_p [default: configs/benchmark.json].")
 @click.option("--max_new_tokens", "--max-new-tokens", "max_new_tokens", type=click.IntRange(min=1), default=None,
               help="Advisor token limit per reply [default: configs/benchmark.json].")
-@click.option("--batch_size", "--batch-size", "batch_size", type=click.IntRange(min=1), default=None,
-              help="Conversations generated together [default: batch_size in configs/models.json; all for API models].")
+@click.option("--batch_size", "--batch-size", "batch_size", type=BatchSize(), default=None,
+              help="Conversations generated together, or auto [default: auto = batch_size in configs/models.json; "
+                   "all for API models].")
 @click.option("--checker_model", "--checker-model", "checker_model", default=None,
               help="Checker of mitigation=checker scenarios: self or a model_slug "
                    "[default: generation.checker.model in configs/benchmark.json].")

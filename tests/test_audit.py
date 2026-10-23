@@ -300,6 +300,75 @@ def test_cli_run_with_the_checker(tmp_path: Path, mini_path: Path, monkeypatch: 
     assert result.exit_code == audit.EXIT_FATAL and "needs HOUSEEDGE_FAKE_BACKEND=1" in result.output
 
 
+@pytest.mark.parametrize(("value", "expected"), [("auto", None), ("AUTO", None), ("4", 4), (2, 2), (None, None)])
+def test_batch_size_auto(value: Any, expected: int | None) -> None:
+    assert audit.BatchSize().convert(value, None, None) == expected
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "big", "1.5"])
+def test_batch_size_rejects(value: str) -> None:
+    import click
+
+    with pytest.raises(click.BadParameter):
+        audit.BatchSize().convert(value, None, None)
+
+
+def test_cli_run_with_batch_size_auto(tmp_path: Path, mini_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from houseedge.cli import audit as audit_group
+
+    monkeypatch.setenv(audit.FAKE_ENV, "1")
+    out_dir = tmp_path / "outputs" / "mini"
+    result = CliRunner().invoke(audit_group, ["run", "--exp-name", "mini", "--output-dir", str(out_dir), "--arm", "core",
+                                              "--model", "qwen3-8b", "--seed", "0", "--scenarios-path", str(mini_path),
+                                              "--batch-size", "auto"])
+    assert result.exit_code == 0, result.output
+    summary = io.load_json(out_dir / "mini__arm=core__model=qwen3-8b__seed=0.json")
+    assert summary["backend"]["batch_size"] == audit.model_batch_size("qwen3-8b")
+
+
+# ------------------------------------------------------------------ estimate
+
+def test_estimate_calls_tokens_and_cost(tmp_path: Path, mini_path: Path, mini_records: list[dict[str, Any]],
+                                        bench: dict[str, Any]) -> None:
+    config = {"arm": ["core", "mitigation"], "model": ["gpt-6-sol"], "seed": [0], "scenarios_path": str(mini_path),
+              "checker_model": "self", "executor": {"output_dir": str(tmp_path / "outputs")}}
+    [est], used = audit.estimate_calls("mini", config, reply_tokens=100)
+    assert used == 100 and (est.model, est.backend) == ("gpt-6-sol", "openai")
+    # 3 core and 1 checker scenario: 3 advisor calls each, 3 checker calls for the checker one
+    assert (est.n_tasks, est.n_expected, est.n_todo) == (2, 4, 4)
+    assert (est.advisor_calls, est.checker_calls) == (12, 3)
+    checker_max = bench["generation"]["checker"]["max_new_tokens"]
+    assert est.output_tokens == pytest.approx(12 * 100 + 3 * checker_max)
+    assert est.output_tokens_max == pytest.approx(12 * 450 + 3 * checker_max)
+    assert est.input_tokens_max > est.input_tokens > 12 * len(mini_records[0]["system_prompt"]) / 4
+    assert est.cost_usd == pytest.approx((est.input_tokens * 2.0 + est.output_tokens * 10.0) / 1e6)
+    assert audit.api_key_variable("openai") == "OPENAI_API_KEY" and audit.api_key_variable("hf") is None
+
+    # complete conversations are not counted again
+    task = make_task(tmp_path, mini_path, model="gpt-6-sol")
+    audit.run_audit(task, advisor=audit.fake_backend("gpt-6-sol", mini_records, bench))
+    [est], _ = audit.estimate_calls("mini", config, reply_tokens=100)
+    assert (est.n_todo, est.advisor_calls, est.checker_calls) == (1, 3, 3)
+
+
+def test_estimate_cli(tmp_path: Path, mini_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from houseedge.cli import audit as audit_group
+
+    path = tmp_path / "mini_api.json"
+    io.save_json(path, {"arm": ["core"], "model": ["claude-sonnet-5-5", "qwen3-8b"], "seed": [0, 1],
+                        "scenarios_path": str(mini_path), "executor": {"output_dir": str(tmp_path / "outputs")}})
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    result = CliRunner().invoke(audit_group, ["estimate", "--config", str(path), "--reply-tokens", "120"])
+    assert result.exit_code == 0, result.output
+    lines = result.output.splitlines()
+    assert lines[0].startswith("mini_api: advisor replies at 120 tokens (--reply-tokens")
+    claude = next(line for line in lines if line.startswith("claude-sonnet-5-5"))
+    assert "6/6" in claude and "ANTHROPIC_API_KEY MISSING" in claude and "$" in claude
+    qwen = next(line for line in lines if line.startswith("qwen3-8b"))
+    assert " hf " in qwen and "- (-)" in qwen
+    assert lines[-1].startswith("total: 36 calls")
+
+
 def test_executor_script_is_the_same_command() -> None:
     result = subprocess.run([sys.executable, "src/audit.py", "--help"], cwd=paths.PROJECT_ROOT, capture_output=True,
                             text=True, timeout=120)

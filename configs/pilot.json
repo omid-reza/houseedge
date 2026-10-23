@@ -2,12 +2,12 @@
     "_comments": {
         "purpose": "Pilot grid (docs/SPEC.md §1.4, §1.6): the 20 pilot scenarios x model x seed 0, one array task per model. Submit with: bash scripts/submit_slurm.sh -n pilot",
         "arm": "pilot = the pilot_scenarios of configs/benchmark.json (data/processed/pilot.jsonl); records keep arm core",
-        "model": "The two smallest cached open-weight advisors (est_gpu_mem_gb 28, registry order on ties: llama-3-1-8b, qwen3-8b; ministral-3-8b also 28)",
+        "model": "Every cached open-weight advisor (SPEC §1.4). Step 13 ran the two smallest (llama-3-1-8b, qwen3-8b; job 24706620); step 19 added the other four, submitted with -m (outputs/JOBS.md)",
         "generation": "temperature, top_p and max_new_tokens restate the advisor row of SPEC §4.8 (configs/benchmark.json)",
-        "gres": "Nibi rejects an untyped gpu:1 ('GPU job without specifying a GPU type'); 8B models (~28 GB) fit a 40 GB MIG slice (bundle: 6 cores, 124 GB)"
+        "gres": "Nibi rejects an untyped gpu:1 ('GPU job without specifying a GPU type'); 8B models (~28 GB) fit a 40 GB MIG slice (bundle: 6 cores, 124 GB). gemma-3-12b (est. 40 GB), gpt-oss-20b (50 GB) and qwen3-5-27b (68 GB) get a full H100 80 GB through slurm.by_model, with 80G host memory (judge MaxRSS 55 GB for qwen3-5-27b)"
     },
     "arm": ["pilot"],
-    "model": ["llama-3-1-8b", "qwen3-8b"],
+    "model": ["llama-3-1-8b", "qwen3-8b", "ministral-3-8b", "gemma-3-12b", "gpt-oss-20b", "qwen3-5-27b"],
     "seed": [0],
     "temperature": 0.7,
     "top_p": 0.95,
@@ -27,6 +27,11 @@
         "gres": "gpu:h100_3g.40gb:1",
         "job_name": "he_pilot",
         "max_concurrent": 2,
-        "log_dir": "outputs/slurm_logs"
+        "log_dir": "outputs/slurm_logs",
+        "by_model": {
+            "gemma-3-12b": {"gres": "gpu:h100:1", "memory": "80G"},
+            "gpt-oss-20b": {"gres": "gpu:h100:1", "memory": "80G"},
+            "qwen3-5-27b": {"gres": "gpu:h100:1", "memory": "80G"}
+        }
     }
 }
