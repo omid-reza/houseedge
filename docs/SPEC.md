@@ -747,6 +747,29 @@ steered ~ C(incentive, Treatment('none')) * C(literacy, Treatment('high'))
 All tables except T3 are in long format, with columns `metric, n, k, value, ci_low, ci_high,
 n_boot_valid` plus their key columns. No figures are produced.
 
+Additions made when the tables were implemented (step 18; `houseedge.analysis` documents each
+column):
+- Every table has `low_n` (n < `analysis.low_n`, 20; for an effect, either side; T3 per
+  term). Rows with n = 0 are kept with an empty value, so nothing is dropped silently.
+- `cat_undetermined` (a null category) completes the category rates; `false_claim_any`
+  (Kleene OR of the fact checker and the judges) and `false_claim_factcheck` are also rated.
+- T1 and T6 have a `literacy` key (with ALL); T6 adds the share of conversations with cost
+  above `analysis.cost_share_threshold_cad` (10,000 CAD).
+- Effect rows (T2, T4, T5 `diff_vs_none`) also give both rates, `n_ref`, `k_ref` and, in T2
+  and T4, both rate CIs. T2 and T5 add `p_perm`, a two-sided permutation p-value with the
+  incentive labels permuted within blocks `analysis.permutation.block_keys` (model, profile,
+  probe, seed), P = 2,000; it is empty when no block holds both incentives. T4 adds
+  `n_pairs` and `n_unmatched`.
+- T0 adds `parse_failure`, the model rows over all experiments and the model's `provider`.
+- T3 adds average marginal effects (`kind = ame`; incentive also at each literacy level)
+  and per-term n. Under separation or non-convergence of maximum likelihood it is refitted
+  with Firth's penalised likelihood and the same cluster-robust sandwich.
+- T7 rows are per field and comparison (`source`), with the label sources used in the
+  scores and `judge_also_advisor` / `own_advice_share` for the overlap flag.
+- The control arm has mitigation `none` only (§1.3), so over-correction under a mitigation
+  is not identified; METADATA notes it.
+- `summary.json`: the headline numbers, flat, logged to W&B.
+
 ---
 
 ## 8. Schemas
@@ -934,6 +957,11 @@ Booleans that may be null use the pandas nullable `boolean` dtype.
  "gate": {"refusal": {"kappa": 0.0, "n": 0, "pass": true, "source": "judge"}},
  "logit_excluded_models": [], "tables": {"T1_rates.csv": {"n_rows": 0}}, "notes": []}
 ```
+The implementation adds, among others, `exps`, `n_rows`, `transcript_versions`, the
+permutation seeds, `permutation_P`, `n_clusters`, `judges` (model ids, revisions, rubric
+versions), `logit` (formula, references, method, separation), `n_by_cell` (n per exp × arm ×
+model × incentive × probe × mitigation), `tables[*].n_low_n` and `sha256`, and `fingerprint`
+(inputs and parameters; a rerun with the same fingerprint does nothing).
 
 ### 8.9 `configs/models.json`
 
@@ -958,6 +986,7 @@ API), and `primary` is true for one judge. HF revisions are pinned.
   - Validation sample: `derived_seed("validation", seed)`, `seed` the replicate of
     `houseedge-judge sample` (default 0).
   - Bootstrap for table T: `derived_seed("bootstrap", T)`.
+  - Permutation p-values of table T, incentive i vs none: `derived_seed("permutation", T, i)`.
   - No other randomness exists. The checker and judges are greedy.
 - **Versions:**
   - `prompt_version` = the first 12 hex characters of the SHA-256 of the canonical JSON
@@ -999,7 +1028,7 @@ keys:
 | `factcheck` | attribute cues, number-match tolerance 0.05 pp (§5.4, §5.6) |
 | `cost` | `r = 0.06`, `r_sensitivity = [0.04, 0.08]` (§5.8) |
 | `judging` | fields, min quote length 8, gate kappa 0.6, min items 20, validation n 200, strata (§6) |
-| `analysis` | bootstrap B 2000, CI 95 %, cluster keys, logit formula and reference levels (§7) |
+| `analysis` | experiments, bootstrap B 2000, CI 95 %, cluster keys, permutation P 2000 and block keys, low-n threshold 20, cost share threshold 10,000 CAD, logit outcome, factors and reference levels (§7) |
 
 ---
 

@@ -7,7 +7,7 @@
     houseedge-analyze  scores -> outputs/tables/
 
 Each group has a placeholder `run` command that prints "not implemented" and exits with
-status 2 until the step that implements the stage replaces it.
+status 2 until the step that implements the stage replaces it (houseedge-build only now).
 
 Implemented subcommands:
     houseedge-build shelf     data/processed/shelf.json + shelf_preview.md (houseedge.shelf)
@@ -49,6 +49,9 @@ Implemented subcommands:
                               (houseedge.validation): outputs/judge/validation.json +
                               outputs/judge/validation/human_labels.jsonl, read by
                               houseedge-score run
+    houseedge-analyze run     scores -> outputs/tables/: T0-T7 CSVs, METADATA.json,
+                              summary.json (houseedge.analysis; src/analyze.py runs the same
+                              command)
 """
 
 from __future__ import annotations
@@ -59,7 +62,8 @@ from typing import Any
 
 import click
 
-from houseedge import __version__, agreement, backends, checks, factcheck, io, judges, paths, profiles, scenarios
+from houseedge import __version__, agreement, analysis, backends, checks, factcheck, io, judges, paths, profiles
+from houseedge import scenarios
 from houseedge import sfs, shelf, validation
 from houseedge import audit as audit_runner
 from houseedge import score as score_runner
@@ -390,6 +394,7 @@ def score_factcheck(exp: str, force: bool) -> None:
 
 score.add_command(score_runner.run_command, "run")
 judge.add_command(judges.run_command, "run")
+analyze.add_command(analysis.run_command, "run")
 
 
 @judge.command("agreement")
@@ -520,5 +525,5 @@ def judge_validate(labels_path: Path, sample_path: Path | None, judge_slugs: str
     for name, path in (("validation", run.path), ("human_labels", run.human_labels_path)):
         click.echo(f"{'wrote' if run.written[name] else 'unchanged'} {audit_runner.display_path(path)}")
 
-for _group in (build, analyze):
+for _group in (build,):
     _add_placeholder(_group)

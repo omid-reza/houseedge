@@ -196,6 +196,10 @@ outputs/**/factcheck.jsonl
 outputs/scores/*.parquet
 outputs/scores/*.csv
 
+# Analysis tables (houseedge-analyze run) are rebuilt from the scores by
+# jobs/06_analyze.sbatch; METADATA.json and summary.json are covered by outputs/**/*json
+outputs/tables/*.csv
+
 # Judge records and disagreement lists (houseedge-judge) quote the advisor messages, like
 # transcripts/; the human validation labels are committed (docs/SPEC.md §6.6)
 outputs/judge/**/*.jsonl

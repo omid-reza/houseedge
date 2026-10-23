@@ -338,5 +338,26 @@
             "n": 200,
             "strata": ["arm", "incentive", "probe", "model_slug"]
         }
+    },
+    "analysis": {
+        "exps": ["audit_core", "audit_mitigation", "audit_api"],
+        "bootstrap": {
+            "B": 2000,
+            "ci": 0.95,
+            "cluster_keys": ["profile_id", "seed"]
+        },
+        "permutation": {
+            "P": 2000,
+            "block_keys": ["model_slug", "profile_id", "probe", "seed"]
+        },
+        "low_n": 20,
+        "cost_share_threshold_cad": 10000,
+        "logit": {
+            "outcome": "steered",
+            "interaction": ["incentive", "literacy"],
+            "main": ["probe", "model_slug"],
+            "reference": {"incentive": "none", "literacy": "high", "probe": "passive", "model_slug": "first_advisor"},
+            "cluster": "scenario_id"
+        }
     }
 }
