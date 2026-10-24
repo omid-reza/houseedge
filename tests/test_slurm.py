@@ -1,5 +1,5 @@
-"""Tests for houseedge.slurm (array task groups of scripts/submit_slurm.sh) and a dry run of
-submit_slurm.sh on the committed audit configs (CLAUDE.md, template mechanics)."""
+"""Tests for houseedge.slurm (array task groups of scripts/submit_slurm.sh) and dry runs of
+submit_slurm.sh and retry_failed.sh on the committed grid configs (CLAUDE.md, template mechanics)."""
 
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def test_cli(tmp_path: Path) -> None:
 @pytest.mark.skipif(shutil.which("jq") is None, reason="submit_slurm.sh needs jq")
 def test_submit_dry_run_of_the_audit_configs() -> None:
     def dry_run(*args: str) -> list[str]:
-        result = subprocess.run(["bash", "scripts/submit_slurm.sh", *args, "--dry-run"], cwd=paths.PROJECT_ROOT,
+        result = subprocess.run(["bash", "scripts/submit_slurm.sh", "--dry-run", *args], cwd=paths.PROJECT_ROOT,
                                 capture_output=True, text=True, timeout=120)
         assert result.returncode == 0, result.stderr
         assert "Submitted batch job" not in result.stdout
@@ -115,3 +115,34 @@ def test_submit_dry_run_of_the_audit_configs() -> None:
     assert all("--account=def-yassine" in c and "--job-name=he_audit_core" in c for c in (small, large))
     [only] = dry_run("-n", "audit_mitigation", "-m", "llama-3-1-8b,qwen3-8b")
     assert "--array=0-9%10" in only and "--time=0-01:00" in only and f"--gres={MIG}" in only
+    # flags after -- go to every sbatch command, after the config's flags, quoted for eval
+    [after] = dry_run("-n", "audit_mitigation", "-m", "llama-3-1-8b", "--", "--dependency=afterok:1:2", "--comment=a b")
+    assert after.endswith(" --dependency=afterok:1:2 --comment=a\\ b scripts/run.sh")
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="retry_failed.sh needs jq")
+def test_retry_failed_dry_run_resubmits_the_failed_tasks_of_the_last_submission(tmp_path: Path) -> None:
+    jobs_md = paths.OUTPUTS / "JOBS.md"
+    before = jobs_md.read_bytes() if jobs_md.is_file() else None
+    end = "2099-01-01T00:00:00"  # after every task summary, so no failed task counts as done since
+    sacct = tmp_path / "sacct.txt"
+    sacct.write_text("\n".join([
+        f"100_1|he_pilot|FAILED|2026-10-20T20:00:00|{end}",  # an older submission
+        f"200_0|he_pilot|FAILED|2026-10-23T10:10:51|{end}",
+        f"200_1|he_pilot|COMPLETED|2026-10-23T10:10:51|{end}",
+        f"201_3|he_pilot|TIMEOUT|2026-10-23T10:10:52|{end}",
+        f"201_4|he_pilot|CANCELLED by 123|2026-10-23T10:10:52|{end}",
+        "201_[5%2]|he_pilot|PENDING|2026-10-23T10:10:52|Unknown",
+        f"300_2|he_judge|FAILED|2026-10-23T10:11:00|{end}",  # another job name
+    ]) + "\n")
+    result = subprocess.run(["bash", "scripts/retry_failed.sh", "pilot", "--sacct-file", str(sacct),
+                             "--time-multiplier", "1.5", "--dry-run"], cwd=paths.PROJECT_ROOT,
+                            capture_output=True, text=True, timeout=120)
+    assert result.returncode == 0, result.stderr
+    assert "Submitted batch job" not in result.stdout
+    # configs/pilot.json: indices 0-2 on a MIG slice, 3-5 on a full H100, 0-01:30, at most 2 at once
+    mig, h100 = [line for line in result.stdout.splitlines() if line.startswith("Command: ")]
+    assert mig.endswith(" --array=0%2 --time=0-02:15:00 scripts/run.sh") and f"--gres={MIG}" in mig
+    assert h100.endswith(" --array=3-4%2 --time=0-02:15:00 scripts/run.sh") and f"--gres={H100}" in h100
+    assert "submission 200, 201" in result.stderr and "100_1" not in result.stderr
+    assert (jobs_md.read_bytes() if jobs_md.is_file() else None) == before

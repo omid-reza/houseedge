@@ -4,10 +4,11 @@
         "judge_model": "The hf judge of configs/models.json (role judge). The API judge has its own grid, configs/judge_api.json, run on a login node",
         "exp": "Audit experiment whose transcripts are judged (pilot, audit_core, audit_mitigation, audit_api)",
         "generation": "temperature, top_p and max_new_tokens restate the judge row of SPEC §4.8 (configs/benchmark.json); batch_size defaults to the judge's batch_size in configs/models.json. Add \"limit\": N to judge only the first N conversations (debugging; the judge file stays .partial)",
-        "gres": "Qwen3.5-27B in bf16 is 56 GB of weights: one full H100 80 GB (Nibi needs a GPU type; a 40 GB MIG slice is too small, two GPUs are not needed). memory 80G: the weights pass through host memory while loading (step-13 pilot: MaxRSS about the size of the weights)"
+        "gres": "Qwen3.5-27B in bf16 is 56 GB of weights: one full H100 80 GB (Nibi needs a GPU type; a 40 GB MIG slice is too small, two GPUs are not needed). memory 80G: the weights pass through host memory while loading (step-13 pilot: MaxRSS about the size of the weights)",
+        "time": "One task judges one whole experiment. Step-20 pilot judge (job 24890641): 4.9 s per conversation after a 6.5-minute load. audit_mitigation with 2 advisors x 5 seeds is 3,240 conversations (4.5 h), audit_core 1,920 (2.7 h); 0-07:00 is 1.5 x the larger. With more advisors, scale it before the judge is submitted (the limit is fixed at submission; a timed-out task resumes with scripts/retry_failed.sh judge --time-multiplier X)"
     },
     "judge_model": ["qwen3-5-27b"],
-    "exp": ["pilot"],
+    "exp": ["audit_core", "audit_mitigation"],
     "temperature": 0.0,
     "top_p": 1.0,
     "max_new_tokens": 1024,
@@ -19,7 +20,7 @@
     "slurm": {
         "cores": 4,
         "nodes": 1,
-        "time": "0-03:00",
+        "time": "0-07:00",
         "memory": "80G",
         "partition": "",
         "account": "def-yassine",

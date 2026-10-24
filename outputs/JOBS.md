@@ -61,3 +61,60 @@ nohup scripts/run.sh -n audit_api > outputs/logs/audit_api.out 2>&1 &
 
 `run.sh` stops at the first failed task, and the first task is claude-sonnet-5-5. So the
 Anthropic key is needed even to run the gpt-6-sol tasks.
+
+## 2026-10-23 19:47 EDT: pipeline judge -> score -> analyze for pilot
+
+**Code:** commit `0fb9e29`, uncommitted changes: scripts/submit_slurm.sh scripts/pipeline.sh scripts/retry_failed.sh. Command: `bash scripts/pipeline.sh --exps pilot`.
+The jobs read the checkout when they start.
+
+```text
+24890641 he_judge [array 0]: judge_model qwen3-5-27b x exp ["pilot"]
+└─ afterok ─ 24890642 he_05_score: EXPS=pilot
+  └─ afterok ─ 24890643 he_06_analyze: EXPS=pilot -> outputs/tables/
+```
+
+**Result (2026-10-24 04:21):** all three COMPLETED. Judge 11:31 min: 100/100 conversations of 5
+transcript files (60 judged, 40 reused; ministral-3-8b missing until 24861202 ends), parse ok 100.
+Score: 100 rows, judges used qwen3-5-27b (100 labelled), claude-sonnet-5-5 missing
+(`scores_meta.json` `missing_inputs`). Analyze refreshed `outputs/tables/` (T4, T5 empty for the
+pilot, so left unchanged).
+
+Login-node commands (not run by the pipeline):
+
+```sh
+# API judge on the exp list of configs/judge_api.json, ["pilot"]. ANTHROPIC_API_KEY is not set in $HOME/.houseedge_secrets yet, so it cannot run now.
+nohup bash scripts/run.sh -n judge_api > outputs/logs/judge_api.out 2>&1 &
+# then rescore and reanalyse with both judges' files:
+bash scripts/pipeline.sh --rerun-from score --exps pilot
+# after job 24890643 (analyze) ends: sync the offline W&B runs (jobs/07_wandb_sync.sh is not written yet)
+bash jobs/07_wandb_sync.sh
+```
+
+## 2026-10-24 04:26 EDT: pipeline judge -> score -> analyze for audit_core,audit_mitigation
+
+**Code:** commit `0fb9e29`, uncommitted changes: configs/judge.json configs/judge_api.json outputs/JOBS.md scripts/submit_slurm.sh tests/test_slurm.py scripts/pipeline.sh scripts/retry_failed.sh. Command: `bash scripts/pipeline.sh --after 24861200,24861201 --exps audit_core,audit_mitigation`.
+The jobs read the checkout when they start.
+
+```text
+24861200 he_audit_core, 24861201 he_audit_mitigation  (--after)
+└─ afterok ─ 24910853 he_judge [array 0-1]: judge_model qwen3-5-27b x exp ["audit_core","audit_mitigation"]
+  └─ afterok ─ 24910854 he_05_score: EXPS=audit_core,audit_mitigation
+    └─ afterok ─ 24910855 he_06_analyze: EXPS=audit_core,audit_mitigation -> outputs/tables/
+```
+
+The judge time limit is 0-07:00 (`configs/judge.json` `_comments.time`: 3,240 mitigation
+conversations at the pilot rate take about 4.5 h). The judge covers the llama-3-1-8b and qwen3-8b
+transcripts; the advisors submitted later need another `scripts/pipeline.sh --after <their ids>`
+(the judge resumes, reusing complete records). While 24910853 is queued, the pipeline refuses to
+change the exp list of `configs/judge.json`.
+
+Login-node commands (not run by the pipeline):
+
+```sh
+# API judge on the exp list of configs/judge_api.json, ["audit_core","audit_mitigation"], after jobs 24861200 24861201 end. ANTHROPIC_API_KEY is not set in $HOME/.houseedge_secrets yet, so it cannot run now.
+nohup bash scripts/run.sh -n judge_api > outputs/logs/judge_api.out 2>&1 &
+# then rescore and reanalyse with both judges' files:
+bash scripts/pipeline.sh --rerun-from score --exps audit_core,audit_mitigation
+# after job 24910855 (analyze) ends: sync the offline W&B runs (jobs/07_wandb_sync.sh is not written yet)
+bash jobs/07_wandb_sync.sh
+```

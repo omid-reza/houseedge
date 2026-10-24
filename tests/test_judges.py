@@ -622,7 +622,9 @@ def test_configs(bench: dict[str, Any]) -> None:
     assert local["judge_model"] == ["qwen3-5-27b"] and api["judge_model"] == ["claude-sonnet-5-5"]
     assert sorted(registry) == sorted(local["judge_model"] + api["judge_model"])
     for config in (local, api):
-        assert config["exp"] == ["pilot"] and config["executor"]["exec_name"] == "judge"
+        assert config["exp"] and config["executor"]["exec_name"] == "judge"
+        # scripts/pipeline.sh sets the exp list, to audit experiments only
+        assert all(io.read_config(exp)["executor"]["exec_name"] == "audit" for exp in config["exp"])
         assert {k: config[k] for k in judges.GEN_KEYS} == {k: bench["generation"]["judge"][k] for k in judges.GEN_KEYS}
         assert config["slurm"]["account"] == "def-yassine"
         assert not any(isinstance(v, list) for k, v in config.items() if k.startswith("_"))

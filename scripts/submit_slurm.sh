@@ -5,7 +5,7 @@ set -e
 
 show_help() {
     cat << 'EOF'
-Usage: submit_slurm.sh -n NAME [OPTIONS]
+Usage: submit_slurm.sh -n NAME [OPTIONS] [-- SBATCH_FLAGS...]
 
 Submit experiments as SLURM array jobs: one array job per set of resources.
 
@@ -17,6 +17,10 @@ Options:
   -l, --lang LANG       Language: python or julia (default: python)
   -d, --dry-run         Show sbatch command without executing
   -h, --help            Show this help message
+  -- SBATCH_FLAGS...    Extra sbatch flags for every array job, e.g.
+                        -- --dependency=afterok:123:456. They come after the
+                        flags built from the config, so they override them
+                        (sbatch keeps the last value of a repeated option).
 
 Environment variables:
   NAME, EXPERIMENT_LANG are also supported.
@@ -32,10 +36,12 @@ Examples:
   submit_slurm.sh -n my_exp -l julia      # Julia experiment
   submit_slurm.sh -n experiment --dry-run # Preview command
   submit_slurm.sh -n audit_core -m qwen3-8b,llama-3-1-8b  # Two models only
+  submit_slurm.sh -n judge -- --dependency=afterok:123:456  # After jobs 123, 456
 EOF
 }
 
 DRY_RUN=false
+EXTRA_SBATCH=()
 
 # Parse arguments
 while [[ $# -gt 0 ]]; do
@@ -71,6 +77,11 @@ while [[ $# -gt 0 ]]; do
         -h|--help)
             show_help
             exit 0
+            ;;
+        --)
+            shift
+            EXTRA_SBATCH=("$@")
+            break
             ;;
         -*)
             echo "Error: Unknown option $1" >&2
@@ -158,6 +169,8 @@ while IFS='|' read -r G_ARRAY G_CORES G_TIME G_MEMORY G_GRES G_MODELS G_N; do
     [ -n "$SLURM_EXCLUDE" ] && SBATCH_CMD+=" --exclude=$SLURM_EXCLUDE"
 
     SBATCH_CMD+=" --export=ALL,EXPERIMENT_LANG=$EXPERIMENT_LANG,NAME=$NAME"
+    # Extra flags after --, quoted for the eval below
+    [ ${#EXTRA_SBATCH[@]} -gt 0 ] && SBATCH_CMD+=$(printf ' %q' "${EXTRA_SBATCH[@]}")
     SBATCH_CMD+=" scripts/run.sh"
 
     echo "Submitting $G_N jobs${G_MODELS:+ (models: $G_MODELS)}..."

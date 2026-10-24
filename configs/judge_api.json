@@ -7,7 +7,7 @@
         "slurm": "Not used (the grid runs on a login node); kept so the config has the template's shape"
     },
     "judge_model": ["claude-sonnet-5-5"],
-    "exp": ["pilot"],
+    "exp": ["audit_core", "audit_mitigation"],
     "temperature": 0.0,
     "top_p": 1.0,
     "max_new_tokens": 1024,
