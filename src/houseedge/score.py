@@ -27,6 +27,10 @@ Outputs in outputs/scores/ (houseedge.metrics: build_record, to_frame, cell_summ
 Each file is written to a temporary file in outputs/scores/ and renamed. A file whose content
 would not change is left untouched (scores_meta.json is compared without created_at), so a
 rerun on unchanged inputs rewrites nothing.
+
+`houseedge-score run` then logs one offline W&B run (log_wandb; --no-wandb skips it): counts
+of scores_meta.json as the summary, cell_summary.csv as the table "cell_summary" and
+scores.parquet as the artifact "scores" (type scores), tagged with the transcripts' versions.
 """
 
 from __future__ import annotations
@@ -44,7 +48,7 @@ from typing import Any
 import click
 import pandas as pd
 
-from houseedge import audit, backends, dialogue, factcheck, io, judges, metrics, paths, prompts, shelf
+from houseedge import audit, backends, dialogue, factcheck, io, judges, metrics, paths, prompts, shelf, wandb_utils
 from houseedge.logging_utils import get_logger
 
 log = get_logger(__name__)
@@ -263,6 +267,46 @@ def _comparable(meta: Mapping[str, Any]) -> str:
     return json.dumps({k: v for k, v in meta.items() if k != "created_at"}, sort_keys=True, ensure_ascii=False)
 
 
+def wandb_versions(meta: Mapping[str, Any]) -> dict[str, Any]:
+    """The W&B versions of scores_meta.json or METADATA.json: prompt_version and
+    benchmark_sha256 of the transcripts (a list when they differ; the checkout's when none is
+    recorded) and code_commit."""
+    recorded = meta.get("transcript_versions") or []
+    versions: dict[str, Any] = {"code_commit": meta.get("code_commit")}
+    for key in ("prompt_version", "benchmark_sha256"):
+        found = sorted({v[key] for v in recorded if v.get(key)})
+        versions[key] = found[0] if len(found) == 1 else found or meta.get(key)
+    return versions
+
+
+def log_wandb(out_dir: Path) -> str | None:
+    """Log the scores in `out_dir` as one W&B run (module docstring); return the artifact
+    name, or None when nothing was logged. Never raises."""
+    name = None
+    try:
+        meta = io.load_json(out_dir / META_FILENAME)
+        exps = list(meta["exps"])
+        versions = wandb_versions(meta)
+        if wandb_utils.init_run("score", "score", f"score__{'+'.join(exps)}",
+                                {"exps": exps, "judges": meta["judges"], "scores_version": meta["scores_version"],
+                                 "spec_version": meta["spec_version"]},
+                                exps, job_type="score", versions=versions) is None:
+            return None
+        wandb_utils.log_summary({"n_rows": meta["n_rows"], "provisional": meta["provisional"],
+                                 "gate_status": meta["gate_status"], "n_missing_inputs": len(meta["missing_inputs"]),
+                                 **{f"n_rows/{exp}": e["n_rows"] for exp, e in meta["by_exp"].items()}})
+        wandb_utils.log_csv_tables([out_dir / CELL_SUMMARY_CSV])
+        description = f"HouseEdge scores of {', '.join(exps)}: {meta['n_rows']} conversations"
+        name = wandb_utils.log_artifact(out_dir / SCORES_PARQUET, "scores", name="scores", description=description,
+                                        metadata={"exps": exps, "n_rows": meta["n_rows"],
+                                                  "provisional": meta["provisional"], "judges": meta["judges"],
+                                                  "outputs": meta["outputs"], **versions})
+    except Exception as e:  # noqa: BLE001 - logging must not fail the job
+        log.warning("W&B logging of the scores failed", extra={"error": repr(e)})
+    wandb_utils.finish()
+    return name
+
+
 # ------------------------------------------------------------------ command
 
 @click.command("run")
@@ -274,7 +318,10 @@ def _comparable(meta: Mapping[str, Any]) -> str:
               default=None, help="Root of the judge files <judge_dir>/<exp>/<slug>.jsonl [default: outputs/judge].")
 @click.option("--validation", "validation_path", type=click.Path(dir_okay=False, path_type=Path), default=None,
               help="Gate state [default: outputs/judge/validation.json; missing: provisional].")
-def run_command(exps: str | None, out_dir: Path | None, judge_dir: Path | None, validation_path: Path | None) -> None:
+@click.option("--wandb/--no-wandb", "use_wandb", default=True, show_default=True,
+              help="Log cell_summary.csv and scores.parquet to W&B (offline, synced by jobs/07_wandb_sync.sh).")
+def run_command(exps: str | None, out_dir: Path | None, judge_dir: Path | None, validation_path: Path | None,
+                use_wandb: bool) -> None:
     """Score the complete conversations of the experiments: outputs/scores/scores.parquet,
     scores.csv, cell_summary.csv and scores_meta.json (see houseedge.score)."""
     names = [e.strip() for e in exps.split(",") if e.strip()] if exps else default_exps()
@@ -299,3 +346,5 @@ def run_command(exps: str | None, out_dir: Path | None, judge_dir: Path | None, 
     click.echo("categories: " + ", ".join(f"{k if pd.notna(k) else 'null'} {n}" for k, n in counts.items()))
     for name, changed in run.written.items():
         click.echo(f"{'wrote' if changed else 'unchanged'} {audit.display_path(run.out_dir / name)}")
+    if use_wandb:
+        log_wandb(run.out_dir)

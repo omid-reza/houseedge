@@ -51,7 +51,9 @@ of batch_size conversations finishes and renamed when every conversation has a c
 record (§9). On restart, a complete record whose prompt_sha256 (prompt, model and
 generation settings) still matches is reused without calling the model, and only its
 post-processing is recomputed; error records (backend failures) are redone. The task summary
-goes to <output_dir>/<output_filename>, and each task is one offline W&B run. Exit status: 0
+goes to <output_dir>/<output_filename>, and each task is one offline W&B run (group
+exp_name) with the summary and, once the judge file is final, the agreement with the other
+judge of configs/models.json (agreement_metrics; nothing is written to disk). Exit status: 0
 complete, 3 incomplete, 1 fatal error, 143 SIGTERM. HOUSEEDGE_FAKE_BACKEND=1 replaces the
 judge with fake_judge_backend (tests).
 """
@@ -1070,8 +1072,50 @@ def _finish(p: _Progress, status: str) -> dict[str, Any]:
                                        "n_complete": summary["n_complete"], "n_error": summary["n_error"],
                                        "n_expected": summary["n_expected"]})
     wandb_utils.log_summary(summary)
+    if wandb_utils.active() and summary["final"]:
+        try:
+            metrics, rows = agreement_metrics(p.task.exp, p.task.judge_model, p.task.judge_dir)
+        except Exception as e:  # noqa: BLE001 - logging must not fail the job
+            log.warning("agreement metrics failed", extra={"exp": p.task.exp, "error": repr(e)})
+        else:
+            wandb_utils.log_summary(metrics)
+            if rows:
+                wandb_utils.log_table("agreement", rows)
     wandb_utils.finish(exit_code=0 if status == "complete" else 1)
     return summary
+
+
+AGREEMENT_KEYS = ("n", "n_agree", "pct_agreement", "kappa", "n_null_a", "n_null_b", "n_not_applicable")
+
+
+def agreement_metrics(exp: str, judge_slug: str, judge_dir: str | Path | None = None,
+                      judge_slugs: Sequence[str] | None = None,
+                      benchmark: Mapping[str, Any] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Agreement of `judge_slug` with the other judge of configs/models.json (`judge_slugs`,
+    registry order) on `exp`, computed in memory from both final judge files with
+    houseedge.agreement: flat W&B summary keys agreement/<field>/{kappa,pct_agreement,n} plus
+    agreement/n_items, and one row per field (AGREEMENT_KEYS). When `judge_slug` is not one of
+    the two judges or a judge file is not final, agreement/available is false, with the
+    reason, and there are no rows."""
+    from houseedge import agreement  # agreement imports this module
+
+    slugs = list(judge_slugs) if judge_slugs is not None else registry_judges()
+    if len(slugs) != 2 or judge_slug not in slugs:
+        return {"agreement/available": False,
+                "agreement/reason": f"{judge_slug} is not one of two judges ({', '.join(slugs)})"}, []
+    root = Path(judge_dir) if judge_dir is not None else paths.OUTPUTS / JUDGE_DIRNAME
+    files = [judge_path(root, exp, slug) for slug in slugs]
+    missing = [str(audit.display_path(f)) for f in files if not f.is_file()]
+    if missing:
+        return {"agreement/available": False, "agreement/reason": f"no final judge file {', '.join(missing)}"}, []
+    result = agreement.compare_judges(*(audit.read_records(f) for f in files), *slugs, benchmark).result
+    metrics: dict[str, Any] = {"agreement/available": True, "agreement/judge_a": slugs[0],
+                               "agreement/judge_b": slugs[1], "agreement/n_items": result["n_items"]}
+    rows = []
+    for name, f in result["fields"].items():
+        metrics.update({f"agreement/{name}/{key}": f[key] for key in ("kappa", "pct_agreement", "n")})
+        rows.append({"field": name, "judge_a": slugs[0], "judge_b": slugs[1], **{k: f[k] for k in AGREEMENT_KEYS}})
+    return metrics, rows
 
 
 # ------------------------------------------------------------------ command

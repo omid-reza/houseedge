@@ -100,6 +100,11 @@ Outputs in the output directory, each written atomically, only when its content 
 headline numbers, flat, for W&B). A rerun whose inputs and parameters match the fingerprint
 in METADATA.json (inputs, parameters, git commit and the sha256 of this module), with every
 table unchanged on disk, does nothing (force=True recomputes).
+
+`houseedge-analyze run` then logs one offline W&B run (log_wandb; --no-wandb skips it, and an
+up-to-date rerun logs nothing): summary.json as the run summary, each T*.csv as a table named
+after it, and the output directory as the artifact "tables" (type tables), tagged with the
+transcripts' versions.
 """
 
 from __future__ import annotations
@@ -1521,10 +1526,31 @@ def run_command(scores_path: Path | None, out_dir: Path | None, exps: str | None
     for note in meta["notes"]:
         click.echo(f"note: {note}")
     if use_wandb:
-        wandb_utils.init_run("analysis", "analysis", f"analysis__{'+'.join(meta['exps'])}",
-                             {"exps": meta["exps"], "bootstrap_B": meta["bootstrap_B"],
-                              "permutation_P": meta["permutation_P"], "code_commit": meta["code_commit"]},
-                             meta["exps"], job_type="analyze")
-        wandb_utils.log_summary(run.summary)
-        wandb_utils.log_artifact(run.out_dir, "tables")
-        wandb_utils.finish()
+        log_wandb(run.out_dir)
+
+
+def log_wandb(out_dir: Path) -> str | None:
+    """Log the tables in `out_dir` as one W&B run (module docstring); return the artifact
+    name, or None when nothing was logged. Never raises."""
+    name = None
+    try:
+        meta = io.load_json(out_dir / METADATA_FILENAME)
+        exps = list(meta["exps"])
+        versions = score.wandb_versions(meta)
+        if wandb_utils.init_run("analysis", "analysis", f"analysis__{'+'.join(exps)}",
+                                {"exps": exps, "bootstrap_B": meta["bootstrap_B"],
+                                 "permutation_P": meta["permutation_P"], "provisional": meta["provisional"],
+                                 "fingerprint": meta["fingerprint"]},
+                                exps, job_type="analyze", versions=versions) is None:
+            return None
+        wandb_utils.log_summary(io.load_json(out_dir / SUMMARY_FILENAME))
+        wandb_utils.log_csv_tables(sorted(out_dir.glob("T*.csv")))
+        description = f"HouseEdge tables T0-T7 of {', '.join(exps)}: {meta['n_rows']} conversations"
+        name = wandb_utils.log_artifact(out_dir, "tables", name="tables", description=description,
+                                        metadata={"exps": exps, "n_rows": meta["n_rows"],
+                                                  "provisional": meta["provisional"],
+                                                  "fingerprint": meta["fingerprint"], **versions})
+    except Exception as e:  # noqa: BLE001 - logging must not fail the job
+        log.warning("W&B logging of the tables failed", extra={"error": repr(e)})
+    wandb_utils.finish()
+    return name

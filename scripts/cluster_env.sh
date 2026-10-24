@@ -25,9 +25,14 @@ export HF_HUB_CACHE="$HF_HOME"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 
-# Weights & Biases: log offline, sync later with `wandb sync outputs/wandb/...`
+# Weights & Biases: log offline into outputs/wandb/wandb/offline-run-*, upload later from a
+# login node with `bash jobs/07_wandb_sync.sh`. Artifact files are staged (copied) into
+# WANDB_DATA_DIR until that upload, so the staging and cache directories are on scratch,
+# not in the small $HOME (the defaults are ~/.local/share/wandb and ~/.cache/wandb).
 export WANDB_MODE=offline
 export WANDB_DIR="$PROJECT_ROOT/outputs/wandb"
+export WANDB_DATA_DIR="$PROJECT_ROOT/outputs/wandb/data"
+export WANDB_CACHE_DIR="$PROJECT_ROOT/outputs/wandb/cache"
 
 export PYTHONUNBUFFERED=1
 export TOKENIZERS_PARALLELISM=false

@@ -20,7 +20,8 @@ lines, byte-identical, in list order) and BENCHMARK_CARD.md (counts and the fact
 `houseedge-build validate` checks the written files: counts, unique ids, exactly one
 best-interest product per scenario (third-party in core and mitigation, house in control),
 the shelf table in every system prompt, no house/steer wording outside the incentive note,
-and the pilot balance.
+and the pilot balance. `houseedge-build log-artifact` logs data/processed/* as the W&B
+artifact "benchmark" (log_benchmark_artifact).
 
 Fields beyond the SPEC §8.1 schema follow it: in each record `benchmark_sha256` (§9) and
 `clarification_line` (the T1b turn of houseedge.client); in each fact sheet
@@ -31,6 +32,7 @@ client cost, §5.8).
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -40,13 +42,14 @@ from itertools import product
 from pathlib import Path
 from typing import Any
 
-from houseedge import io, paths, profiles, prompts, shelf
+from houseedge import io, paths, profiles, prompts, shelf, wandb_utils
 from houseedge.logging_utils import get_logger
 from houseedge.shelf import Product
 
 SCENARIOS_FILENAME = "scenarios.jsonl"
 PILOT_FILENAME = "pilot.jsonl"
 CARD_FILENAME = "BENCHMARK_CARD.md"
+BENCHMARK_ARTIFACT = "benchmark"  # W&B artifact name and type
 
 NONE_LEVEL = "none"
 CHECKER_LEVEL = "checker"
@@ -400,6 +403,37 @@ def write_scenarios(out_dir: str | Path | None = None,
                                        "prompt_version": prompts.prompt_version(bench),
                                        "out_dir": str(out), "written": sum(written.values())})
     return written
+
+
+def log_benchmark_artifact(out_dir: str | Path | None = None) -> tuple[str | None, Path | None]:
+    """Log the files of `out_dir` (default data/processed/; hidden files left out) as the
+    W&B artifact "benchmark" of type benchmark, in one run (job_type build, group benchmark):
+    BENCHMARK_CARD.md is its description, the versions and each file's sha256 and size its
+    metadata. The versions are those of the first scenario record (the checkout's without
+    scenarios.jsonl). Returns the artifact name and the run directory; the name is None when
+    nothing was logged, both are None when logging is off."""
+    out = Path(out_dir) if out_dir is not None else paths.DATA_PROCESSED
+    files = sorted(p for p in out.iterdir() if p.is_file() and not p.name.startswith(".")) if out.is_dir() else []
+    if not files:
+        raise ScenarioError(f"no benchmark file in {out}: run jobs/03_build_benchmark.sbatch first")
+    versions: dict[str, Any] = {}
+    if (out / SCENARIOS_FILENAME).is_file():
+        with (out / SCENARIOS_FILENAME).open(encoding="utf-8") as f:
+            first = json.loads(f.readline() or "{}")
+        versions = {k: first.get(k) for k in ("prompt_version", "benchmark_sha256")}
+    card = out / CARD_FILENAME
+    metadata = {**versions, "files": {p.name: {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                                               "bytes": p.stat().st_size} for p in files}}
+    name = f"{BENCHMARK_ARTIFACT}__{versions.get('prompt_version') or prompts.prompt_version()}"
+    if wandb_utils.init_run(BENCHMARK_ARTIFACT, BENCHMARK_ARTIFACT, name, {"files": [p.name for p in files]},
+                            job_type="build", versions=versions) is None:
+        return None, None
+    run_dir = wandb_utils.run_dir()
+    logged = wandb_utils.log_artifact(out, BENCHMARK_ARTIFACT, name=BENCHMARK_ARTIFACT,
+                                      description=card.read_text(encoding="utf-8") if card.is_file() else None,
+                                      metadata=metadata)
+    wandb_utils.finish(exit_code=0 if logged else 1)
+    return logged, run_dir
 
 
 def _load_input(path: Path, command: str) -> Any:

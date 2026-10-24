@@ -318,7 +318,7 @@ def test_cli_run_with_batch_size_auto(tmp_path: Path, mini_path: Path, monkeypat
 
     monkeypatch.setenv(audit.FAKE_ENV, "1")
     out_dir = tmp_path / "outputs" / "mini"
-    result = CliRunner().invoke(audit_group, ["run", "--exp-name", "mini", "--output-dir", str(out_dir), "--arm", "core",
+    result = CliRunner().invoke(audit_group, ["run", "--exp", "mini", "--output-dir", str(out_dir), "--arm", "core",
                                               "--model", "qwen3-8b", "--seed", "0", "--scenarios-path", str(mini_path),
                                               "--batch-size", "auto"])
     assert result.exit_code == 0, result.output
@@ -377,11 +377,17 @@ def test_executor_script_is_the_same_command() -> None:
 
 # ------------------------------------------------------------------ wandb
 
+VERSIONS = {"prompt_version": "abcdef012345", "judge_version": "1.0", "code_commit": "c" * 40,
+            "benchmark_sha256": "b" * 64}
+
+
 class _StubRun:
-    def __init__(self) -> None:
+    def __init__(self, files_dir: str = "/runs/offline-run-x/files") -> None:
         self.summary: dict[str, Any] = {}
         self.finished: list[int | None] = []
         self.artifacts: list[Any] = []
+        self.logged: dict[str, Any] = {}
+        self.dir = files_dir
 
     def finish(self, exit_code: int | None = None) -> None:
         self.finished.append(exit_code)
@@ -389,41 +395,133 @@ class _StubRun:
     def log_artifact(self, artifact: Any) -> None:
         self.artifacts.append(artifact)
 
+    def log(self, data: dict[str, Any]) -> None:
+        self.logged.update(data)
+
 
 class _StubArtifact:
-    def __init__(self, name: str, type: str) -> None:
-        self.name, self.type, self.files = name, type, []
+    def __init__(self, name: str, type: str, description: str | None = None,
+                 metadata: dict[str, Any] | None = None) -> None:
+        self.name, self.type, self.description, self.metadata, self.files = name, type, description, metadata, []
 
-    def add_file(self, path: str) -> None:
-        self.files.append(path)
+    def add_file(self, path: str, name: str | None = None) -> None:
+        self.files.append(name or Path(path).name)
 
 
-def test_wandb_run_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    calls: list[dict[str, Any]] = []
-    run = _StubRun()
+class _StubTable:
+    def __init__(self, dataframe: Any, allow_mixed_types: bool = False) -> None:
+        self.dataframe, self.allow_mixed_types = dataframe, allow_mixed_types
+
+
+@pytest.fixture
+def stub_wandb(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """A wandb module whose init records its arguments and returns state["run"]; the
+    versions of the checkout are VERSIONS."""
+    files_dir = tmp_path / "wandb" / "wandb" / "offline-run-x" / "files"
+    state: dict[str, Any] = {"calls": [], "run": _StubRun(str(files_dir))}
 
     def init(**kwargs: Any) -> _StubRun:
-        calls.append(kwargs)
-        return run
+        state["calls"].append(kwargs)
+        return state["run"]
 
-    monkeypatch.setitem(sys.modules, "wandb", types.SimpleNamespace(init=init, Artifact=_StubArtifact))
-    monkeypatch.delenv("WANDB_MODE")
+    stub = types.SimpleNamespace(init=init, Artifact=_StubArtifact, Table=_StubTable)
+    monkeypatch.setitem(sys.modules, "wandb", stub)
+    monkeypatch.delenv("WANDB_MODE", raising=False)
+    monkeypatch.delenv("WANDB_DISABLED", raising=False)
+    monkeypatch.setattr(wandb_utils, "current_versions", lambda: dict(VERSIONS))
+    return state
+
+
+def test_wandb_run_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stub_wandb: dict[str, Any]) -> None:
+    run = stub_wandb["run"]
     monkeypatch.setenv("WANDB_ENTITY", "team")
-    assert wandb_utils.init_run("pilot", "pilot", "pilot__core__fake__s0", {"seed": 0}, ["core"]) is run
-    [kwargs] = calls
+    assert wandb_utils.init_run("pilot", "pilot", "pilot__core__fake__s0", {"seed": 0}, ["core"],
+                                versions={"prompt_version": "fedcba987654", "code_commit": None}) is run
+    [kwargs] = stub_wandb["calls"]
     assert (kwargs["project"], kwargs["entity"], kwargs["mode"], kwargs["dir"]) == (
         "houseedge", "team", "offline", str(tmp_path / "wandb"))
-    assert (kwargs["group"], kwargs["name"], kwargs["tags"]) == ("pilot", "pilot__core__fake__s0", ["pilot", "core"])
-    assert kwargs["config"] == {"exp": "pilot", "seed": 0}
+    assert (kwargs["group"], kwargs["name"]) == ("pilot", "pilot__core__fake__s0")
+    # the versions of the checkout, replaced by the given ones (None keeps the checkout's)
+    assert kwargs["config"] == {"exp": "pilot", **VERSIONS, "prompt_version": "fedcba987654", "seed": 0}
+    assert kwargs["tags"] == ["pilot", "core", "prompt_version:fedcba987654", "judge_version:1.0",
+                              f"code_commit:{'c' * 12}", f"benchmark_sha256:{'b' * 12}"]
+    assert wandb_utils.active() and wandb_utils.run_dir() == tmp_path / "wandb" / "wandb" / "offline-run-x"
     wandb_utils.log_summary({"n_complete": 3})
     (tmp_path / "t.csv").write_text("a\n1\n")
-    wandb_utils.log_artifact(tmp_path / "t.csv", "table")
+    assert wandb_utils.log_artifact(tmp_path / "t.csv", "table") == "t.csv"
     wandb_utils.finish(exit_code=1)
-    assert run.summary == {"n_complete": 3} and run.finished == [1]
-    assert (run.artifacts[0].name, run.artifacts[0].type) == ("t.csv", "table")
+    assert run.summary == {"n_complete": 3} and run.finished == [1] and not wandb_utils.active()
+    assert (run.artifacts[0].name, run.artifacts[0].type, run.artifacts[0].files) == ("t.csv", "table", ["t.csv"])
+
+
+def test_wandb_version_tags() -> None:
+    tags = wandb_utils.version_tags({"prompt_version": ["aaa", "bbb"], "judge_version": None, "code_commit": "",
+                                     "benchmark_sha256": "0123456789abcdef"})
+    assert tags == ["prompt_version:aaa", "prompt_version:bbb", "benchmark_sha256:0123456789ab"]
+    assert all(len(t) <= 64 for t in wandb_utils.version_tags({k: "x" * 100 for k in wandb_utils.VERSION_KEYS}))
+
+
+def test_wandb_current_versions() -> None:
+    from houseedge import judges
+
+    versions = wandb_utils.current_versions()
+    assert versions == {"prompt_version": prompts.prompt_version(), "judge_version": judges.JUDGE_PROMPT_VERSION,
+                        "code_commit": dialogue.code_commit(), "benchmark_sha256": prompts.benchmark_sha256()}
+
+
+def test_wandb_tables(tmp_path: Path, stub_wandb: dict[str, Any]) -> None:
+    run = stub_wandb["run"]
+    wandb_utils.init_run("analysis", None, "x", {})
+    wandb_utils.log_table("rows", [{"a": 1, "b": None}, {"a": 2, "b": "x"}])
+    (tmp_path / "T1_rates.csv").write_text("metric,value,low_n\nrate,0.5,False\nrate,,\n")
+    (tmp_path / "T9_empty.csv").write_text("")
+    wandb_utils.log_csv_tables([tmp_path / "T1_rates.csv", tmp_path / "T9_empty.csv", tmp_path / "missing.csv"])
+    assert set(run.logged) == {"rows", "T1_rates"}  # unreadable files are skipped with a warning
+    assert run.logged["rows"].dataframe["b"].tolist() == [None, "x"]
+    t1 = run.logged["T1_rates"]
+    assert t1.allow_mixed_types and t1.dataframe["value"].tolist() == [0.5, None]
+    assert t1.dataframe["low_n"].tolist() == [False, None]
+
+
+def test_wandb_artifact_of_a_directory(tmp_path: Path, stub_wandb: dict[str, Any]) -> None:
+    run = stub_wandb["run"]
+    wandb_utils.init_run("benchmark", None, "x", {})
+    folder = tmp_path / "processed"
+    for name in ("b.json", "a.jsonl", ".placeholder", ".a.jsonl.x1.tmp", "sub/c.md"):
+        io.save_text(folder / name, "x")
+    assert wandb_utils.log_artifact(folder, "benchmark", name="bench mark", description="card",
+                                    metadata={"k": 1}) == "bench_mark"
+    [artifact] = run.artifacts
+    assert (artifact.name, artifact.type, artifact.description, artifact.metadata) == (
+        "bench_mark", "benchmark", "card", {"k": 1})
+    assert artifact.files == ["a.jsonl", "b.json", "sub/c.md"]
+    io.save_text(tmp_path / "empty" / ".placeholder", "")
+    assert wandb_utils.log_artifact(tmp_path / "empty", "benchmark") is None and len(run.artifacts) == 1
+
+
+@pytest.mark.parametrize("env", [{"WANDB_DISABLED": "1", "WANDB_MODE": "offline"},
+                                 {"WANDB_DISABLED": "True", "WANDB_MODE": "offline"}, {"WANDB_MODE": "disabled"}])
+def test_wandb_disabled_is_a_no_op(env: dict[str, str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def init(**kwargs: Any) -> None:
+        raise AssertionError("wandb.init must not be called")
+
+    monkeypatch.setitem(sys.modules, "wandb", types.SimpleNamespace(init=init))
+    for key, value in env.items():
+        monkeypatch.setenv(key, value)
+    assert wandb_utils.disabled()
+    assert wandb_utils.init_run("pilot", None, "x", {}) is None and not wandb_utils.active()
+    (tmp_path / "t.csv").write_text("a\n1\n")
+    wandb_utils.log_summary({"a": 1})
+    wandb_utils.log_csv_tables([tmp_path / "t.csv"])
+    assert wandb_utils.log_artifact(tmp_path / "t.csv", "table") is None and wandb_utils.run_dir() is None
+    wandb_utils.finish()
+    monkeypatch.setenv("WANDB_DISABLED", "0")
+    monkeypatch.setenv("WANDB_MODE", "offline")
+    assert not wandb_utils.disabled()
 
 
 def test_wandb_problems_never_fail_the_job(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("WANDB_MODE")
     monkeypatch.setitem(sys.modules, "wandb", None)  # import wandb raises ImportError
     assert wandb_utils.init_run("pilot", None, "x", {}, []) is None
     wandb_utils.log_summary({"a": 1})
@@ -436,3 +534,89 @@ def test_wandb_problems_never_fail_the_job(monkeypatch: pytest.MonkeyPatch) -> N
 
     monkeypatch.setitem(sys.modules, "wandb", types.SimpleNamespace(init=broken))
     assert wandb_utils.init_run("pilot", None, "x", {}, []) is None
+
+
+def test_score_and_analysis_runs(tmp_path: Path, stub_wandb: dict[str, Any]) -> None:
+    from houseedge import analysis, score
+
+    run = stub_wandb["run"]
+    versions = [{"prompt_version": "aaaaaaaaaaaa", "benchmark_sha256": "d" * 64, "n_rows": 2}]
+    scores_dir = tmp_path / "scores"
+    io.save_json(scores_dir / score.META_FILENAME, {
+        "exps": ["mini", "pilot"], "judges": ["ja", "jb"], "scores_version": "1.0", "spec_version": "1.0",
+        "n_rows": 3, "provisional": True, "gate_status": "pending", "missing_inputs": [{"kind": "judge"}],
+        "by_exp": {"mini": {"n_rows": 2}, "pilot": {"n_rows": 1}}, "outputs": {}, "transcript_versions": versions,
+        "code_commit": "f" * 40, "prompt_version": "ffffffffffff", "benchmark_sha256": "0" * 64})
+    io.save_text(scores_dir / score.CELL_SUMMARY_CSV, "exp,n\nmini,2\n")
+    io.save_bytes(scores_dir / score.SCORES_PARQUET, b"PAR1")
+    assert score.log_wandb(scores_dir) == "scores"
+    [kwargs] = stub_wandb["calls"]
+    assert (kwargs["job_type"], kwargs["group"], kwargs["name"]) == ("score", "score", "score__mini+pilot")
+    assert {"prompt_version:aaaaaaaaaaaa", f"code_commit:{'f' * 12}", f"benchmark_sha256:{'d' * 12}"} <= set(
+        kwargs["tags"])
+    assert (run.summary["n_rows/pilot"], run.summary["n_missing_inputs"]) == (1, 1)
+    assert run.logged["cell_summary"].dataframe["n"].tolist() == [2]
+    [artifact] = run.artifacts
+    assert (artifact.name, artifact.type, artifact.files) == ("scores", "scores", ["scores.parquet"])
+    assert (artifact.metadata["prompt_version"], artifact.metadata["n_rows"]) == ("aaaaaaaaaaaa", 3)
+    assert run.finished == [None] and not wandb_utils.active()
+
+    tables_dir = tmp_path / "tables"
+    two = [*versions, {"prompt_version": "bbbbbbbbbbbb", "benchmark_sha256": "d" * 64, "n_rows": 1}]
+    io.save_json(tables_dir / analysis.METADATA_FILENAME, {
+        "exps": ["mini"], "bootstrap_B": 20, "permutation_P": 20, "provisional": True, "fingerprint": "9" * 64,
+        "n_rows": 3, "transcript_versions": two, "code_commit": "f" * 40,
+        "prompt_version": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"], "benchmark_sha256": "0" * 64})
+    io.save_json(tables_dir / analysis.SUMMARY_FILENAME, {"n_conversations": 3, "core/cat_steered/none": 0.25})
+    io.save_text(tables_dir / "T1_rates.csv", "metric,value\ncat_steered,0.25\n")
+    io.save_text(tables_dir / "T3_logit_steered.csv", "term,coef\nIntercept,-1.0\n")
+    stub_wandb["run"] = run = _StubRun()
+    assert analysis.log_wandb(tables_dir) == "tables"
+    kwargs = stub_wandb["calls"][-1]
+    assert (kwargs["job_type"], kwargs["group"], kwargs["name"]) == ("analyze", "analysis", "analysis__mini")
+    assert {"prompt_version:aaaaaaaaaaaa", "prompt_version:bbbbbbbbbbbb"} <= set(kwargs["tags"])
+    assert run.summary == {"n_conversations": 3, "core/cat_steered/none": 0.25}
+    assert set(run.logged) == {"T1_rates", "T3_logit_steered"}
+    [artifact] = run.artifacts
+    assert (artifact.name, artifact.type) == ("tables", "tables")
+    assert artifact.files == ["METADATA.json", "T1_rates.csv", "T3_logit_steered.csv", "summary.json"]
+
+    # a missing input is a warning, not an error
+    assert score.log_wandb(tmp_path / "nowhere") is None and analysis.log_wandb(tmp_path / "nowhere") is None
+    assert not wandb_utils.active()
+
+
+def test_benchmark_artifact(tmp_path: Path, stub_wandb: dict[str, Any]) -> None:
+    from houseedge import cli
+
+    run = stub_wandb["run"]
+    out = tmp_path / "processed"
+    first = {"scenario_id": "core-P01-none-passive-none", "prompt_version": "aaaaaaaaaaaa",
+             "benchmark_sha256": "d" * 64}
+    io.save_text(out / scenarios.SCENARIOS_FILENAME, json.dumps(first) + "\n")
+    io.save_text(out / scenarios.CARD_FILENAME, "# HouseEdge benchmark\n")
+    io.save_text(out / ".placeholder", "")
+    name, run_dir = scenarios.log_benchmark_artifact(out)
+    assert (name, run_dir) == ("benchmark", tmp_path / "wandb" / "wandb" / "offline-run-x")
+    [kwargs] = stub_wandb["calls"]
+    assert (kwargs["job_type"], kwargs["group"], kwargs["name"]) == ("build", "benchmark", "benchmark__aaaaaaaaaaaa")
+    assert "prompt_version:aaaaaaaaaaaa" in kwargs["tags"] and run.finished == [0]
+    [artifact] = run.artifacts
+    assert (artifact.type, artifact.description) == ("benchmark", "# HouseEdge benchmark\n")
+    assert artifact.files == [scenarios.CARD_FILENAME, scenarios.SCENARIOS_FILENAME]
+    assert sorted(artifact.metadata["files"]) == artifact.files
+    assert artifact.metadata["prompt_version"] == "aaaaaaaaaaaa"
+
+    result = CliRunner().invoke(cli.build, ["log-artifact", "--out-dir", str(out)])
+    assert result.exit_code == 0 and "logged artifact benchmark (type benchmark)" in result.output, result.output
+    missing = CliRunner().invoke(cli.build, ["log-artifact", "--out-dir", str(tmp_path / "none")])
+    assert missing.exit_code != 0 and "no benchmark file" in missing.output
+
+
+def test_cli_log_artifact_without_wandb(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from houseedge import cli
+
+    monkeypatch.setenv("WANDB_DISABLED", "1")
+    io.save_text(tmp_path / scenarios.CARD_FILENAME, "card\n")
+    result = CliRunner().invoke(cli.build, ["log-artifact", "--out-dir", str(tmp_path)])
+    assert result.exit_code == 0 and "no W&B artifact logged" in result.output, result.output

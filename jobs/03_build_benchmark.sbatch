@@ -13,6 +13,8 @@
 #   profiles   profiles.json, profiles_preview.md
 #   scenarios  scenarios.jsonl, pilot.jsonl, BENCHMARK_CARD.md
 #   validate   counts 144 / 48 / 324 / 20, ids, best-interest products, system prompts
+#   log-artifact  data/processed/* as the W&B artifact "benchmark" (offline run in
+#              outputs/wandb; upload with bash jobs/07_wandb_sync.sh on a login node)
 # Every step is idempotent and leaves files whose content would not change untouched.
 # Needs no internet. Submit from the project root, since the log paths above are relative
 # to it:
@@ -29,3 +31,4 @@ houseedge-build sfs
 houseedge-build profiles
 houseedge-build scenarios
 houseedge-build validate
+houseedge-build log-artifact

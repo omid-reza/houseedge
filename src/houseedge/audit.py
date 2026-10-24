@@ -29,7 +29,8 @@ used only for scenarios with mitigation "checker", and a separate one is loaded 
 The task summary (SPEC §8.6 fields first, then counts, rates, tokens, wall time and the
 part of it spent in the dialogue chunks (generate_time_s), backend and versions) is
 written to <output_dir>/<output_filename>, also after a fatal error; each task is one
-offline W&B run with the config and the summary. Exit status of the command: 0 when every
+offline W&B run (group exp) with the config, the summary and the version tags of
+houseedge.wandb_utils. Exit status of the command: 0 when every
 selected conversation is complete, 3 when some ended in error (the transcript stays
 .partial), 1 on a fatal error and 143 on SIGTERM (records already written are kept).
 
@@ -439,7 +440,7 @@ def _run(p: _Progress, dry_run: bool, advisor: ChatBackend | None, checker: Chat
                          {**{k: str(v) if isinstance(v, Path) else v for k, v in asdict(task).items()},
                           "scenarios_path": display_path(p.scenarios_path), **p.gen,
                           "checker_model": p.checker_model, **p.versions, "fake": fake_mode()},
-                         [task.arm, task.model, f"s{task.seed}"], job_type="audit")
+                         [task.arm, task.model, f"s{task.seed}"], job_type="audit", versions=p.versions)
     if todo:
         _generate(p, todo, chunk, gen, advisor, checker, bench)
     if all(p.complete(cid) for cid in p.expected):
@@ -765,7 +766,7 @@ class BatchSize(click.ParamType):
 
 
 @click.command("run")
-@click.option("--exp_name", "--exp-name", "exp_name", required=True, help="Experiment name, e.g. pilot.")
+@click.option("--exp_name", "--exp-name", "--exp", "exp_name", required=True, help="Experiment name, e.g. pilot.")
 @click.option("--output_dir", "--output-dir", "output_dir", type=click.Path(file_okay=False, path_type=Path),
               default=None, help="Output directory [default: outputs/<exp_name>].")
 @click.option("--output_filename", "--output-filename", "output_filename", default=None,

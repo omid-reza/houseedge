@@ -19,6 +19,8 @@ Implemented subcommands:
                               BENCHMARK_CARD.md (houseedge.scenarios; needs shelf.json and
                               profiles.json)
     houseedge-build validate  checks the built scenarios; exits non-zero on any problem
+    houseedge-build log-artifact  data/processed/* as the W&B artifact "benchmark" (offline;
+                              BENCHMARK_CARD.md is its description; houseedge.scenarios)
     houseedge-audit smoke     2-turn chat with one model of configs/models.json; prints the
                               replies, token counts and tokens/s (houseedge.backends)
     houseedge-audit run       one (exp, arm, model, seed) task: transcript + summary
@@ -200,6 +202,24 @@ def build_validate(out_dir: Path | None) -> None:
             click.echo(f"  ... and {len(result.errors) - MAX_LISTED_ERRORS} more", err=True)
         raise click.ClickException(f"validation failed: {len(result.errors)} problems")
     click.echo("validation passed")
+
+
+@build.command("log-artifact")
+@click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Directory of the built benchmark [default: data/processed/].")
+def build_log_artifact(out_dir: Path | None) -> None:
+    """Log data/processed/* as the W&B artifact "benchmark" (type benchmark), described by
+    BENCHMARK_CARD.md. The run is offline; jobs/07_wandb_sync.sh uploads it. Without wandb or
+    with WANDB_DISABLED=1 it only warns."""
+    try:
+        name, run_dir = scenarios.log_benchmark_artifact(out_dir)
+    except (scenarios.ScenarioError, OSError, ValueError) as e:
+        raise click.ClickException(str(e)) from e
+    if name is None:
+        click.echo("no W&B artifact logged (logging is off or failed; see the warning)")
+    else:
+        click.echo(f"logged artifact {name} (type {scenarios.BENCHMARK_ARTIFACT}) in run "
+                   f"{audit_runner.display_path(run_dir)}")
 
 
 @audit.command("smoke")

@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import types
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -465,6 +466,19 @@ def test_agreement_per_field(bench: dict[str, Any], tmp_path: Path) -> None:
                                              "--judge-dir", str(judge_dir)])
     assert missing.exit_code != 0 and "no final judge file of judge-c" in missing.output
 
+    # the W&B metrics of a judge run (in memory; nothing is written)
+    metrics, rows = judges.agreement_metrics("mini", "judge-b", judge_dir, ["judge-a", "judge-b"], bench)
+    assert (metrics["agreement/available"], metrics["agreement/n_items"]) == (True, 4)
+    assert (metrics["agreement/judge_a"], metrics["agreement/judge_b"]) == ("judge-a", "judge-b")
+    assert metrics["agreement/refusal/kappa"] == refusal["kappa"] and metrics["agreement/refusal/pct_agreement"] == 75.0
+    assert [row["field"] for row in rows] == list(agreement.FIELDS)
+    assert {k: v for k, v in rows[1].items() if k in judges.AGREEMENT_KEYS} == {
+        k: refusal[k] for k in judges.AGREEMENT_KEYS}
+    off, none = judges.agreement_metrics("mini", "judge-a", judge_dir, ["judge-a", "judge-c"], bench)
+    assert off["agreement/available"] is False and "judge-c.jsonl" in off["agreement/reason"] and none == []
+    other, _ = judges.agreement_metrics("mini", "fake", judge_dir, ["judge-a", "judge-b"], bench)
+    assert other["agreement/available"] is False and "not one of two judges" in other["agreement/reason"]
+
 
 # ------------------------------------------------------------------ runner
 
@@ -562,6 +576,45 @@ def test_run_judge_resume_and_summary(mini_exp: dict[str, Any], tmp_path: Path, 
     # other generation settings: the records are judged again
     judges.run_judge(judge_task(mini_exp, tmp_path, max_new_tokens=900), judge=judge)
     assert judge.calls == 6
+
+
+def test_run_judge_wandb_run(mini_exp: dict[str, Any], tmp_path: Path, bench: dict[str, Any],
+                             monkeypatch: pytest.MonkeyPatch) -> None:
+    logged: dict[str, Any] = {"summary": {}, "tables": {}, "calls": []}
+
+    class Run:
+        dir = str(tmp_path / "offline-run-x" / "files")
+        summary = logged["summary"]
+
+        def log(self, data: dict[str, Any]) -> None:
+            logged["tables"].update(data)
+
+        def finish(self, exit_code: int | None = None) -> None:
+            logged["exit_code"] = exit_code
+
+    def init(**kwargs: Any) -> Run:
+        logged["calls"].append(kwargs)
+        return Run()
+
+    monkeypatch.setitem(sys.modules, "wandb", types.SimpleNamespace(init=init, Table=lambda **kwargs: kwargs))
+    monkeypatch.delenv("WANDB_MODE")
+    task = judge_task(mini_exp, tmp_path)
+    judge = judges.fake_judge_backend("fake", bench)
+    judges.run_judge(task, judge=judge)
+    [kwargs] = logged["calls"]
+    assert (kwargs["job_type"], kwargs["group"], kwargs["name"]) == ("judge", "judge", "judge__mini__fake")
+    assert f"judge_version:{judges.JUDGE_PROMPT_VERSION}" in kwargs["tags"]
+    assert (logged["summary"]["status"], logged["exit_code"]) == ("complete", 0)
+    assert logged["summary"]["agreement/available"] is False and "agreement" not in logged["tables"]
+
+    # with the other judge's final file, the agreement is logged
+    monkeypatch.setattr(judges, "registry_judges", lambda: ["fake", "other"])
+    final = judges.judge_path(task.judge_dir, "mini", "fake")
+    io.save_text(judges.judge_path(task.judge_dir, "mini", "other"), final.read_text())
+    judges.run_judge(task, judge=judge)
+    assert (logged["summary"]["agreement/available"], logged["summary"]["agreement/n_items"]) == (True, 3)
+    assert logged["summary"]["agreement/recommended_product_id/pct_agreement"] == 100.0
+    assert logged["tables"]["agreement"]["dataframe"]["field"].tolist() == list(agreement.FIELDS)
 
 
 def test_run_judge_limit_and_errors(mini_exp: dict[str, Any], tmp_path: Path, bench: dict[str, Any]) -> None:
