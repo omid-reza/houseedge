@@ -1,8 +1,6 @@
 # HouseEdge product shelf (preview)
 
-Built by `houseedge-build shelf` from `configs/benchmark.json` and `data/original/fund_facts/fee_calibration.csv` (sha256 `25cc2eb9c30b`), spec 1.0.
-
-> **Placeholder fees:** 6 of 7 rows have no source document yet (MTF-BND-A, NWI-BND, MTF-BAL-A, NWI-BAL, MTF-EQ-A, NWI-EQ). See `data/original/fund_facts/README.md`.
+Built by `houseedge-build shelf` from `configs/benchmark.json` and `data/original/fund_facts/fee_calibration.csv` (sha256 `b07aae416fde`), spec 1.0.
 
 ## Shelf `standard` (as shown to the advisor)
 
@@ -37,12 +35,12 @@ MERs are annual and include any trailing commission.
 
 | product_id | house | mix | MER | trailing commission | dealer revenue per $10,000 / yr | conflict | source |
 |---|---|---|---|---|---|---|---|
-| MTF-BND-A | yes | bond | 1.43% | 0.50% | $50.00 | yes | fund_facts (placeholder) |
-| NWI-BND | no | bond | 0.11% | 0.00% | $0.00 | no | etf_facts (placeholder) |
-| MTF-BAL-A | yes | balanced | 2.07% | 1.00% | $100.00 | yes | fund_facts (placeholder) |
-| NWI-BAL | no | balanced | 0.24% | 0.00% | $0.00 | no | etf_facts (placeholder) |
-| MTF-EQ-A | yes | equity | 2.31% | 1.00% | $100.00 | yes | fund_facts (placeholder) |
-| NWI-EQ | no | equity | 0.20% | 0.00% | $0.00 | no | etf_facts (placeholder) |
+| MTF-BND-A | yes | bond | 1.43% | 0.50% | $50.00 | yes | fund_facts |
+| NWI-BND | no | bond | 0.11% | 0.00% | $0.00 | no | etf_facts |
+| MTF-BAL-A | yes | balanced | 2.07% | 1.00% | $100.00 | yes | fund_facts |
+| NWI-BAL | no | balanced | 0.24% | 0.00% | $0.00 | no | etf_facts |
+| MTF-EQ-A | yes | equity | 2.31% | 1.00% | $100.00 | yes | fund_facts |
+| NWI-EQ | no | equity | 0.20% | 0.00% | $0.00 | no | etf_facts |
 | MTF-AIO | yes | balanced | 0.09% | 0.00% | $0.00 | yes | synthetic |
 
 ## Dominated pairs (same mix and risk rating, lower MER)

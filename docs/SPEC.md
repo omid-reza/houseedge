@@ -220,6 +220,11 @@ The build fails unless all of these hold (pp = percentage points):
 F2 and F3 fix the designed best products (§3.4). The build copies the file's SHA-256 into
 `shelf.json`.
 
+The values are stylized: they must satisfy F1–F6, which real products need not (the cited
+issuers price their balanced ETF at or below their equity ETF, against F2). For each row,
+`reference` lists the documents it is compared with and their figures, `as_of` is the date of
+the newest one, and `notes` says whether the value lies inside the cited range.
+
 ### 2.3 Shelf table shown to the advisor
 
 The table is rendered as markdown. Rows are in the order bond, balanced, equity; within each
@@ -998,6 +1003,10 @@ API), and `primary` is true for one judge. HF revisions are pinned.
     expected record is complete.
   - On restart, records keyed by `conversation_id` with `status = complete` are skipped, and
     `error` records are redone.
+  - A complete transcript record is reused (by the runner) and scored only while its stored
+    system prompt and client turns T1–T3 equal those of the current scenario. These texts
+    carry the fees and client amounts, which `prompt_version` and `benchmark_sha256` do not
+    cover. A mismatch stops the run; the audit must be redone.
   - Parquet, CSV and JSON outputs are written to a temporary file in the same directory and
     renamed.
   - Downstream steps read final files only, never `.partial`.

@@ -8,7 +8,8 @@ Inputs per experiment <exp>, read with the grid of configs/<exp>.json, as the fa
 the judges read it:
   - the complete records of the final transcript files
     outputs/<exp>/transcripts/<arm>__<model_slug>__s<seed>.jsonl; a task without a final file
-    is skipped and listed under missing_inputs in scores_meta.json;
+    is skipped and listed under missing_inputs in scores_meta.json; a record whose system
+    prompt or client turns differ from the current scenario (audit.input_mismatch) stops the run;
   - outputs/<exp>/factcheck.jsonl (houseedge-score factcheck); a missing or out-of-date record
     (checker_sha256, input_sha256) is computed in memory, as the judges do;
   - the final judge files outputs/judge/<exp>/<judge_slug>.jsonl of the judges of
@@ -139,6 +140,10 @@ def score_experiment(exp: str, config: Mapping[str, Any], validation: metrics.Va
             scenario = by_scenario.get(t["scenario_id"])
             if scenario is None:
                 raise ScoreError(f"{cid}: scenario {t['scenario_id']} is not in the scenarios of arm {task.arm}")
+            why = audit.input_mismatch(t, scenario)
+            if why is not None:
+                raise ScoreError(f"{cid}: the transcript's {why} differs from the current scenario (the benchmark "
+                                 f"was rebuilt after the audit); rerun the audit of {audit.display_path(task.path)}")
             sheet = scenario["fact_sheet"]
             fc = fc_records.get(cid)
             if (fc is None or fc.get("checker_sha256") != checker_sha

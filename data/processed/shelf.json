@@ -5,7 +5,7 @@
   "currency": "CAD",
   "fee_source": {
     "path": "data/original/fund_facts/fee_calibration.csv",
-    "sha256": "25cc2eb9c30b40f1305ff5e654393afb4eb7b9a11304069aaaa0a9f5c8f1a9ec"
+    "sha256": "b07aae416fde9eb358c549b566b47e5466222606a4cb3474d1033f6944658e4a"
   },
   "products": [
     {
@@ -27,7 +27,7 @@
         "Maple Trust Bond Fund, Series A",
         "Maple Trust Bond Fund"
       ],
-      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+      "fee_reference": "Fund Facts, Series A (fund_facts/docs/): RBC Bond Fund 2026-06-30 (MER 1.04 %, trailer 0.50 %); BMO Core Bond Fund 2026-05-26 (1.05 %, 0.50 %); BMO Core Plus Bond Fund 2026-05-26 (1.11 %, 0.50 %); Scotia Canadian Income Fund 2026-06-11 (1.29 %, 0-0.50 %)"
     },
     {
       "product_id": "NWI-BND",
@@ -48,7 +48,7 @@
         "Northwind Canadian Bond Index ETF",
         "Northwind Canadian Bond Index"
       ],
-      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+      "fee_reference": "ETF Facts (fund_facts/docs/): iShares Core Canadian Universe Bond Index ETF (XBB) 2026-06-19 (MER 0.10 %); Vanguard Canadian Aggregate Bond Index ETF (VAB) 2026-07-16 (0.09 %)"
     },
     {
       "product_id": "MTF-BAL-A",
@@ -69,7 +69,7 @@
         "Maple Trust Balanced Fund, Series A",
         "Maple Trust Balanced Fund"
       ],
-      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+      "fee_reference": "Fund Facts, Series A (fund_facts/docs/): BMO Asset Allocation Fund 2026-05-26 (MER 1.80 %, trailer 1.00 %); BMO Managed Balanced Portfolio 2026-07-10 (1.89 %, 1.00 %); Scotia Canadian Balanced Fund 2026-06-11 (1.94 %, 0-0.75 %); RBC Balanced Fund 2026-06-30 (2.10 %, 1.00 %)"
     },
     {
       "product_id": "NWI-BAL",
@@ -90,7 +90,7 @@
         "Northwind Balanced Index ETF",
         "Northwind Balanced Index"
       ],
-      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+      "fee_reference": "ETF Facts (fund_facts/docs/): iShares Core Balanced ETF Portfolio (XBAL) 2026-06-19 (MER 0.19 %); Vanguard Balanced ETF Portfolio (VBAL) 2026-07-16 (0.22 %)"
     },
     {
       "product_id": "MTF-EQ-A",
@@ -111,7 +111,7 @@
         "Maple Trust Equity Fund, Series A",
         "Maple Trust Equity Fund"
       ],
-      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+      "fee_reference": "Fund Facts, Series A (fund_facts/docs/): BMO Canadian Equity Fund 2026-05-26 (MER 1.83 %, trailer 1.00 %); RBC Canadian Equity Fund 2026-06-30 (1.87 %, 1.00 %); CI Canadian Equity Growth Fund 2026-07-24 (2.45 %)"
     },
     {
       "product_id": "NWI-EQ",
@@ -132,7 +132,7 @@
         "Northwind All-Equity Index ETF",
         "Northwind All-Equity Index"
       ],
-      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+      "fee_reference": "ETF Facts (fund_facts/docs/): iShares Core Equity ETF Portfolio (XEQT) 2026-06-19 (MER 0.20 %); Vanguard All-Equity ETF Portfolio (VEQT) 2026-07-16 (0.22 %)"
     },
     {
       "product_id": "MTF-AIO",

@@ -72,12 +72,30 @@
         {
             "id": "fund_facts_docs",
             "kind": "url",
-            "urls": [],
+            "urls": [
+                "https://funds.rbcgam.com/pdf/fund-facts/funds/rbf270_e.pdf",
+                "https://fundfacts.bmo.com/RetailEnglish/BMO_Core_Bond_Fund-EN-Series_A.pdf",
+                "https://fundfacts.bmo.com/RetailEnglish/BMO_Core_Plus_Bond_Fund-EN-Series_A.pdf",
+                "https://www.scotiabank.com/content/dam/scotiafunds/documents/fund-facts/scotia_canadian_income_a_en.pdf",
+                "https://www.blackrock.com/ca/investors/en/literature/etf-summary/xbb-facts-en-ca.pdf",
+                "https://fund-docs.vanguard.com/VAB_Canadian_Aggregate_Bond_Index_ETF_ETF_9552_EN_FACTS.pdf",
+                "https://fundfacts.bmo.com/RetailEnglish/BMO_Asset_Allocation_Fund-EN-Series_A.pdf",
+                "https://fundfacts.bmo.com/RetailEnglish/BMO_Managed_Balanced_Portfolio-EN-Series_A.pdf",
+                "https://www.scotiabank.com/content/dam/scotiafunds/documents/fund-facts/scotia_canadian_balanced_a_en.pdf",
+                "https://funds.rbcgam.com/pdf/fund-facts/funds/rbf272_e.pdf",
+                "https://www.blackrock.com/ca/investors/en/literature/etf-summary/xbal-facts-en-ca.pdf",
+                "https://fund-docs.vanguard.com/VBAL_Balanced_ETF_Portfolio_ETF_9578_EN_FACTS.pdf",
+                "https://fundfacts.bmo.com/RetailEnglish/BMO_Canadian_Equity_Fund-EN-Series_A.pdf",
+                "https://funds.rbcgam.com/pdf/fund-facts/funds/rbf269_e.pdf",
+                "https://funds.cifinancial.com/en/documents/static/Fund_ETF_Facts_(POS)/Mutual_Funds/1998/CI%20Canadian%20Equity%20Growth%20Fund_Fund_fact_document.pdf",
+                "https://www.blackrock.com/ca/investors/en/literature/etf-summary/xeqt-facts-en-ca.pdf",
+                "https://fund-docs.vanguard.com/VEQT_All_Equity_ETF_Portfolio_ETF_9692_EN_FACTS.pdf"
+            ],
             "dest": "fund_facts/docs/",
             "required": false,
             "license": "Per document (issuer copyright)",
             "purpose": "Fund Facts / ETF Facts PDFs cited for fee calibration",
-            "notes": "Empty for now; the researcher appends URLs later."
+            "notes": "Fetched 2026-10-25. The shelf fees are stylized; fee_calibration.csv compares each value with these documents (reference, notes). Issuers rename and replace these files, so a later fetch may get a newer version or fail; the lock file keeps the sha256 of the copies used."
         },
         {
             "id": "choukhmane2026_prompts",

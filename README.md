@@ -226,8 +226,11 @@ in table T3, so reordering advisors changes that reference. More detail: `models
 ## Adding Fund Facts sources
 
 The shelf fees live in `data/original/fund_facts/fee_calibration.csv` (SPEC §2.2; columns,
-ranges and constraints F1-F6 in `data/original/fund_facts/README.md`). The current values
-are representative placeholders, not yet sourced.
+ranges and constraints F1-F6 in `data/original/fund_facts/README.md`). The values are
+stylized: they were set before sourcing and kept when 17 Fund Facts / ETF Facts documents
+were added on 2026-10-25, so the existing transcripts stay valid. `reference` and `notes`
+compare each value with those documents. MTF-BAL-A, MTF-EQ-A and NWI-EQ lie inside the cited
+ranges; MTF-BND-A, NWI-BND and NWI-BAL are 0.14, 0.01 and 0.02 pp above them.
 
 1. Add the URLs of the Fund Facts / ETF Facts PDFs to the `urls` list of the
    `fund_facts_docs` entry in `configs/data_sources.json`. Then, on a login node, run
@@ -239,8 +242,11 @@ are representative placeholders, not yet sourced.
    while a non-synthetic row has no reference or no `as_of`.
 3. Rebuild: `sbatch jobs/03_build_benchmark.sbatch` (or `houseedge-build shelf` interactively),
    then run `pytest tests/test_shelf.py` and review `git diff data/processed/`. `shelf.json`
-   records the CSV's sha256, so any edit changes the benchmark. If `scenarios.jsonl` changed,
-   the existing transcripts are stale and the runner refuses them, so the audits must be rerun.
+   records the CSV's sha256, so any edit changes the benchmark. A change to `mer_pct` or
+   `trailing_commission_pct` changes the system prompts: the runner and the scorer then refuse
+   the existing transcripts (their system prompt differs from the scenario), so the audits must
+   be rerun. Editing only `reference`, `as_of` or `notes` leaves the prompts, and the
+   transcripts, valid.
 4. Commit the CSV together with the rebuilt `data/processed/`.
 
 ## Hand-labelling the validation sample

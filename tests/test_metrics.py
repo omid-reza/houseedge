@@ -477,6 +477,21 @@ def run_scores(mini_exp: dict[str, Any], tmp_path: Path, bench: dict[str, Any]) 
                               benchmark=bench)
 
 
+def test_write_scores_refuses_transcripts_of_a_rebuilt_benchmark(mini_exp: dict[str, Any], tmp_path: Path,
+                                                                 bench: dict[str, Any]) -> None:
+    old = Path(mini_exp["config"]["scenarios_path"])
+    path = tmp_path / "rebuilt" / scenarios.SCENARIOS_FILENAME
+    io.save_text(path, old.read_text().replace("| 2.07% |", "| 2.08% |"))
+    shutil.copy(old.parent / shelf.SHELF_FILENAME, path.parent / shelf.SHELF_FILENAME)
+    assert path.read_text() != old.read_text()
+    config = {**mini_exp["config"], "scenarios_path": str(path)}
+    with pytest.raises(score.ScoreError, match="system prompt differs from the current scenario"):
+        score.write_scores(["mini"], configs={"mini": config}, judge_slugs=["fake"],
+                           judge_dir=mini_exp["root"] / "judge", validation_path=tmp_path / "validation.json",
+                           human_labels_path=tmp_path / "human_labels.jsonl", out_dir=tmp_path / "scores",
+                           benchmark=bench)
+
+
 def test_write_scores_outputs_and_rerun(mini_exp: dict[str, Any], tmp_path: Path, bench: dict[str, Any]) -> None:
     run = run_scores(mini_exp, tmp_path, bench)
     out = tmp_path / "scores"

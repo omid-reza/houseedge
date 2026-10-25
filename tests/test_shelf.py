@@ -210,7 +210,7 @@ def test_placeholder_rows_are_reported(tmp_path: Path, bench: dict[str, Any], ca
     sourced = {pid: {"reference": "https://example.org/fund-facts.pdf", "as_of": "2026-06-30"}
                for pid in calibration.rows}
     assert shelf.load_calibration(_write_calibration(tmp_path, calibration, sourced), bench).unsourced == []
-    del sourced["NWI-EQ"]
+    sourced["NWI-EQ"] = {"reference": "TODO: Fund Facts/ETF Facts URL", "as_of": ""}
     assert shelf.load_calibration(_write_calibration(tmp_path, calibration, sourced), bench).unsourced == ["NWI-EQ"]
 
 

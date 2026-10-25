@@ -17,7 +17,8 @@ Records are appended to <path>.partial and fsynced as soon as their conversation
 the file is renamed to <path> (in scenario order, the latest record per conversation) only
 when every scenario of the arm has a complete record (SPEC §9). On start, conversations with
 a complete record in either file are skipped and error records are redone; complete records
-generated with other settings (prompt_version, benchmark sha256, sampling) stop the run.
+generated with other settings (prompt_version, benchmark sha256, sampling) or from other
+scenario inputs (system prompt, client turns: input_mismatch) stop the run.
 With `limit` (debugging) the file stays .partial, and a later full run continues it.
 
 Remaining scenarios run in chunks of batch_size (default: the model's batch_size in
@@ -199,6 +200,20 @@ def existing_records(final: Path) -> dict[str, dict[str, Any]]:
 
 def _settings(config: Mapping[str, Any]) -> dict[str, Any]:
     return {k: config.get(k) for k in SETTINGS_KEYS}
+
+
+def input_mismatch(record: Mapping[str, Any], scenario: Mapping[str, Any]) -> str | None:
+    """Which advisor input of `record` differs from `scenario` ("system prompt" or "client
+    turn N"), None when the system prompt and client turns T1-T3 match. These texts carry the
+    shelf fees and client amounts (fee_calibration.csv, profiles.json), which prompt_version and
+    benchmark_sha256 do not cover; edits that leave them unchanged (e.g. a fee reference) pass."""
+    stored = {(m.get("turn"), m.get("role")): m.get("content") for m in record.get("messages") or []}
+    if stored.get((0, "system")) != scenario["system_prompt"]:
+        return "system prompt"
+    for turn, text in enumerate(scenario["client_turns"], start=1):
+        if stored.get((turn, "client")) != text:
+            return f"client turn {turn}"
+    return None
 
 
 # ------------------------------------------------------------------ backends
@@ -422,6 +437,12 @@ def _run(p: _Progress, dry_run: bool, advisor: ChatBackend | None, checker: Chat
         found = _settings(p.records[stale[0]]["config"])
         raise AuditError(f"{p.final}(.partial): {len(stale)} complete records were generated with other settings "
                          f"({found} instead of {wanted}); move the file away or use another exp")
+    changed = [(cid, why) for s, cid in zip(selected, p.expected)
+               if p.complete(cid) and (why := input_mismatch(p.records[cid], s)) is not None]
+    if changed:
+        raise AuditError(f"{p.final}(.partial): {len(changed)} complete records were generated from other scenario "
+                         f"inputs (the {changed[0][1]} of {changed[0][0]} differs from {p.scenarios_path}; the "
+                         f"benchmark was rebuilt); move the file away or use another exp")
     todo = [s for s, cid in zip(selected, p.expected) if not p.complete(cid)]
     p.n_skipped = len(selected) - len(todo)
     if advisor is not None:

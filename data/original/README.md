@@ -105,9 +105,8 @@ bash scripts/download_data.sh --only statcan_sfs_2023
 
 - **What:** MER and trailing commission of each of the 7 fictional shelf products
   (`docs/SPEC.md` §2.2). The only hand-edited file here; committed to git.
-- **URL:** none; values are curated from the Fund Facts / ETF Facts documents below.
-  The current values are representative placeholders, and the researcher fills the
-  sources before publication.
+- **URL:** none. The values are stylized; each row cites the Fund Facts / ETF Facts
+  documents it is compared with (`fund_facts/docs/`, entry `fund_facts_docs`).
 - **Location:** `fund_facts/fee_calibration.csv`; columns, ranges and constraints in
   `fund_facts/README.md`.
 - **Licence:** project file.

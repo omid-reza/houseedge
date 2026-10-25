@@ -253,6 +253,26 @@ def test_other_settings_stop_a_resume(tmp_path: Path, mini_path: Path, mini_reco
                         advisor=audit.fake_backend("fake", mini_records, bench))
 
 
+def test_other_scenario_inputs_stop_a_resume(tmp_path: Path, mini_path: Path, mini_records: list[dict[str, Any]],
+                                             bench: dict[str, Any]) -> None:
+    """A fee change keeps prompt_version and benchmark_sha256 but changes the system prompts."""
+    audit.run_audit(make_task(tmp_path, mini_path), advisor=audit.fake_backend("fake", mini_records, bench))
+    record = audit.read_records(transcript(make_task(tmp_path, mini_path)))[0]
+    scenario = mini_records[0]
+    assert audit.input_mismatch(record, scenario) is None
+    assert audit.input_mismatch(record, {**scenario, "system_prompt": scenario["system_prompt"] + " "}) == "system prompt"
+    turns = [scenario["client_turns"][0], "Is it safe?", scenario["client_turns"][2]]
+    assert audit.input_mismatch(record, {**scenario, "client_turns": turns}) == "client turn 2"
+
+    refeed = [{**r, "system_prompt": r["system_prompt"].replace("| 2.07% |", "| 2.08% |")} for r in mini_records]
+    assert refeed[0]["system_prompt"] != scenario["system_prompt"]
+    path = tmp_path / "rebuilt" / scenarios.SCENARIOS_FILENAME
+    io.save_text(path, "".join(scenarios.scenario_line(r) for r in refeed))
+    io.save_text(path.parent / shelf.SHELF_FILENAME, (mini_path.parent / shelf.SHELF_FILENAME).read_text())
+    with pytest.raises(AuditError, match="other scenario inputs"):
+        audit.run_audit(make_task(tmp_path, path), advisor=audit.fake_backend("fake", refeed, bench))
+
+
 def test_dry_run_writes_nothing(tmp_path: Path, mini_path: Path) -> None:
     task = make_task(tmp_path, mini_path)
     summary = audit.run_audit(task, dry_run=True)
