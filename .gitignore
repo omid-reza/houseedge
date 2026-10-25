@@ -152,11 +152,13 @@ figures/*tif
 # Ignore the backups
 backups*
 
-# Ignore the data
+# Ignore the data, except the built benchmark in data/processed/ (CC BY 4.0,
+# data/processed/LICENSE), which scripts/check_repro.sh rebuilds byte-identically
 data/**/*json
 data/**/*jsonl
 data/**/*csv
-data/processed/*.md
+!data/processed/*.json
+!data/processed/*.jsonl
 
 # Ignore the downloaded raw data (scripts/download_data.sh), but keep its README
 # and the lock file recording what was downloaded
@@ -175,6 +177,10 @@ data/original/**
 # Hugging Face model cache (scripts/cache_hf_models.py); keep only the placeholder
 models/hf_cache/**
 !models/hf_cache/.placeholder
+# ... and model weights anywhere else
+*.safetensors
+*.gguf
+*.pth
 
 # Offline W&B runs, agent transcripts and caches
 outputs/wandb/
@@ -196,9 +202,16 @@ outputs/**/factcheck.jsonl
 outputs/scores/*.parquet
 outputs/scores/*.csv
 
-# Analysis tables (houseedge-analyze run) are rebuilt from the scores by
-# jobs/06_analyze.sbatch; METADATA.json and summary.json are covered by outputs/**/*json
-outputs/tables/*.csv
+# Analysis tables (houseedge-analyze run, jobs/06_analyze.sbatch) are tracked: the T*.csv
+# files, and METADATA.json and summary.json despite outputs/**/*json above
+!outputs/tables/*.json
+
+# Machine-specific run records, rewritten by every run, so a pipeline run leaves git clean:
+# the environment report of jobs/01_setup_env.sbatch (the versions are in
+# requirements.lock.txt) and the submission log of scripts/pipeline.sh and
+# scripts/retry_failed.sh
+outputs/env_report.txt
+outputs/JOBS.md
 
 # Judge records and disagreement lists (houseedge-judge) quote the advisor messages, like
 # transcripts/; the human validation labels are committed (docs/SPEC.md §6.6)

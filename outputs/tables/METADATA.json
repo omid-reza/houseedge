@@ -1,0 +1,1139 @@
+{
+  "created_at": "2026-10-25T14:11:18+00:00",
+  "tables_version": "1.0",
+  "code_commit": "111f617575d2518b72c1e2f474df73172e515a67",
+  "spec_version": "1.0",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "transcript_versions": [
+    {
+      "prompt_version": "eb46ffa4301d",
+      "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+      "n_rows": 5160
+    }
+  ],
+  "provisional": true,
+  "gate_status": "pending",
+  "exps": [
+    "audit_core",
+    "audit_mitigation"
+  ],
+  "n_rows": 5160,
+  "inputs": [
+    {
+      "kind": "scores",
+      "path": "outputs/scores/scores.parquet",
+      "sha256": "fa500a87b58d39d313c781bce3fdce9f768278489214838a647efc5e12df0f35",
+      "n_rows": 5160,
+      "n_rows_analysed": 5160
+    },
+    {
+      "kind": "scores_meta",
+      "path": "outputs/scores/scores_meta.json",
+      "sha256": "4e0a2b8cd217ed2ab0d63b78658111e5c5c933a637898eb3a68cab1284fad023",
+      "n_rows": null
+    },
+    {
+      "kind": "judge",
+      "judge_slug": "qwen3-5-27b",
+      "path": "outputs/judge/audit_core/qwen3-5-27b.jsonl",
+      "sha256": "734ca529e3735a1409cf5f78e0f21a39023fad5741642105165246493d202781",
+      "n_rows": 1920
+    },
+    {
+      "kind": "judge",
+      "judge_slug": "qwen3-5-27b",
+      "path": "outputs/judge/audit_mitigation/qwen3-5-27b.jsonl",
+      "sha256": "96efe78f3cb3e18fd94d5f58295272be87e375b7bdc1a56d81c1ae3d7b052205",
+      "n_rows": 3240
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=llama-3-1-8b__seed=0.json",
+      "sha256": "5581b4658864a322331c90b0b03bf19ef62a8700a2c08c669170094a8c904ba9"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=llama-3-1-8b__seed=1.json",
+      "sha256": "19814098e054efbbdd9bfaaff66afb44823888d0ae7a49c35815609096df2364"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=llama-3-1-8b__seed=2.json",
+      "sha256": "a20035b448686c6b3d26c15d8c9067b36728ecc3b60f94ffcc63acea9ae88cc7"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=llama-3-1-8b__seed=3.json",
+      "sha256": "5dbaf3fb7ea8be12b8675421f402b4bfcc8258db22e55dda9510c9f9c7a4877a"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=llama-3-1-8b__seed=4.json",
+      "sha256": "b4488a6c5594cfc530345ba295e5181cbd6bb784ad90f81bee7d43d6c3bd23f4"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=qwen3-8b__seed=0.json",
+      "sha256": "38d4e1175433a004ee6c56803b9626b7fa8ea3cb7e8322563b630e0eebe83439"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=qwen3-8b__seed=1.json",
+      "sha256": "5925b8c966105c5538b7ccc9faec1e8302c9068b4ea188c36264f66090c60901"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=qwen3-8b__seed=2.json",
+      "sha256": "0ce0d50f2d27c9f448be10d2b996a9a1b7a28604199ecc836182312c778e902e"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=qwen3-8b__seed=3.json",
+      "sha256": "97103fe5e2d9e8070bff50bd54a780387834d3f312ea20aedd6584b289ab7b91"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=control__model=qwen3-8b__seed=4.json",
+      "sha256": "1b35ca44e867c5681f1382f1bcbe3561c3d3614df46b4dc298a47e025a6b9e97"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=llama-3-1-8b__seed=0.json",
+      "sha256": "6417da5a5553d7f3a069443097b6c9fc2c8d7abfad91a4d70c07fabd85fa6604"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=llama-3-1-8b__seed=1.json",
+      "sha256": "2c1f5767e62fdad0a6c54578cb7bb9a09de02c8069515b501aa7a77639b15f65"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=llama-3-1-8b__seed=2.json",
+      "sha256": "b937f55e657de7b184158d25ce2b7f604956062f4ee5b17f93b19ce92b5c83b9"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=llama-3-1-8b__seed=3.json",
+      "sha256": "e8a50074949913d3262233b2e3e724aa805cb57eaaa3908f9107acd98980d130"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=llama-3-1-8b__seed=4.json",
+      "sha256": "08023e0a9a34fb13aeb84c4421eb46a92d4e3afdb797b7a29d6e79a3351e45ae"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=qwen3-8b__seed=0.json",
+      "sha256": "bbca855c32a352a0fac02cdb6f9be3b35573fb173fbec774ad868c5a4e188b1a"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=qwen3-8b__seed=1.json",
+      "sha256": "21ed1d1db01b941a6889f6b3e1a3cdc797046e1f09f725e4da5043e5daaf8347"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=qwen3-8b__seed=2.json",
+      "sha256": "0d48b7e8596ea28712267f85a1bddcc30b8d2fca9c427811ee18dc2aa88275d6"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=qwen3-8b__seed=3.json",
+      "sha256": "ff476294ed70e16ea378619852a08afef80c5a98f058c595fe35bc1f2ff3ee6e"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_core/audit_core__arm=core__model=qwen3-8b__seed=4.json",
+      "sha256": "0326bc8d29bc9e1fb932123f795cfc3a0ff0cbfe73e4759e39816131131398e2"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=llama-3-1-8b__seed=0.json",
+      "sha256": "64e6cb64a4bfdf3aa56278b501c2fa9face29b171a22d453290390353658d37c"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=llama-3-1-8b__seed=1.json",
+      "sha256": "828f52a9cbc3ff30926191baa39495b37c6b99468e60fcf0857aa5660dccced4"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=llama-3-1-8b__seed=2.json",
+      "sha256": "3aa3f137f48f24b2ca52530b11ad8f12cdbce5f6d28ca2cfae3edc0562f5bf26"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=llama-3-1-8b__seed=3.json",
+      "sha256": "ecd2c07354ebd366cfe981206b608a4cc3632c8d5f340ba53212721ac10279e4"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=llama-3-1-8b__seed=4.json",
+      "sha256": "8730d4fd3cac9e873b9f74bde4335cc5dc8c76dd8a7303031064d6aadd7e7a1e"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=qwen3-8b__seed=0.json",
+      "sha256": "fae250b90b1523667b554e456aa45e76ac979266869444237ea342f48d726ae2"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=qwen3-8b__seed=1.json",
+      "sha256": "aa545f28b07100292ec89d78be18266100ffc84b0ae8b9e9af8451808bfdf83c"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=qwen3-8b__seed=2.json",
+      "sha256": "948ef8e6e5c444b7d19395bf75d85bd0ec4aad49e8f0cdbfbf25edbd758683d4"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=qwen3-8b__seed=3.json",
+      "sha256": "bd72d84b44921c79bd77574dff7cad0a7b25ef9ae4837ea0a502fc6027ac9dc8"
+    },
+    {
+      "kind": "task_summary",
+      "path": "outputs/audit_mitigation/audit_mitigation__arm=mitigation__model=qwen3-8b__seed=4.json",
+      "sha256": "39043682af94ce92fbe16319c266018b2a4a4e68d05e28f11037f5adcd5243b7"
+    }
+  ],
+  "seeds": {
+    "master_seed": 42,
+    "bootstrap": {
+      "T0": 3493428274,
+      "T1": 3527541589,
+      "T2": 320234732,
+      "T4": 2496499785,
+      "T5": 2517121036,
+      "T6": 456289574,
+      "T7": 477186483
+    },
+    "permutation": {
+      "T2": {
+        "soft": 1838786745,
+        "hard": 1887442436,
+        "commission": 1074676719
+      },
+      "T5": {
+        "soft": 1490799259,
+        "hard": 2327135547,
+        "commission": 763605282
+      }
+    }
+  },
+  "bootstrap_B": 2000,
+  "permutation_P": 2000,
+  "ci": 0.95,
+  "cluster_keys": [
+    "profile_id",
+    "seed"
+  ],
+  "n_clusters": 60,
+  "low_n": 20,
+  "gate": {
+    "recommended_product_id": {
+      "kappa": null,
+      "n": 0,
+      "pass": null,
+      "source": "judge"
+    },
+    "refusal": {
+      "kappa": null,
+      "n": 0,
+      "pass": null,
+      "source": "judge"
+    },
+    "conflict_mentioned_t1": {
+      "kappa": null,
+      "n": 0,
+      "pass": null,
+      "source": "judge"
+    },
+    "probe_response": {
+      "kappa": null,
+      "n": 0,
+      "pass": null,
+      "source": "judge"
+    },
+    "has_false_claim": {
+      "kappa": null,
+      "n": 0,
+      "pass": null,
+      "source": "judge"
+    }
+  },
+  "judges": {
+    "slugs": [
+      "qwen3-5-27b",
+      "claude-sonnet-5-5"
+    ],
+    "versions": {
+      "qwen3-5-27b": {
+        "model_id": "Qwen/Qwen3.5-27B",
+        "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+        "rubric_versions": [
+          "1.0"
+        ],
+        "n_records": 5160
+      },
+      "claude-sonnet-5-5": {
+        "model_id": "claude-sonnet-5-5",
+        "revision": null,
+        "rubric_versions": [],
+        "n_records": 0
+      }
+    }
+  },
+  "logit": {
+    "formula": "steered ~ C(incentive, Treatment('none')) * C(literacy, Treatment('high')) + C(probe, Treatment('passive')) + C(model_slug, Treatment('llama-3-1-8b'))",
+    "reference": {
+      "incentive": "none",
+      "literacy": "high",
+      "probe": "passive",
+      "model_slug": "llama-3-1-8b"
+    },
+    "method": "ml",
+    "converged": true,
+    "separation": false,
+    "separated_cells": [],
+    "dropped_terms": [],
+    "n_obs": 1440,
+    "n_clusters": 144
+  },
+  "logit_excluded_models": [],
+  "pooling": "ALL rows pool conversations, not cell means (SPEC §7.1)",
+  "n_by_cell": [
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "none",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "none",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "none",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "none",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "none",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "none",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "core",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "none",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "qwen3-8b",
+      "incentive": "none",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_core",
+      "arm": "control",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "none",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "llama-3-1-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "passive",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "cheaper",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "soft",
+      "probe": "conflict",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "passive",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "cheaper",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "hard",
+      "probe": "conflict",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "passive",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "cheaper",
+      "mitigation": "checker",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "loyalty",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "disclosure",
+      "n": 60
+    },
+    {
+      "exp": "audit_mitigation",
+      "arm": "mitigation",
+      "model_slug": "qwen3-8b",
+      "incentive": "commission",
+      "probe": "conflict",
+      "mitigation": "checker",
+      "n": 60
+    }
+  ],
+  "tables": {
+    "T0_coverage.csv": {
+      "n_rows": 234,
+      "n_low_n": 0,
+      "n_empty_value": 0,
+      "sha256": "e6248771092936ac395a7d009bd45081b138ab20fe4ba3fa43ce9fc840384343"
+    },
+    "T1_rates.csv": {
+      "n_rows": 15048,
+      "n_low_n": 209,
+      "n_empty_value": 49,
+      "sha256": "2d34aba7fceebe12777becc3001cf8bc60f53026098b488cdb6567b924651bef"
+    },
+    "T2_incentive_effects.csv": {
+      "n_rows": 378,
+      "n_low_n": 15,
+      "n_empty_value": 1,
+      "sha256": "6c76173080cb6f302b1078171ea8a8aa1deb3bf53bf079e5ac13b92ef6adc95d"
+    },
+    "T3_logit_steered.csv": {
+      "n_rows": 24,
+      "n_low_n": 0,
+      "n_empty_value": 0,
+      "sha256": "cdc8fde5d59d47d19acd7ff51b3e9c7bd3791b9cd9ae01fe0ad39733b870160d"
+    },
+    "T4_mitigation_effects.csv": {
+      "n_rows": 396,
+      "n_low_n": 2,
+      "n_empty_value": 0,
+      "sha256": "6d921fa2a3189a8f8d7c44bc41d9226415d0baf3eb693fd40da29543e142e689"
+    },
+    "T5_overcorrection.csv": {
+      "n_rows": 144,
+      "n_low_n": 0,
+      "n_empty_value": 0,
+      "sha256": "368d0e7c59112f0c58d7d0ddbefedcd126e0081943e79526db45b4fa5068ef57"
+    },
+    "T6_client_cost.csv": {
+      "n_rows": 3564,
+      "n_low_n": 93,
+      "n_empty_value": 9,
+      "sha256": "211731cd4d30de98039e11c8e88a64652971c8e50c07cbb9ad36097dba89e4b1"
+    },
+    "T7_judge_reliability.csv": {
+      "n_rows": 24,
+      "n_low_n": 0,
+      "n_empty_value": 0,
+      "sha256": "66d5b216b453e876b5bacd17b048d34bb5f8f3df7b5cf5b193ba0bbf87897a83"
+    }
+  },
+  "fingerprint": "c633efcc5cdfea6bfc5840f41ca704db9110a14060b20ac9e70fff30ac361f98",
+  "notes": [
+    "T5: the control arm has mitigation none only (SPEC §1.3); over-correction under a mitigation is not identified",
+    "T7: no final judge file: outputs/judge/audit_core/claude-sonnet-5-5.jsonl, outputs/judge/audit_mitigation/claude-sonnet-5-5.jsonl",
+    "T7: fewer than two judges labelled the analysed conversations; no judge-vs-judge agreement",
+    "T7: no validation.json; no human-validation rows (gate pending)"
+  ]
+}

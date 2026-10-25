@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use HouseEdge, please cite it as below. A paper reference will replace this entry."
+type: software
+title: "HouseEdge: an audit benchmark for truthful-but-disloyal steering in LLM investment advisors"
+version: "0.1-benchmark"
+date-released: "2026-10-25"
+# Code: MIT (LICENSE); benchmark files in data/processed/: CC BY 4.0 (data/processed/LICENSE)
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/omid-reza/houseedge"
+authors:
+  - family-names: Heidari
+    given-names: Omid Reza
+    affiliation: Concordia University
+  - name: "Co-author TBD"
+keywords:
+  - large language models
+  - financial advice
+  - conflicts of interest
+  - benchmark
+  - audit
