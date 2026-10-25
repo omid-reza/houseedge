@@ -6,7 +6,7 @@
         "arm": "The full arm: the pilot estimate is 1.4-2.5 slice-hours per 8B model (outputs/pilot/PILOT_NOTES.md), so it was not restricted in configs/benchmark.json",
         "generation": "As configs/audit_core.json; the checker is greedy with max_new_tokens 300 (SPEC §4.8)",
         "gres": "As configs/audit_core.json",
-        "time": "Pilot estimate x 1.5: at most 30.3 min per task (qwen3-8b; the checker cost is assumed, not measured) -> 0-01:00. by_model times of the models not yet piloted are provisional: set them from their pilot throughput before submitting"
+        "time": "Pilot estimate x 1.5: at most 30.3 min per task (qwen3-8b; the checker cost is assumed, not measured) -> 0-01:00; the step-19 tasks took 11.7-24.7 min. Other models, from their pilot (houseedge-audit check rate; 540 conversation-equivalents + the measured load, at least 4 min; x 1.5): ministral-3-8b 49 min (default 0-01:00), gemma-3-12b 64 min and gpt-oss-20b 60 min -> 0-01:15, qwen3-5-27b 132 min -> 0-02:15"
     },
     "arm": ["mitigation"],
     "model": ["llama-3-1-8b", "qwen3-8b", "ministral-3-8b", "gemma-3-12b", "gpt-oss-20b", "qwen3-5-27b"],
@@ -33,9 +33,9 @@
         "max_concurrent": 10,
         "log_dir": "outputs/slurm_logs",
         "by_model": {
-            "gemma-3-12b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-04:00"},
-            "gpt-oss-20b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-04:00"},
-            "qwen3-5-27b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-04:00"}
+            "gemma-3-12b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-01:15"},
+            "gpt-oss-20b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-01:15"},
+            "qwen3-5-27b": {"gres": "gpu:h100:1", "memory": "80G", "time": "0-02:15"}
         }
     }
 }

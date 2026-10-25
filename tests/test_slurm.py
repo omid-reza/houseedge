@@ -109,10 +109,11 @@ def test_submit_dry_run_of_the_audit_configs() -> None:
         assert "Submitted batch job" not in result.stdout
         return [line for line in result.stdout.splitlines() if line.startswith("Command: ")]
 
-    small, large = dry_run("-n", "audit_core")
+    small, large, qwen27 = dry_run("-n", "audit_core")
     assert "--array=0-14,30-44%10" in small and f"--gres={MIG}" in small and "--time=0-00:30" in small
-    assert "--array=15-29,45-59%10" in large and f"--gres={H100}" in large and "--mem=80G" in large
-    assert all("--account=def-yassine" in c and "--job-name=he_audit_core" in c for c in (small, large))
+    assert "--array=15-24,45-54%10" in large and f"--gres={H100}" in large and "--mem=80G" in large
+    assert "--array=25-29,55-59%10" in qwen27 and f"--gres={H100}" in qwen27 and "--time=0-00:45" in qwen27
+    assert all("--account=def-yassine" in c and "--job-name=he_audit_core" in c for c in (small, large, qwen27))
     [only] = dry_run("-n", "audit_mitigation", "-m", "llama-3-1-8b,qwen3-8b")
     assert "--array=0-9%10" in only and "--time=0-01:00" in only and f"--gres={MIG}" in only
     # flags after -- go to every sbatch command, after the config's flags, quoted for eval
