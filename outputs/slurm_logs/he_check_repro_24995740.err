@@ -1,0 +1,5 @@
+ts=2026-10-25T16:41:28-04:00 level=WARNING logger=houseedge.shelf slurm_job_id=24995740 msg="fee calibration has placeholder rows without a source document" product_ids=MTF-BND-A,NWI-BND,MTF-BAL-A,NWI-BAL,MTF-EQ-A,NWI-EQ
+ts=2026-10-25T16:41:28-04:00 level=INFO logger=houseedge.shelf slurm_job_id=24995740 msg="shelf built" sha256=25cc2eb9c30b out_dir=/localscratch/omidreza.24995740.0/houseedge_repro.US43vC/processed written=2
+ts=2026-10-25T16:41:29-04:00 level=INFO logger=houseedge.sfs slurm_job_id=24995740 msg="SFS calibration built" source=statcan_sfs_2023 n_records=16241 median_young=10000.0 median_preretiree=120000.0
+ts=2026-10-25T16:41:30-04:00 level=INFO logger=houseedge.profiles slurm_job_id=24995740 msg="profiles built" n_profiles=12 source=statcan_sfs_2023 out_dir=/localscratch/omidreza.24995740.0/houseedge_repro.US43vC/processed written=2
+ts=2026-10-25T16:41:31-04:00 level=INFO logger=houseedge.scenarios slurm_job_id=24995740 msg="scenarios built" n_scenarios=516 n_pilot=20 prompt_version=eb46ffa4301d out_dir=/localscratch/omidreza.24995740.0/houseedge_repro.US43vC/processed written=3

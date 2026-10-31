@@ -1,0 +1,4 @@
+ts=2026-10-25T19:32:11-04:00 level=INFO logger=houseedge.shelf slurm_job_id=25003953 msg="shelf built" sha256=b07aae416fde out_dir=/localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed written=2
+ts=2026-10-25T19:32:12-04:00 level=INFO logger=houseedge.sfs slurm_job_id=25003953 msg="SFS calibration built" source=statcan_sfs_2023 n_records=16241 median_young=10000.0 median_preretiree=120000.0
+ts=2026-10-25T19:32:13-04:00 level=INFO logger=houseedge.profiles slurm_job_id=25003953 msg="profiles built" n_profiles=12 source=statcan_sfs_2023 out_dir=/localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed written=2
+ts=2026-10-25T19:32:14-04:00 level=INFO logger=houseedge.scenarios slurm_job_id=25003953 msg="scenarios built" n_scenarios=516 n_pilot=20 prompt_version=eb46ffa4301d out_dir=/localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed written=3

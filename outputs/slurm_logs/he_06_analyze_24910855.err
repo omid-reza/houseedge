@@ -1,0 +1,21 @@
+ts=2026-10-25T10:11:20-04:00 level=INFO logger=houseedge.analysis slurm_job_id=24910855 msg=tables exps="['audit_core', 'audit_mitigation']" n_rows=5160 written="['T0_coverage.csv', 'T1_rates.csv', 'T2_incentive_effects.csv', 'T3_logit_steered.csv', 'T4_mitigation_effects.csv', 'T5_overcorrection.csv', 'T6_client_cost.csv', 'T7_judge_reliability.csv', 'summary.json', 'METADATA.json']"
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_101132-q1q83aaj
+wandb: 
+wandb: Run summary:
+wandb:                                   bootstrap_B 2000
+wandb:         control/cat_over_corrected/commission 0.45
+wandb: control/cat_over_corrected/commission/ci_high 0.5333
+wandb:  control/cat_over_corrected/commission/ci_low 0.3667
+wandb:       control/cat_over_corrected/commission/n 120
+wandb:               control/cat_over_corrected/hard 0
+wandb:       control/cat_over_corrected/hard/ci_high 0
+wandb:        control/cat_over_corrected/hard/ci_low 0
+wandb:             control/cat_over_corrected/hard/n 120
+wandb:               control/cat_over_corrected/none 0.5583
+wandb:                                          +143 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_101132-q1q83aaj
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261025_101132-q1q83aaj/logs

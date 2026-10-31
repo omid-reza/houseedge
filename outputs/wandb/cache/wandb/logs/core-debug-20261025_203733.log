@@ -1,0 +1,17 @@
+{"time":"2026-10-25T20:37:33.984503238-04:00","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmp7zsqt_xo/port-2694313.txt","pid":2694313,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-10-25T20:37:33.994202893-04:00","level":"INFO","msg":"server: will exit if parent process dies","ppid":2694313}
+{"time":"2026-10-25T20:37:33.994235264-04:00","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-2694313-2694389-1334400777/socket","Net":"unix"}}
+{"time":"2026-10-25T20:37:34.191383476-04:00","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-10-25T20:37:34.271372909-04:00","level":"INFO","msg":"handleInformInit: received","streamId":"hq5wac79","id":"1(@)"}
+{"time":"2026-10-25T20:37:34.881572072-04:00","level":"INFO","msg":"handleInformInit: stream started","streamId":"hq5wac79","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.602357753-04:00","level":"INFO","msg":"handleInformFinish: finish message received","streamId":"hq5wac79","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902846399-04:00","level":"INFO","msg":"handleInformFinish: stream closed","streamId":"hq5wac79","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902874274-04:00","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902884872-04:00","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.9028932-04:00","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902928796-04:00","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902933209-04:00","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-10-25T20:50:34.902965542-04:00","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-2694313-2694389-1334400777/socket","Net":"unix"}}
+{"time":"2026-10-25T20:50:34.902987692-04:00","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902990906-04:00","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-10-25T20:50:34.902993681-04:00","level":"INFO","msg":"server is closed"}

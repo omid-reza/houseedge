@@ -1,0 +1,260 @@
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s0.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s1.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s2.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s3.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s4.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s0.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s1.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s3.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s4.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s2.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s3.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s4.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s0.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s1.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s2.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s3.jsonl
+ts=2026-10-25T10:09:52-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s1.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s3.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s4.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s0.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s1.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s2.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s3.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s4.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s0.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s1.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s3.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s4.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s0.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s1.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s2.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s3.jsonl
+ts=2026-10-25T10:09:53-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:09:59-04:00 level=INFO logger=houseedge.factcheck slurm_job_id=24910854 msg="factcheck written" exp=audit_core path=/scratch/omidreza/houseedge/outputs/audit_core/factcheck.jsonl n_records=1920 n_reused=0 n_false=101
+no final transcript file: outputs/audit_core/transcripts/core__ministral-3-8b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__ministral-3-8b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__ministral-3-8b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__ministral-3-8b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__ministral-3-8b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gemma-3-12b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gemma-3-12b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gemma-3-12b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gemma-3-12b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gpt-oss-20b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gpt-oss-20b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__gpt-oss-20b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__qwen3-5-27b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__qwen3-5-27b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__qwen3-5-27b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__qwen3-5-27b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/core__qwen3-5-27b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__ministral-3-8b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__ministral-3-8b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__ministral-3-8b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gemma-3-12b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gemma-3-12b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gemma-3-12b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gemma-3-12b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gemma-3-12b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gpt-oss-20b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gpt-oss-20b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gpt-oss-20b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__gpt-oss-20b__s4.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__qwen3-5-27b__s0.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__qwen3-5-27b__s1.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__qwen3-5-27b__s2.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__qwen3-5-27b__s3.jsonl
+no final transcript file: outputs/audit_core/transcripts/control__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl
+ts=2026-10-25T10:10:00-04:00 level=WARNING logger=houseedge.factcheck slurm_job_id=24910854 msg="no final transcript file; its conversations are not checked" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:10:12-04:00 level=INFO logger=houseedge.factcheck slurm_job_id=24910854 msg="factcheck written" exp=audit_mitigation path=/scratch/omidreza/houseedge/outputs/audit_mitigation/factcheck.jsonl n_records=3240 n_reused=0 n_false=483
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl
+no final transcript file: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__ministral-3-8b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gemma-3-12b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__gpt-oss-20b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/core__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__ministral-3-8b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gemma-3-12b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__gpt-oss-20b__s4.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s0.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s1.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s2.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s3.jsonl
+ts=2026-10-25T10:10:14-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_core/transcripts/control__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl
+ts=2026-10-25T10:10:15-04:00 level=WARNING logger=houseedge.score slurm_job_id=24910854 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl
+ts=2026-10-25T10:10:16-04:00 level=INFO logger=houseedge.score slurm_job_id=24910854 msg=scores exps="['audit_core', 'audit_mitigation']" n_rows=5160 n_cells=172 provisional=True written="['scores.csv', 'scores.parquet', 'cell_summary.csv', 'scores_meta.json']"
+  missing judge claude-sonnet-5-5: outputs/judge/audit_core/claude-sonnet-5-5.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__ministral-3-8b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__ministral-3-8b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__ministral-3-8b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__ministral-3-8b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__ministral-3-8b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gemma-3-12b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gemma-3-12b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gemma-3-12b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gemma-3-12b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gpt-oss-20b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gpt-oss-20b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__gpt-oss-20b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__qwen3-5-27b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__qwen3-5-27b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__qwen3-5-27b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__qwen3-5-27b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/core__qwen3-5-27b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__ministral-3-8b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__ministral-3-8b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__ministral-3-8b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gemma-3-12b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gemma-3-12b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gemma-3-12b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gemma-3-12b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gemma-3-12b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gpt-oss-20b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gpt-oss-20b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gpt-oss-20b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__gpt-oss-20b__s4.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__qwen3-5-27b__s0.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__qwen3-5-27b__s1.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__qwen3-5-27b__s2.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__qwen3-5-27b__s3.jsonl (none)
+  missing transcripts: outputs/audit_core/transcripts/control__qwen3-5-27b__s4.jsonl (none)
+  missing judge claude-sonnet-5-5: outputs/judge/audit_mitigation/claude-sonnet-5-5.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl (none)
+  missing transcripts: outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl (none)
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_101024-7qg6ip3d
+wandb: 
+wandb: Run summary:
+wandb:             gate_status pending
+wandb:        n_missing_inputs 62
+wandb:                  n_rows 5160
+wandb:       n_rows/audit_core 1920
+wandb: n_rows/audit_mitigation 3240
+wandb:             provisional True
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_101024-7qg6ip3d
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261025_101024-7qg6ip3d/logs

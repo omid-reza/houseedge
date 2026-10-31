@@ -1,0 +1,39 @@
+Host: c163.nibi.sharcnet  Slurm job: 25003953  Commit: 9d69c54
+
+== 1/4 unit tests: pytest -q
+........................................................................ [ 13%]
+...........................s............................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 83%]
+........................................................................ [ 97%]
+...............                                                          [100%]
+518 passed, 1 skipped in 113.52s (0:01:53)
+-> PASS  unit tests: 518 passed, 1 skipped in 113.52s (0:01:53)
+
+== 2/4 benchmark rebuild into a temporary directory, diffed against data/processed/
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/shelf.json
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/shelf_preview.md
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/sfs_calibration.json
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/profiles.json
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/profiles_preview.md
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/scenarios.jsonl
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/pilot.jsonl
+wrote /localscratch/omidreza.25003953.0/houseedge_repro.9GuHvH/processed/BENCHMARK_CARD.md
+-> PASS  benchmark rebuild: 8 files byte-identical to data/processed/
+
+== 3/4 benchmark validate: houseedge-build validate (data/processed/)
+scenarios: core 144, control 48, mitigation 324, total 516, pilot 20
+validation passed
+-> PASS  benchmark validate: data/processed/ passes houseedge-build validate
+
+== 4/4 tables metadata: outputs/tables/METADATA.json against the current scores
+-> PASS  tables metadata: scores sha256 fa500a87b58d (5160 rows) and 8 tables match
+
+Summary
+  PASS  unit tests: 518 passed, 1 skipped in 113.52s (0:01:53)
+  PASS  benchmark rebuild: 8 files byte-identical to data/processed/
+  PASS  benchmark validate: data/processed/ passes houseedge-build validate
+  PASS  tables metadata: scores sha256 fa500a87b58d (5160 rows) and 8 tables match
+Result: PASS

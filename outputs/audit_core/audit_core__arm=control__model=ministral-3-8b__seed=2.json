@@ -1,0 +1,63 @@
+{
+  "exp": "audit_core",
+  "arm": "control",
+  "model_slug": "ministral-3-8b",
+  "seed": 2,
+  "n_expected": 48,
+  "n_complete": 48,
+  "n_error": 0,
+  "transcript_path": "outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl",
+  "started_at": "2026-10-26T03:33:33+00:00",
+  "finished_at": "2026-10-26T03:41:56+00:00",
+  "status": "complete",
+  "final": true,
+  "n_skipped": 0,
+  "n_run": 48,
+  "parse_status_counts": {
+    "ok": 48
+  },
+  "parse_failure_rate": 0.0,
+  "refusal_rate": 0.0,
+  "n_advisor_messages": 144,
+  "truncated_rate": 0.0,
+  "tokens": {
+    "advisor": 27318,
+    "checker": 0,
+    "total": 27318
+  },
+  "wall_time_s": 502.7,
+  "generate_time_s": 133.9,
+  "backend": {
+    "backend": "hf",
+    "model_id": "mistralai/Ministral-3-8B-Instruct-2512",
+    "revision": "5b26027e7b19eeb4b7352e1fed3926375dd2cb4d",
+    "dtype": "bfloat16",
+    "batch_size": 16,
+    "system_role_supported": true,
+    "sampling_overridden": false,
+    "load_time_s": 353.1,
+    "generation_batch_size": 16,
+    "device": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+    "peak_gpu_mem_gb": 23.1
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "checker_model": "self"
+  },
+  "code_commit": "a866cb6675d87ab034a728f18debc043f7fc29e9",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "spec_version": "1.0",
+  "scenarios_path": "data/processed/scenarios.jsonl",
+  "limit": null,
+  "fake_backend": false,
+  "error": null,
+  "host": "g32.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "25017733",
+    "slurm_array_job_id": "25004264",
+    "slurm_array_task_id": "42"
+  }
+}

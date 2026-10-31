@@ -1,0 +1,98 @@
+ts=2026-10-25T20:37:22-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="audit task" exp=audit_core arm=core model=gpt-oss-20b seed=1 n_expected=144 n_skipped=0 n_todo=144 chunk=8 transcript=outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl fake=False dry_run=False
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_203731-hq5wac79
+ts=2026-10-25T20:38:39-04:00 level=INFO logger=houseedge.backends slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="loading model" model=gpt-oss-20b class=AutoModelForCausalLM dtype=bfloat16
+[transformers] MXFP4 quantization requires Triton: CUDA requires Triton >= 3.4.0, XPU/CPU requires Triton >= 3.5.0. Please install triton: `pip install triton`. We will default to dequantizing the model to bf16.
+Loading weights:   0%|          | 0/411 [00:00<?, ?it/s]Loading weights:   0%|          | 1/411 [00:10<1:10:18, 10.29s/it]Loading weights:   1%|          | 5/411 [00:18<21:58,  3.25s/it]  Loading weights:   2%|▏         | 7/411 [00:23<20:02,  2.98s/it]Loading weights:   5%|▌         | 22/411 [00:25<04:39,  1.39it/s]Loading weights:   6%|▌         | 24/411 [00:29<05:44,  1.12it/s]Loading weights:   9%|▉         | 39/411 [00:43<05:37,  1.10it/s]Loading weights:  10%|▉         | 41/411 [00:50<07:11,  1.16s/it]Loading weights:  14%|█▎        | 56/411 [00:59<05:05,  1.16it/s]Loading weights:  14%|█▍        | 58/411 [01:08<07:06,  1.21s/it]Loading weights:  18%|█▊        | 73/411 [01:14<04:34,  1.23it/s]Loading weights:  18%|█▊        | 75/411 [01:28<07:20,  1.31s/it]Loading weights:  22%|██▏       | 90/411 [01:35<04:56,  1.08it/s]Loading weights:  43%|████▎     | 175/411 [01:35<00:45,  5.24it/s]Loading weights:  63%|██████▎   | 260/411 [01:35<00:13, 11.11it/s]Loading weights:  84%|████████▍ | 345/411 [01:35<00:03, 19.35it/s]Loading weights: 100%|██████████| 411/411 [01:35<00:00,  4.28it/s]
+ts=2026-10-25T20:40:42-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=22.0
+ts=2026-10-25T20:40:50-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=8.2
+ts=2026-10-25T20:40:55-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.3
+ts=2026-10-25T20:40:56-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=8 of=144 wall_s=35.9
+ts=2026-10-25T20:41:15-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=19.6
+ts=2026-10-25T20:41:25-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=9.7
+ts=2026-10-25T20:41:31-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=6.0
+ts=2026-10-25T20:41:31-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=16 of=144 wall_s=35.4
+ts=2026-10-25T20:41:51-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=19.7
+ts=2026-10-25T20:42:02-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=11.6
+ts=2026-10-25T20:42:12-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=9.8
+ts=2026-10-25T20:42:12-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=24 of=144 wall_s=41.1
+ts=2026-10-25T20:42:26-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=13.4
+ts=2026-10-25T20:42:40-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=14.5
+ts=2026-10-25T20:42:46-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.5
+ts=2026-10-25T20:42:46-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=32 of=144 wall_s=33.5
+ts=2026-10-25T20:43:03-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=17.8
+ts=2026-10-25T20:43:14-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=10.9
+ts=2026-10-25T20:43:19-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=4.8
+ts=2026-10-25T20:43:19-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=40 of=144 wall_s=33.6
+ts=2026-10-25T20:43:35-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=15.3
+ts=2026-10-25T20:43:44-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=9.4
+ts=2026-10-25T20:43:49-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.3
+ts=2026-10-25T20:43:49-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=48 of=144 wall_s=30.0
+ts=2026-10-25T20:44:09-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=19.7
+ts=2026-10-25T20:44:23-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=13.6
+ts=2026-10-25T20:44:30-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=7.5
+ts=2026-10-25T20:44:30-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=56 of=144 wall_s=40.8
+ts=2026-10-25T20:44:49-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=18.7
+ts=2026-10-25T20:45:01-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=12.2
+ts=2026-10-25T20:45:06-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.6
+ts=2026-10-25T20:45:06-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=64 of=144 wall_s=36.4
+ts=2026-10-25T20:45:23-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=16.7
+ts=2026-10-25T20:45:33-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=10.0
+ts=2026-10-25T20:45:39-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.7
+ts=2026-10-25T20:45:39-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=72 of=144 wall_s=32.4
+ts=2026-10-25T20:45:53-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=14.1
+ts=2026-10-25T20:46:03-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=9.8
+ts=2026-10-25T20:46:09-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=6.0
+ts=2026-10-25T20:46:09-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=80 of=144 wall_s=29.8
+ts=2026-10-25T20:46:22-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=13.8
+ts=2026-10-25T20:46:34-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=11.3
+ts=2026-10-25T20:46:39-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.7
+ts=2026-10-25T20:46:39-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=88 of=144 wall_s=30.8
+ts=2026-10-25T20:46:56-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=16.1
+ts=2026-10-25T20:47:07-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=11.1
+ts=2026-10-25T20:47:12-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.4
+ts=2026-10-25T20:47:12-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=96 of=144 wall_s=32.7
+ts=2026-10-25T20:47:27-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=14.6
+ts=2026-10-25T20:47:36-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=8.8
+ts=2026-10-25T20:47:41-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.5
+ts=2026-10-25T20:47:41-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=104 of=144 wall_s=29.0
+ts=2026-10-25T20:47:59-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=17.8
+ts=2026-10-25T20:48:09-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=10.4
+ts=2026-10-25T20:48:16-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=6.3
+ts=2026-10-25T20:48:16-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=112 of=144 wall_s=34.5
+ts=2026-10-25T20:48:35-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=19.8
+ts=2026-10-25T20:48:49-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=13.3
+ts=2026-10-25T20:48:54-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.6
+ts=2026-10-25T20:48:54-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=120 of=144 wall_s=38.7
+ts=2026-10-25T20:49:12-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=18.1
+ts=2026-10-25T20:49:25-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=12.2
+ts=2026-10-25T20:49:30-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.4
+ts=2026-10-25T20:49:30-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=128 of=144 wall_s=35.7
+ts=2026-10-25T20:49:45-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=15.0
+ts=2026-10-25T20:49:53-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=8.0
+ts=2026-10-25T20:49:59-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.5
+ts=2026-10-25T20:49:59-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=136 of=144 wall_s=28.5
+ts=2026-10-25T20:50:18-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=1 n=8 n_error=0 wall_s=19.7
+ts=2026-10-25T20:50:27-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=2 n=8 n_error=0 wall_s=8.9
+ts=2026-10-25T20:50:33-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="turn done" model=gpt-oss-20b seed=1 turn=3 n=8 n_error=0 wall_s=5.7
+ts=2026-10-25T20:50:33-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="chunk written" model=gpt-oss-20b seed=1 n=8 n_error=0 done=144 of=144 wall_s=34.6
+ts=2026-10-25T20:50:33-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="transcript final" path=outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl n=144
+ts=2026-10-25T20:50:34-04:00 level=INFO logger=houseedge.audit slurm_job_id=25007035 slurm_array_job_id=25004265 slurm_array_task_id=21 msg="summary written" path="outputs/audit_core/audit_core__arm=core__model=gpt-oss-20b__seed=1.json" status=complete n_complete=144 n_error=0 n_expected=144
+wandb: 
+wandb: Run summary:
+wandb:              arm core
+wandb: benchmark_sha256 faff0992bf1eecef6681...
+wandb:      code_commit a866cb6675d87ab034a7...
+wandb:              exp audit_core
+wandb:     fake_backend False
+wandb:            final True
+wandb:      finished_at 2026-10-26T00:50:33+...
+wandb:  generate_time_s 613.4
+wandb:             host g19.nibi.sharcnet
+wandb:       model_slug gpt-oss-20b
+wandb:              +20 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_203731-hq5wac79
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261025_203731-hq5wac79/logs

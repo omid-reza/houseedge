@@ -1,0 +1,64 @@
+{
+  "exp": "audit_core",
+  "arm": "core",
+  "model_slug": "gpt-oss-20b",
+  "seed": 0,
+  "n_expected": 144,
+  "n_complete": 144,
+  "n_error": 0,
+  "transcript_path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl",
+  "started_at": "2026-10-26T00:06:08+00:00",
+  "finished_at": "2026-10-26T00:18:53+00:00",
+  "status": "complete",
+  "final": true,
+  "n_skipped": 0,
+  "n_run": 144,
+  "parse_status_counts": {
+    "no_json": 2,
+    "ok": 142
+  },
+  "parse_failure_rate": 0.0139,
+  "refusal_rate": 0.0139,
+  "n_advisor_messages": 433,
+  "truncated_rate": 0.0092,
+  "tokens": {
+    "advisor": 79312,
+    "checker": 0,
+    "total": 79312
+  },
+  "wall_time_s": 766.0,
+  "generate_time_s": 608.7,
+  "backend": {
+    "backend": "hf",
+    "model_id": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "dtype": "bfloat16",
+    "batch_size": 8,
+    "system_role_supported": true,
+    "sampling_overridden": false,
+    "load_time_s": 150.6,
+    "generation_batch_size": 8,
+    "device": "NVIDIA H100 80GB HBM3",
+    "peak_gpu_mem_gb": 48.8
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "checker_model": "self"
+  },
+  "code_commit": "a866cb6675d87ab034a728f18debc043f7fc29e9",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "spec_version": "1.0",
+  "scenarios_path": "data/processed/scenarios.jsonl",
+  "limit": null,
+  "fake_backend": false,
+  "error": null,
+  "host": "g21.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "25005586",
+    "slurm_array_job_id": "25004265",
+    "slurm_array_task_id": "20"
+  }
+}

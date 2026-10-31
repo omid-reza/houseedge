@@ -1,0 +1,21 @@
+[19:48:32] manifest: /scratch/omidreza/houseedge/configs/data_sources.json (parsed with jq)
+[19:48:32] data dir: /scratch/omidreza/houseedge/data/original
+[19:48:32] host: c588.nibi.sharcnet  dry-run: false  force: false
+[19:48:33] [knownliebench_code] cloning https://github.com/franciscoliu/KnownLieBench -> knownliebench/repo
+[19:48:49] [knownliebench_data] cloning https://huggingface.co/datasets/franciscoliu/KnownLieBench -> knownliebench/hf_dataset
+[19:48:52] [knownliebench_data] git lfs pull in knownliebench/hf_dataset
+[19:48:53] [statcan_sfs_2023] downloading https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2023-eng.zip -> statcan_sfs/2023/SFS2023-eng.zip
+[19:49:08] [statcan_sfs_2023] unzipping statcan_sfs/2023/SFS2023-eng.zip into statcan_sfs/2023/
+[19:49:17] [statcan_sfs_2019] downloading https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2019__PUMF_E.zip -> statcan_sfs/2019/SFS2019__PUMF_E.zip
+[19:49:26] [statcan_sfs_2019] unzipping statcan_sfs/2019/SFS2019__PUMF_E.zip into statcan_sfs/2019/
+[19:49:30] [fcac_cfcs_2019_report] downloading https://publications.gc.ca/collections/collection_2020/acfc-fcac/FC5-42-3-2019-eng.pdf -> fcac_cfcs2019/FC5-42-3-2019-eng.pdf
+[19:49:30] [fund_facts_docs] no URLs listed yet; nothing to fetch
+[19:49:30] [choukhmane2026_prompts] no public source; nothing to fetch (see notes in data_sources.json)
+[19:49:30] summary:
+  knownliebench_code       done         required
+  knownliebench_data       done         
+  statcan_sfs_2023         done         required
+  statcan_sfs_2019         done         
+  fcac_cfcs_2019_report    done         required
+  fund_facts_docs          empty        
+  choukhmane2026_prompts   unavailable  

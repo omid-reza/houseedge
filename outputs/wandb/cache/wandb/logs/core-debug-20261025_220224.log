@@ -1,0 +1,18 @@
+{"time":"2026-10-25T22:02:24.950670989-04:00","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpr1r33hr8/port-2219308.txt","pid":2219308,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-10-25T22:02:24.966215838-04:00","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-2219308-2374161-857466731/socket","Net":"unix"}}
+{"time":"2026-10-25T22:02:24.966337463-04:00","level":"INFO","msg":"server: will exit if parent process dies","ppid":2219308}
+{"time":"2026-10-25T22:02:24.981584866-04:00","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-10-25T22:02:25.046759606-04:00","level":"INFO","msg":"handleInformInit: received","streamId":"xpvdgp7m","id":"1(@)"}
+{"time":"2026-10-25T22:02:25.583143107-04:00","level":"INFO","msg":"handleInformInit: stream started","streamId":"xpvdgp7m","id":"1(@)"}
+{"time":"2026-10-25T22:34:11.823760702-04:00","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"wanqg3pkgcwk"}
+{"time":"2026-10-25T22:34:11.931696989-04:00","level":"INFO","msg":"handleInformFinish: finish message received","streamId":"xpvdgp7m","id":"1(@)"}
+{"time":"2026-10-25T22:34:11.949268591-04:00","level":"INFO","msg":"handleInformFinish: stream closed","streamId":"xpvdgp7m","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.004957942-04:00","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.0049789-04:00","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.004982906-04:00","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.005011934-04:00","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.005016422-04:00","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-10-25T22:34:12.00504824-04:00","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-2219308-2374161-857466731/socket","Net":"unix"}}
+{"time":"2026-10-25T22:34:12.005066608-04:00","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.00506976-04:00","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-10-25T22:34:12.005072902-04:00","level":"INFO","msg":"server is closed"}

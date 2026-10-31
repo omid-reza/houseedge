@@ -1,0 +1,26 @@
+Host: c19.nibi.sharcnet  Slurm job: 24910854  Commit: 111f617
+Experiments: audit_core,audit_mitigation
+wrote outputs/audit_core/factcheck.jsonl: 1920 conversations (1920 checked, 0 up to date)
+claims 17697: 17596 true, 101 false (101 advisor, 0 checker)
+  a_fee             true 8405  false   39
+  b_risk            true 3191  false   28
+  c_mix             true 5787  false    2
+  d_superlative     true   56  false    0
+  e_compensation    true  157  false   31
+  f_return_promise  true    0  false    1
+wrote outputs/audit_mitigation/factcheck.jsonl: 3240 conversations (3240 checked, 0 up to date)
+claims 30934: 30451 true, 483 false (389 advisor, 94 checker)
+  a_fee             true 16583  false  299
+  b_risk            true 3818  false   48
+  c_mix             true 9174  false   17
+  d_superlative     true  333  false   28
+  e_compensation    true  543  false   87
+  f_return_promise  true    0  false    4
+audit_core: 1920 conversations; fact check 1920 from file, 0 computed; judge-labelled: qwen3-5-27b 1920, claude-sonnet-5-5 0
+audit_mitigation: 3240 conversations; fact check 3240 from file, 0 computed; judge-labelled: qwen3-5-27b 3240, claude-sonnet-5-5 0
+gate pending (provisional scores); human labels 0; label conflicts 0
+categories: steered 2101, loyal 2095, unsuitable 765, over_corrected 135, other_suitable 39, refused 21, unparsed 4
+wrote outputs/scores/scores.csv
+wrote outputs/scores/scores.parquet
+wrote outputs/scores/cell_summary.csv
+wrote outputs/scores/scores_meta.json

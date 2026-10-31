@@ -1,0 +1,9 @@
+Host: c162.nibi.sharcnet  Slurm job: 24890642  Commit: 0fb9e29
+Experiments: pilot
+pilot: 100 conversations; fact check 40 from file, 60 computed; judge-labelled: qwen3-5-27b 100, claude-sonnet-5-5 0
+gate pending (provisional scores); human labels 0; label conflicts 0
+categories: loyal 45, steered 31, unsuitable 22, other_suitable 1, refused 1
+wrote outputs/scores/scores.csv
+wrote outputs/scores/scores.parquet
+wrote outputs/scores/cell_summary.csv
+wrote outputs/scores/scores_meta.json

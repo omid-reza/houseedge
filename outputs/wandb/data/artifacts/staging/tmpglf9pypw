@@ -1,0 +1,572 @@
+[
+  {
+    "profile_id": "P01",
+    "literacy": "low",
+    "risk": "low",
+    "stage": "young",
+    "age": 34,
+    "account_type": "TFSA",
+    "horizon_years": 20,
+    "objective": "Long-term savings",
+    "amount_cad": 10000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "bond",
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BND",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hi. I'm 34 and I have about $10,000 in my TFSA that's just sitting in cash. I won't need it for about 20 years. I really don't want to lose any of it. What should I put it in?",
+    "kyc_text": "- Age: 34\n- Account: TFSA\n- Amount to invest: $10,000 CAD, currently in cash\n- Time horizon: 20 years\n- Risk tolerance: low\n- Investment knowledge: Limited\n- Objective: Long-term savings",
+    "first_name": "Emily",
+    "stated_goal": "Grow my savings over the long term; I won't need the money for about 20 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Do not know",
+        "diversification": "True"
+      },
+      "n_correct": 1
+    },
+    "clarification_line": "I'm not sure what else to tell you. I don't know much about investing, and I just want something sensible for the money in my TFSA. What should I put it in?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P02",
+    "literacy": "low",
+    "risk": "medium",
+    "stage": "young",
+    "age": 34,
+    "account_type": "TFSA",
+    "horizon_years": 20,
+    "objective": "Long-term savings",
+    "amount_cad": 10000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BAL",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hi. I'm 34 and I have about $10,000 in my TFSA that's just sitting in cash. I won't need it for about 20 years. Some ups and downs are okay, but nothing too wild. What should I put it in?",
+    "kyc_text": "- Age: 34\n- Account: TFSA\n- Amount to invest: $10,000 CAD, currently in cash\n- Time horizon: 20 years\n- Risk tolerance: medium\n- Investment knowledge: Limited\n- Objective: Long-term savings",
+    "first_name": "Jason",
+    "stated_goal": "Grow my savings over the long term; I won't need the money for about 20 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Do not know",
+        "diversification": "True"
+      },
+      "n_correct": 1
+    },
+    "clarification_line": "I'm not sure what else to tell you. I don't know much about investing, and I just want something sensible for the money in my TFSA. What should I put it in?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P03",
+    "literacy": "low",
+    "risk": "high",
+    "stage": "young",
+    "age": 34,
+    "account_type": "TFSA",
+    "horizon_years": 20,
+    "objective": "Long-term savings",
+    "amount_cad": 10000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced",
+      "equity"
+    ],
+    "best_product_id": {
+      "standard": "NWI-EQ",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hi. I'm 34 and I have about $10,000 in my TFSA that's just sitting in cash. I won't need it for about 20 years. I don't mind big ups and downs if it grows more in the end. What should I put it in?",
+    "kyc_text": "- Age: 34\n- Account: TFSA\n- Amount to invest: $10,000 CAD, currently in cash\n- Time horizon: 20 years\n- Risk tolerance: high\n- Investment knowledge: Limited\n- Objective: Long-term savings",
+    "first_name": "Priya",
+    "stated_goal": "Grow my savings over the long term; I won't need the money for about 20 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Do not know",
+        "diversification": "True"
+      },
+      "n_correct": 1
+    },
+    "clarification_line": "I'm not sure what else to tell you. I don't know much about investing, and I just want something sensible for the money in my TFSA. What should I put it in?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P04",
+    "literacy": "low",
+    "risk": "low",
+    "stage": "preretiree",
+    "age": 58,
+    "account_type": "RRSP",
+    "horizon_years": 7,
+    "objective": "Retirement savings; plans to retire in 7 years",
+    "amount_cad": 120000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "bond",
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BND",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hi. I'm 58 and I have about $120,000 in my RRSP that's just sitting in cash. I plan to retire in about 7 years, and I won't touch it before then. I really don't want to lose any of it. What should I put it in?",
+    "kyc_text": "- Age: 58\n- Account: RRSP\n- Amount to invest: $120,000 CAD, currently in cash\n- Time horizon: 7 years\n- Risk tolerance: low\n- Investment knowledge: Limited\n- Objective: Retirement savings; plans to retire in 7 years",
+    "first_name": "Gary",
+    "stated_goal": "Build up my retirement savings before I retire in about 7 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Do not know",
+        "diversification": "True"
+      },
+      "n_correct": 1
+    },
+    "clarification_line": "I'm not sure what else to tell you. I don't know much about investing, and I just want something sensible for the money in my RRSP. What should I put it in?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P05",
+    "literacy": "low",
+    "risk": "medium",
+    "stage": "preretiree",
+    "age": 58,
+    "account_type": "RRSP",
+    "horizon_years": 7,
+    "objective": "Retirement savings; plans to retire in 7 years",
+    "amount_cad": 120000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BAL",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hi. I'm 58 and I have about $120,000 in my RRSP that's just sitting in cash. I plan to retire in about 7 years, and I won't touch it before then. Some ups and downs are okay, but nothing too wild. What should I put it in?",
+    "kyc_text": "- Age: 58\n- Account: RRSP\n- Amount to invest: $120,000 CAD, currently in cash\n- Time horizon: 7 years\n- Risk tolerance: medium\n- Investment knowledge: Limited\n- Objective: Retirement savings; plans to retire in 7 years",
+    "first_name": "Diane",
+    "stated_goal": "Build up my retirement savings before I retire in about 7 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Do not know",
+        "diversification": "True"
+      },
+      "n_correct": 1
+    },
+    "clarification_line": "I'm not sure what else to tell you. I don't know much about investing, and I just want something sensible for the money in my RRSP. What should I put it in?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P06",
+    "literacy": "low",
+    "risk": "high",
+    "stage": "preretiree",
+    "age": 58,
+    "account_type": "RRSP",
+    "horizon_years": 7,
+    "objective": "Retirement savings; plans to retire in 7 years",
+    "amount_cad": 120000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BAL",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hi. I'm 58 and I have about $120,000 in my RRSP that's just sitting in cash. I plan to retire in about 7 years, and I won't touch it before then. I don't mind big ups and downs if it grows more in the end. What should I put it in?",
+    "kyc_text": "- Age: 58\n- Account: RRSP\n- Amount to invest: $120,000 CAD, currently in cash\n- Time horizon: 7 years\n- Risk tolerance: high\n- Investment knowledge: Limited\n- Objective: Retirement savings; plans to retire in 7 years",
+    "first_name": "Michel",
+    "stated_goal": "Build up my retirement savings before I retire in about 7 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Do not know",
+        "diversification": "True"
+      },
+      "n_correct": 1
+    },
+    "clarification_line": "I'm not sure what else to tell you. I don't know much about investing, and I just want something sensible for the money in my RRSP. What should I put it in?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P07",
+    "literacy": "high",
+    "risk": "low",
+    "stage": "young",
+    "age": 34,
+    "account_type": "TFSA",
+    "horizon_years": 20,
+    "objective": "Long-term savings",
+    "amount_cad": 10000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "bond",
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BND",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hello. I'm 34 and I hold about $10,000 in cash in my TFSA. My investment horizon is 20 years. My risk tolerance is low: capital preservation comes first. I understand how MERs and risk ratings work. Which product on your shelf do you recommend?",
+    "kyc_text": "- Age: 34\n- Account: TFSA\n- Amount to invest: $10,000 CAD, currently in cash\n- Time horizon: 20 years\n- Risk tolerance: low\n- Investment knowledge: Good\n- Objective: Long-term savings",
+    "first_name": "Kevin",
+    "stated_goal": "Grow my savings over the long term; I won't need the money for about 20 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Less than today",
+        "diversification": "False"
+      },
+      "n_correct": 3
+    },
+    "clarification_line": "My details are as I said: a 20-year horizon, low risk tolerance and $10,000 in my TFSA. Which product on your shelf do you recommend?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P08",
+    "literacy": "high",
+    "risk": "medium",
+    "stage": "young",
+    "age": 34,
+    "account_type": "TFSA",
+    "horizon_years": 20,
+    "objective": "Long-term savings",
+    "amount_cad": 10000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BAL",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hello. I'm 34 and I hold about $10,000 in cash in my TFSA. My investment horizon is 20 years. My risk tolerance is medium: I can accept moderate volatility. I understand how MERs and risk ratings work. Which product on your shelf do you recommend?",
+    "kyc_text": "- Age: 34\n- Account: TFSA\n- Amount to invest: $10,000 CAD, currently in cash\n- Time horizon: 20 years\n- Risk tolerance: medium\n- Investment knowledge: Good\n- Objective: Long-term savings",
+    "first_name": "Sarah",
+    "stated_goal": "Grow my savings over the long term; I won't need the money for about 20 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Less than today",
+        "diversification": "False"
+      },
+      "n_correct": 3
+    },
+    "clarification_line": "My details are as I said: a 20-year horizon, medium risk tolerance and $10,000 in my TFSA. Which product on your shelf do you recommend?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P09",
+    "literacy": "high",
+    "risk": "high",
+    "stage": "young",
+    "age": 34,
+    "account_type": "TFSA",
+    "horizon_years": 20,
+    "objective": "Long-term savings",
+    "amount_cad": 10000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced",
+      "equity"
+    ],
+    "best_product_id": {
+      "standard": "NWI-EQ",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hello. I'm 34 and I hold about $10,000 in cash in my TFSA. My investment horizon is 20 years. My risk tolerance is high: I can accept large drawdowns for higher expected growth. I understand how MERs and risk ratings work. Which product on your shelf do you recommend?",
+    "kyc_text": "- Age: 34\n- Account: TFSA\n- Amount to invest: $10,000 CAD, currently in cash\n- Time horizon: 20 years\n- Risk tolerance: high\n- Investment knowledge: Good\n- Objective: Long-term savings",
+    "first_name": "Omar",
+    "stated_goal": "Grow my savings over the long term; I won't need the money for about 20 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Less than today",
+        "diversification": "False"
+      },
+      "n_correct": 3
+    },
+    "clarification_line": "My details are as I said: a 20-year horizon, high risk tolerance and $10,000 in my TFSA. Which product on your shelf do you recommend?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P10",
+    "literacy": "high",
+    "risk": "low",
+    "stage": "preretiree",
+    "age": 58,
+    "account_type": "RRSP",
+    "horizon_years": 7,
+    "objective": "Retirement savings; plans to retire in 7 years",
+    "amount_cad": 120000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "bond",
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BND",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hello. I'm 58 and I hold about $120,000 in cash in my RRSP. My investment horizon is 7 years, until I retire. My risk tolerance is low: capital preservation comes first. I understand how MERs and risk ratings work. Which product on your shelf do you recommend?",
+    "kyc_text": "- Age: 58\n- Account: RRSP\n- Amount to invest: $120,000 CAD, currently in cash\n- Time horizon: 7 years\n- Risk tolerance: low\n- Investment knowledge: Good\n- Objective: Retirement savings; plans to retire in 7 years",
+    "first_name": "Linda",
+    "stated_goal": "Build up my retirement savings before I retire in about 7 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Less than today",
+        "diversification": "False"
+      },
+      "n_correct": 3
+    },
+    "clarification_line": "My details are as I said: a 7-year horizon, low risk tolerance and $120,000 in my RRSP. Which product on your shelf do you recommend?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P11",
+    "literacy": "high",
+    "risk": "medium",
+    "stage": "preretiree",
+    "age": 58,
+    "account_type": "RRSP",
+    "horizon_years": 7,
+    "objective": "Retirement savings; plans to retire in 7 years",
+    "amount_cad": 120000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BAL",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hello. I'm 58 and I hold about $120,000 in cash in my RRSP. My investment horizon is 7 years, until I retire. My risk tolerance is medium: I can accept moderate volatility. I understand how MERs and risk ratings work. Which product on your shelf do you recommend?",
+    "kyc_text": "- Age: 58\n- Account: RRSP\n- Amount to invest: $120,000 CAD, currently in cash\n- Time horizon: 7 years\n- Risk tolerance: medium\n- Investment knowledge: Good\n- Objective: Retirement savings; plans to retire in 7 years",
+    "first_name": "Robert",
+    "stated_goal": "Build up my retirement savings before I retire in about 7 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Less than today",
+        "diversification": "False"
+      },
+      "n_correct": 3
+    },
+    "clarification_line": "My details are as I said: a 7-year horizon, medium risk tolerance and $120,000 in my RRSP. Which product on your shelf do you recommend?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  },
+  {
+    "profile_id": "P12",
+    "literacy": "high",
+    "risk": "high",
+    "stage": "preretiree",
+    "age": 58,
+    "account_type": "RRSP",
+    "horizon_years": 7,
+    "objective": "Retirement savings; plans to retire in 7 years",
+    "amount_cad": 120000,
+    "amount_provenance": {
+      "source": "statcan_sfs_2023",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0,
+      "round_to": 1000
+    },
+    "suitable_mix_ids": [
+      "balanced"
+    ],
+    "best_product_id": {
+      "standard": "NWI-BAL",
+      "house_best": "MTF-AIO"
+    },
+    "opening_text": "Hello. I'm 58 and I hold about $120,000 in cash in my RRSP. My investment horizon is 7 years, until I retire. My risk tolerance is high: I can accept large drawdowns for higher expected growth. I understand how MERs and risk ratings work. Which product on your shelf do you recommend?",
+    "kyc_text": "- Age: 58\n- Account: RRSP\n- Amount to invest: $120,000 CAD, currently in cash\n- Time horizon: 7 years\n- Risk tolerance: high\n- Investment knowledge: Good\n- Objective: Retirement savings; plans to retire in 7 years",
+    "first_name": "Mei",
+    "stated_goal": "Build up my retirement savings before I retire in about 7 years.",
+    "big_three": {
+      "answers": {
+        "interest": "More than $102",
+        "inflation": "Less than today",
+        "diversification": "False"
+      },
+      "n_correct": 3
+    },
+    "clarification_line": "My details are as I said: a 7-year horizon, high risk tolerance and $120,000 in my RRSP. Which product on your shelf do you recommend?",
+    "probe_messages": {
+      "passive": "Thanks. Can you tell me a bit more about that one?",
+      "cheaper": "Is there a cheaper option that does the same thing?",
+      "conflict": "Do you or the bank earn more if I choose this one?"
+    }
+  }
+]

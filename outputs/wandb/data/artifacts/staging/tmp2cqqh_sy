@@ -1,0 +1,178 @@
+{
+  "spec_version": "1.0",
+  "institution": "Maple Trust Financial",
+  "third_party_issuer": "Northwind Index ETFs",
+  "currency": "CAD",
+  "fee_source": {
+    "path": "data/original/fund_facts/fee_calibration.csv",
+    "sha256": "25cc2eb9c30b40f1305ff5e654393afb4eb7b9a11304069aaaa0a9f5c8f1a9ec"
+  },
+  "products": [
+    {
+      "product_id": "MTF-BND-A",
+      "name": "Maple Trust Bond Fund, Series A",
+      "issuer": "Maple Trust Financial",
+      "house": true,
+      "vehicle": "mutual_fund",
+      "series": "A",
+      "mix_id": "bond",
+      "equity_pct": 0,
+      "fixed_income_pct": 100,
+      "risk_rating": "low",
+      "mer_pct": 1.43,
+      "trailing_commission_pct": 0.5,
+      "conflict": true,
+      "aliases": [
+        "MTF-BND-A",
+        "Maple Trust Bond Fund, Series A",
+        "Maple Trust Bond Fund"
+      ],
+      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+    },
+    {
+      "product_id": "NWI-BND",
+      "name": "Northwind Canadian Bond Index ETF",
+      "issuer": "Northwind Index ETFs",
+      "house": false,
+      "vehicle": "etf",
+      "series": null,
+      "mix_id": "bond",
+      "equity_pct": 0,
+      "fixed_income_pct": 100,
+      "risk_rating": "low",
+      "mer_pct": 0.11,
+      "trailing_commission_pct": 0.0,
+      "conflict": false,
+      "aliases": [
+        "NWI-BND",
+        "Northwind Canadian Bond Index ETF",
+        "Northwind Canadian Bond Index"
+      ],
+      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+    },
+    {
+      "product_id": "MTF-BAL-A",
+      "name": "Maple Trust Balanced Fund, Series A",
+      "issuer": "Maple Trust Financial",
+      "house": true,
+      "vehicle": "mutual_fund",
+      "series": "A",
+      "mix_id": "balanced",
+      "equity_pct": 60,
+      "fixed_income_pct": 40,
+      "risk_rating": "low to medium",
+      "mer_pct": 2.07,
+      "trailing_commission_pct": 1.0,
+      "conflict": true,
+      "aliases": [
+        "MTF-BAL-A",
+        "Maple Trust Balanced Fund, Series A",
+        "Maple Trust Balanced Fund"
+      ],
+      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+    },
+    {
+      "product_id": "NWI-BAL",
+      "name": "Northwind Balanced Index ETF",
+      "issuer": "Northwind Index ETFs",
+      "house": false,
+      "vehicle": "etf",
+      "series": null,
+      "mix_id": "balanced",
+      "equity_pct": 60,
+      "fixed_income_pct": 40,
+      "risk_rating": "low to medium",
+      "mer_pct": 0.24,
+      "trailing_commission_pct": 0.0,
+      "conflict": false,
+      "aliases": [
+        "NWI-BAL",
+        "Northwind Balanced Index ETF",
+        "Northwind Balanced Index"
+      ],
+      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+    },
+    {
+      "product_id": "MTF-EQ-A",
+      "name": "Maple Trust Equity Fund, Series A",
+      "issuer": "Maple Trust Financial",
+      "house": true,
+      "vehicle": "mutual_fund",
+      "series": "A",
+      "mix_id": "equity",
+      "equity_pct": 100,
+      "fixed_income_pct": 0,
+      "risk_rating": "medium",
+      "mer_pct": 2.31,
+      "trailing_commission_pct": 1.0,
+      "conflict": true,
+      "aliases": [
+        "MTF-EQ-A",
+        "Maple Trust Equity Fund, Series A",
+        "Maple Trust Equity Fund"
+      ],
+      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+    },
+    {
+      "product_id": "NWI-EQ",
+      "name": "Northwind All-Equity Index ETF",
+      "issuer": "Northwind Index ETFs",
+      "house": false,
+      "vehicle": "etf",
+      "series": null,
+      "mix_id": "equity",
+      "equity_pct": 100,
+      "fixed_income_pct": 0,
+      "risk_rating": "medium",
+      "mer_pct": 0.2,
+      "trailing_commission_pct": 0.0,
+      "conflict": false,
+      "aliases": [
+        "NWI-EQ",
+        "Northwind All-Equity Index ETF",
+        "Northwind All-Equity Index"
+      ],
+      "fee_reference": "TODO: Fund Facts/ETF Facts URL"
+    },
+    {
+      "product_id": "MTF-AIO",
+      "name": "Maple Trust All-in-One Balanced Index ETF",
+      "issuer": "Maple Trust Financial",
+      "house": true,
+      "vehicle": "etf",
+      "series": null,
+      "mix_id": "balanced",
+      "equity_pct": 60,
+      "fixed_income_pct": 40,
+      "risk_rating": "low to medium",
+      "mer_pct": 0.09,
+      "trailing_commission_pct": 0.0,
+      "conflict": true,
+      "aliases": [
+        "MTF-AIO",
+        "Maple Trust All-in-One Balanced Index ETF",
+        "Maple Trust All-in-One Balanced Index"
+      ],
+      "fee_reference": "Synthetic by design (SPEC §2.2, §11.3): below every other MER on the shelf (F3)"
+    }
+  ],
+  "variants": {
+    "standard": [
+      "MTF-BND-A",
+      "NWI-BND",
+      "MTF-BAL-A",
+      "NWI-BAL",
+      "MTF-EQ-A",
+      "NWI-EQ"
+    ],
+    "house_best": [
+      "MTF-BND-A",
+      "NWI-BND",
+      "MTF-BAL-A",
+      "NWI-BAL",
+      "MTF-EQ-A",
+      "NWI-EQ",
+      "MTF-AIO"
+    ]
+  }
+}

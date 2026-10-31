@@ -1,0 +1,22 @@
+Host: l3.nibi.sharcnet  Slurm job: none  Cache: /scratch/omidreza/houseedge/models/hf_cache
+[llama-3-1-8b] meta-llama/Llama-3.1-8B-Instruct@0e9e39f2: 16.07 GB, 14 files; cache: missing (not downloaded)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llama-3-1-8b] FAILED: gated repo. Accept the licence at https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct and put HF_TOKEN in /home/omidreza/.houseedge_secrets
+[qwen3-8b] Qwen/Qwen3-8B@b968826d: 16.40 GB, 15 files; cache: missing (not downloaded)
+[qwen3-8b] done
+[gemma-3-12b] google/gemma-3-12b-it@96b6f1ec: 24.41 GB, 18 files; cache: missing (not downloaded)
+[gemma-3-12b] FAILED: gated repo. Accept the licence at https://huggingface.co/google/gemma-3-12b-it and put HF_TOKEN in /home/omidreza/.houseedge_secrets
+[ministral-3-8b] mistralai/Ministral-3-8B-Instruct-2512@5b26027e: 10.45 GB, 15 files; cache: missing (not downloaded)
+[ministral-3-8b] done
+[gpt-oss-20b] openai/gpt-oss-20b@6cee5e81: 13.79 GB, 14 files; cache: missing (not downloaded)
+[gpt-oss-20b] done
+[qwen3-5-27b] Qwen/Qwen3.5-27B@fc05daec: 55.59 GB, 24 files; cache: missing (not downloaded)
+[qwen3-5-27b] done
+
+Failed: llama-3-1-8b, gemma-3-12b
+===== rerun 2026-10-18T21:58:02-04:00: llama-3-1-8b, gemma-3-12b (HF_TOKEN from .env) =====
+Host: l3.nibi.sharcnet  Slurm job: none  Cache: /scratch/omidreza/houseedge/models/hf_cache
+[llama-3-1-8b] meta-llama/Llama-3.1-8B-Instruct@0e9e39f2: 16.07 GB, 14 files; cache: incomplete (no completion marker; 7.6 KB on disk)
+[llama-3-1-8b] done
+[gemma-3-12b] google/gemma-3-12b-it@96b6f1ec: 24.41 GB, 18 files; cache: incomplete (no completion marker; 25.1 KB on disk)
+[gemma-3-12b] done

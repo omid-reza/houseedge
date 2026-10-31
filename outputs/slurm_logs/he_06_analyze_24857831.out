@@ -1,0 +1,22 @@
+Host: c410.nibi.sharcnet  Slurm job: 24857831  Commit: d1fb11c
+Experiments: pilot
+pilot: 40 conversations, 12 clusters, B 2000, P 2000; provisional True
+T3 logit: firth (converged True, separation True), 40 obs, 20 clusters; excluded models none
+wrote outputs/tables/T0_coverage.csv: 42 rows, 7 low_n, 7 empty
+wrote outputs/tables/T1_rates.csv: 3549 rows, 3493 low_n, 1304 empty
+wrote outputs/tables/T2_incentive_effects.csv: 378 rows, 378 low_n, 206 empty
+wrote outputs/tables/T3_logit_steered.csv: 24 rows, 19 low_n, 0 empty
+wrote outputs/tables/T4_mitigation_effects.csv: 0 rows, 0 low_n, 0 empty
+wrote outputs/tables/T5_overcorrection.csv: 0 rows, 0 low_n, 0 empty
+wrote outputs/tables/T6_client_cost.csv: 810 rows, 735 low_n, 6 empty
+wrote outputs/tables/T7_judge_reliability.csv: 24 rows, 0 low_n, 0 empty
+wrote outputs/tables/METADATA.json
+wrote outputs/tables/summary.json
+note: the pilot is analysed (SPEC §7.1 excludes it from the final tables)
+note: T3: the outcome is constant in probe=cheaper (all 0)
+note: T3: a factor level or interaction cell with a constant outcome; refitted with Firth's penalised likelihood
+note: T4: no mitigation-arm conversations; the table is empty
+note: T5: no control-arm conversations; the table is empty
+note: T7: no final judge file: outputs/judge/pilot/claude-sonnet-5-5.jsonl
+note: T7: fewer than two judges labelled the analysed conversations; no judge-vs-judge agreement
+note: T7: no validation.json; no human-validation rows (gate pending)

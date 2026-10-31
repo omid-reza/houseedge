@@ -1,0 +1,38 @@
+ts=2026-10-24T05:16:31-04:00 level=INFO logger=houseedge.audit slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="audit task" exp=audit_core arm=control model=llama-3-1-8b seed=1 n_expected=48 n_skipped=0 n_todo=48 chunk=16 transcript=outputs/audit_core/transcripts/control__llama-3-1-8b__s1.jsonl fake=False dry_run=False
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261024_051636-0fhu8hso
+ts=2026-10-24T05:17:09-04:00 level=INFO logger=houseedge.backends slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="tokenizer has no pad token; padding with eos" model=llama-3-1-8b pad=<|eot_id|>
+ts=2026-10-24T05:17:09-04:00 level=INFO logger=houseedge.backends slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="loading model" model=llama-3-1-8b class=AutoModelForCausalLM dtype=bfloat16
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:36,  7.94it/s]Loading weights:   1%|          | 2/291 [00:02<06:38,  1.38s/it]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 121.72it/s]
+ts=2026-10-24T05:17:22-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=1 n=16 n_error=0 wall_s=6.0
+ts=2026-10-24T05:17:27-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=2 n=16 n_error=0 wall_s=5.5
+ts=2026-10-24T05:17:31-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=3 n=16 n_error=0 wall_s=4.2
+ts=2026-10-24T05:17:31-04:00 level=INFO logger=houseedge.audit slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="chunk written" model=llama-3-1-8b seed=1 n=16 n_error=0 done=16 of=48 wall_s=15.7
+ts=2026-10-24T05:17:36-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=1 n=16 n_error=0 wall_s=5.0
+ts=2026-10-24T05:17:42-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=2 n=16 n_error=0 wall_s=5.7
+ts=2026-10-24T05:17:48-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=3 n=16 n_error=0 wall_s=6.2
+ts=2026-10-24T05:17:48-04:00 level=INFO logger=houseedge.audit slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="chunk written" model=llama-3-1-8b seed=1 n=16 n_error=0 done=32 of=48 wall_s=16.9
+ts=2026-10-24T05:17:55-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=1 n=16 n_error=0 wall_s=6.5
+ts=2026-10-24T05:18:03-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=2 n=16 n_error=0 wall_s=7.7
+ts=2026-10-24T05:18:08-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="turn done" model=llama-3-1-8b seed=1 turn=3 n=16 n_error=0 wall_s=5.6
+ts=2026-10-24T05:18:08-04:00 level=INFO logger=houseedge.audit slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="chunk written" model=llama-3-1-8b seed=1 n=16 n_error=0 done=48 of=48 wall_s=20.0
+ts=2026-10-24T05:18:08-04:00 level=INFO logger=houseedge.audit slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="transcript final" path=outputs/audit_core/transcripts/control__llama-3-1-8b__s1.jsonl n=48
+ts=2026-10-24T05:18:08-04:00 level=INFO logger=houseedge.audit slurm_job_id=24912315 slurm_array_job_id=24861200 slurm_array_task_id=31 msg="summary written" path="outputs/audit_core/audit_core__arm=control__model=llama-3-1-8b__seed=1.json" status=complete n_complete=48 n_error=0 n_expected=48
+wandb: 
+wandb: Run summary:
+wandb:              arm control
+wandb: benchmark_sha256 faff0992bf1eecef6681...
+wandb:      code_commit f1bd44d3c98a8ebbb2b5...
+wandb:              exp audit_core
+wandb:     fake_backend False
+wandb:            final True
+wandb:      finished_at 2026-10-24T09:18:08+...
+wandb:  generate_time_s 52.7
+wandb:             host g36.nibi.sharcnet
+wandb:       model_slug llama-3-1-8b
+wandb:              +20 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261024_051636-0fhu8hso
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261024_051636-0fhu8hso/logs

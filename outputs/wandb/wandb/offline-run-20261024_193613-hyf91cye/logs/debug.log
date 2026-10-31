@@ -1,0 +1,23 @@
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_setup.py:_flush():81] Current SDK version is 0.27.2
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_setup.py:_flush():81] Configure stats pid to 3604154
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_init.py:setup_run_log_directory():723] Logging user logs to /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261024_193613-hyf91cye/logs/debug.log
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_init.py:setup_run_log_directory():724] Logging internal logs to /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261024_193613-hyf91cye/logs/debug-internal.log
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_init.py:init():766] calling init triggers
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_init.py:init():771] wandb.init called with sweep_config: {}
+config: {'exp': 'benchmark', 'prompt_version': 'eb46ffa4301d', 'judge_version': '1.0', 'code_commit': '111f617575d2518b72c1e2f474df73172e515a67', 'benchmark_sha256': 'faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43', 'files': ['BENCHMARK_CARD.md', 'pilot.jsonl', 'profiles.json', 'profiles_preview.md', 'scenarios.jsonl', 'sfs_calibration.json', 'shelf.json', 'shelf_preview.md'], '_wandb': {}}
+2026-10-24 19:36:13,566 INFO    MainThread:3604154 [wandb_init.py:init():814] starting backend
+2026-10-24 19:36:14,027 INFO    MainThread:3604154 [wandb_init.py:init():829] sending inform_init request
+2026-10-24 19:36:14,284 INFO    MainThread:3604154 [wandb_init.py:init():834] backend started and connected
+2026-10-24 19:36:14,362 INFO    MainThread:3604154 [wandb_init.py:init():904] updated telemetry
+2026-10-24 19:36:14,386 INFO    MainThread:3604154 [wandb_init.py:init():927] communicating run to backend with 90.0 second timeout
+2026-10-24 19:36:14,388 INFO    MainThread:3604154 [wandb_init.py:init():972] starting run threads in backend
+2026-10-24 19:36:15,051 INFO    MainThread:3604154 [wandb_run.py:_console_start():2523] atexit reg
+2026-10-24 19:36:15,051 INFO    MainThread:3604154 [wandb_run.py:_redirect():2373] redirect: wrap_raw
+2026-10-24 19:36:15,051 INFO    MainThread:3604154 [wandb_run.py:_redirect():2442] Wrapping output streams.
+2026-10-24 19:36:15,051 INFO    MainThread:3604154 [wandb_run.py:_redirect():2465] Redirects installed.
+2026-10-24 19:36:15,057 INFO    MainThread:3604154 [wandb_init.py:init():1010] run started, returning control to user process
+2026-10-24 19:36:15,453 INFO    MainThread:3604154 [wandb_run.py:_finish():2285] finishing run houseedge/hyf91cye
+2026-10-24 19:36:15,453 INFO    MainThread:3604154 [wandb_run.py:_atexit_cleanup():2490] got exitcode: 0
+2026-10-24 19:36:15,453 INFO    MainThread:3604154 [wandb_run.py:_restore():2472] restore
+2026-10-24 19:36:15,453 INFO    MainThread:3604154 [wandb_run.py:_restore():2478] restore done

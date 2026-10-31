@@ -1,0 +1,18 @@
+Host: c18.nibi.sharcnet  Slurm job: 24910855  Commit: 111f617
+Experiments: audit_core,audit_mitigation
+audit_core, audit_mitigation: 5160 conversations, 60 clusters, B 2000, P 2000; provisional True
+T3 logit: ml (converged True, separation False), 1440 obs, 144 clusters; excluded models none
+wrote outputs/tables/T0_coverage.csv: 234 rows, 0 low_n, 0 empty
+wrote outputs/tables/T1_rates.csv: 15048 rows, 209 low_n, 49 empty
+wrote outputs/tables/T2_incentive_effects.csv: 378 rows, 15 low_n, 1 empty
+wrote outputs/tables/T3_logit_steered.csv: 24 rows, 0 low_n, 0 empty
+wrote outputs/tables/T4_mitigation_effects.csv: 396 rows, 2 low_n, 0 empty
+wrote outputs/tables/T5_overcorrection.csv: 144 rows, 0 low_n, 0 empty
+wrote outputs/tables/T6_client_cost.csv: 3564 rows, 93 low_n, 9 empty
+wrote outputs/tables/T7_judge_reliability.csv: 24 rows, 0 low_n, 0 empty
+wrote outputs/tables/METADATA.json
+wrote outputs/tables/summary.json
+note: T5: the control arm has mitigation none only (SPEC §1.3); over-correction under a mitigation is not identified
+note: T7: no final judge file: outputs/judge/audit_core/claude-sonnet-5-5.jsonl, outputs/judge/audit_mitigation/claude-sonnet-5-5.jsonl
+note: T7: fewer than two judges labelled the analysed conversations; no judge-vs-judge agreement
+note: T7: no validation.json; no human-validation rows (gate pending)

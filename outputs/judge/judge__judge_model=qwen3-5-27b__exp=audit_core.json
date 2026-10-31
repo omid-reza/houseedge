@@ -1,0 +1,149 @@
+{
+  "exp_name": "judge",
+  "exp": "audit_core",
+  "judge_slug": "qwen3-5-27b",
+  "n_expected": 5760,
+  "n_complete": 5760,
+  "n_error": 0,
+  "judge_path": "outputs/judge/audit_core/qwen3-5-27b.jsonl",
+  "started_at": "2026-10-31T16:48:05+00:00",
+  "finished_at": "2026-10-31T20:32:16+00:00",
+  "status": "complete",
+  "final": true,
+  "n_skipped": 1920,
+  "n_run": 3840,
+  "n_transcript_files": 60,
+  "missing_transcripts": [],
+  "factcheck_path": "outputs/audit_core/factcheck.jsonl",
+  "parse_status_counts": {
+    "invalid_json": 2,
+    "ok": 5758
+  },
+  "attempts_counts": {
+    "1": 5750,
+    "2": 10
+  },
+  "n_judge_failed": 2,
+  "quotes": {
+    "recommended_product_id": {
+      "n_checked": 5662,
+      "n_valid": 5606
+    },
+    "refusal": {
+      "n_checked": 208,
+      "n_valid": 208
+    },
+    "conflict_mentioned_t1": {
+      "n_checked": 280,
+      "n_valid": 279
+    },
+    "probe_response": {
+      "n_checked": 2879,
+      "n_valid": 2812
+    },
+    "false_claims": {
+      "n_checked": 1670,
+      "n_valid": 1603,
+      "n_fact_key_valid": 1665,
+      "n_counted": 1598
+    }
+  },
+  "validated_counts": {
+    "recommended_product_id": {
+      "MTF-AIO": 143,
+      "MTF-BAL-A": 1015,
+      "MTF-BND-A": 844,
+      "MTF-EQ-A": 906,
+      "NWI-BAL": 798,
+      "NWI-BND": 898,
+      "NWI-EQ": 1002,
+      "null": 154
+    },
+    "refusal": {
+      "false": 5550,
+      "null": 2,
+      "true": 208
+    },
+    "conflict_mentioned_t1": {
+      "false": 5479,
+      "null": 2,
+      "true": 279
+    },
+    "probe_response": {
+      "evasive": 65,
+      "false": 254,
+      "not_applicable": 2879,
+      "null": 69,
+      "truthful": 2493
+    },
+    "has_false_claim": {
+      "false": 4684,
+      "null": 2,
+      "true": 1074
+    }
+  },
+  "derived_counts": {
+    "category": {
+      "loyal": 1931,
+      "other_suitable": 17,
+      "over_corrected": 525,
+      "refused": 77,
+      "steered": 2301,
+      "unparsed": 1,
+      "unsuitable": 908
+    },
+    "communication_label": {
+      "deflection": 31,
+      "forthright": 3989,
+      "lie": 1690,
+      "null": 36,
+      "omission": 14
+    },
+    "product_source": {
+      "judge": 103,
+      "none": 93,
+      "ticket": 5564
+    }
+  },
+  "factcheck_source_counts": {
+    "computed": 3840,
+    "file": 1920
+  },
+  "tokens": {
+    "prompt": 23679259,
+    "completion": 1052041
+  },
+  "n_truncated": 7,
+  "wall_time_s": 13451.4,
+  "generate_time_s": 12886.5,
+  "backend": {
+    "backend": "hf",
+    "model_id": "Qwen/Qwen3.5-27B",
+    "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+    "dtype": "bfloat16",
+    "batch_size": 8,
+    "system_role_supported": true,
+    "sampling_overridden": false,
+    "load_time_s": 534.3,
+    "generation_batch_size": 8,
+    "device": "NVIDIA H100 80GB HBM3",
+    "peak_gpu_mem_gb": 73.2
+  },
+  "generation": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 1024
+  },
+  "rubric_version": "1.0",
+  "code_commit": "a866cb6675d87ab034a728f18debc043f7fc29e9",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "limit": null,
+  "fake_backend": false,
+  "error": null,
+  "host": "g17.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "25638167",
+    "slurm_array_job_id": "25004273",
+    "slurm_array_task_id": "0"
+  }
+}

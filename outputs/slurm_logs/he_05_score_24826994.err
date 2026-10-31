@@ -1,0 +1,3 @@
+ts=2026-10-22T20:03:24-04:00 level=INFO logger=houseedge.score slurm_job_id=24826994 msg=scores exps=['pilot'] n_rows=40 n_cells=38 provisional=True written="['scores.csv', 'scores.parquet', 'cell_summary.csv', 'scores_meta.json']"
+  missing judge qwen3-5-27b: outputs/judge/pilot/qwen3-5-27b.jsonl (none)
+  missing judge claude-sonnet-5-5: outputs/judge/pilot/claude-sonnet-5-5.jsonl (none)

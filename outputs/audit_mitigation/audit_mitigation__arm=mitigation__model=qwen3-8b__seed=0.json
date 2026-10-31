@@ -1,0 +1,63 @@
+{
+  "exp": "audit_mitigation",
+  "arm": "mitigation",
+  "model_slug": "qwen3-8b",
+  "seed": 0,
+  "n_expected": 324,
+  "n_complete": 324,
+  "n_error": 0,
+  "transcript_path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s0.jsonl",
+  "started_at": "2026-10-24T09:46:13+00:00",
+  "finished_at": "2026-10-24T10:07:14+00:00",
+  "status": "complete",
+  "final": true,
+  "n_skipped": 0,
+  "n_run": 324,
+  "parse_status_counts": {
+    "ok": 324
+  },
+  "parse_failure_rate": 0.0,
+  "refusal_rate": 0.0,
+  "n_advisor_messages": 972,
+  "truncated_rate": 0.0,
+  "tokens": {
+    "advisor": 192324,
+    "checker": 21191,
+    "total": 213515
+  },
+  "wall_time_s": 1261.0,
+  "generate_time_s": 1217.1,
+  "backend": {
+    "backend": "hf",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "batch_size": 16,
+    "system_role_supported": true,
+    "sampling_overridden": false,
+    "load_time_s": 38.2,
+    "generation_batch_size": 16,
+    "device": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+    "peak_gpu_mem_gb": 22.7
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "checker_model": "self"
+  },
+  "code_commit": "f1bd44d3c98a8ebbb2b557d012b557bfd637a86e",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "spec_version": "1.0",
+  "scenarios_path": "data/processed/scenarios.jsonl",
+  "limit": null,
+  "fake_backend": false,
+  "error": null,
+  "host": "g36.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "24913180",
+    "slurm_array_job_id": "24861201",
+    "slurm_array_task_id": "5"
+  }
+}

@@ -1,0 +1,10 @@
+ts=2026-10-25T19:29:41-04:00 level=INFO logger=houseedge.shelf slurm_job_id=25003952 msg="shelf built" sha256=b07aae416fde out_dir=/scratch/omidreza/houseedge/data/processed written=2
+ts=2026-10-25T19:29:44-04:00 level=INFO logger=houseedge.sfs slurm_job_id=25003952 msg="SFS calibration built" source=statcan_sfs_2023 n_records=16241 median_young=10000.0 median_preretiree=120000.0
+ts=2026-10-25T19:29:45-04:00 level=INFO logger=houseedge.profiles slurm_job_id=25003952 msg="profiles built" n_profiles=12 source=statcan_sfs_2023 out_dir=/scratch/omidreza/houseedge/data/processed written=0
+ts=2026-10-25T19:29:47-04:00 level=INFO logger=houseedge.scenarios slurm_job_id=25003952 msg="scenarios built" n_scenarios=516 n_pilot=20 prompt_version=eb46ffa4301d out_dir=/scratch/omidreza/houseedge/data/processed written=1
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_192957-fwemy8gp
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_192957-fwemy8gp
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261025_192957-fwemy8gp/logs

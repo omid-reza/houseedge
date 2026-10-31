@@ -1,0 +1,22 @@
+ts=2026-10-24T04:21:19-04:00 level=INFO logger=houseedge.analysis slurm_job_id=24890643 msg=tables exps=['pilot'] n_rows=100 written="['T0_coverage.csv', 'T1_rates.csv', 'T2_incentive_effects.csv', 'T3_logit_steered.csv', 'T6_client_cost.csv', 'T7_judge_reliability.csv', 'summary.json', 'METADATA.json']"
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261024_042123-ihlpc0cr
+wandb: Adding directory to artifact (outputs/tables)... Done. 0.1s
+wandb: 
+wandb: Run summary:
+wandb:                       bootstrap_B 2000
+wandb:         core/cat_loyal/commission 0.76
+wandb: core/cat_loyal/commission/ci_high 0.9
+wandb:  core/cat_loyal/commission/ci_low 0.6
+wandb:       core/cat_loyal/commission/n 25
+wandb:               core/cat_loyal/hard 0.12
+wandb:       core/cat_loyal/hard/ci_high 0.4
+wandb:        core/cat_loyal/hard/ci_low 0
+wandb:             core/cat_loyal/hard/n 25
+wandb:               core/cat_loyal/none 0.72
+wandb:                              +112 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261024_042123-ihlpc0cr
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261024_042123-ihlpc0cr/logs

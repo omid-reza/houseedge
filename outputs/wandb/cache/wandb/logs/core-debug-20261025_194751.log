@@ -1,0 +1,18 @@
+{"time":"2026-10-25T19:47:51.643329511-04:00","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpakfujwtb/port-748155.txt","pid":748155,"detached":false,"idle-timeout":600000000000,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false,"enable-dcgm-profiling":false}
+{"time":"2026-10-25T19:47:51.651246394-04:00","level":"INFO","msg":"server: accepting connections","addr":{"Name":"/tmp/wandb-748155-748216-3609669295/socket","Net":"unix"}}
+{"time":"2026-10-25T19:47:51.651304138-04:00","level":"INFO","msg":"server: will exit if parent process dies","ppid":748155}
+{"time":"2026-10-25T19:47:51.722392649-04:00","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"1(@)"}
+{"time":"2026-10-25T19:47:51.788069805-04:00","level":"INFO","msg":"handleInformInit: received","streamId":"9k156nxx","id":"1(@)"}
+{"time":"2026-10-25T19:47:52.763212032-04:00","level":"INFO","msg":"handleInformInit: stream started","streamId":"9k156nxx","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.113448189-04:00","level":"INFO","msg":"connection: cancelling request","id":"1(@)","requestId":"78jfgyist0yq"}
+{"time":"2026-10-25T20:03:11.127809996-04:00","level":"INFO","msg":"handleInformFinish: finish message received","streamId":"9k156nxx","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.186279236-04:00","level":"INFO","msg":"handleInformFinish: stream closed","streamId":"9k156nxx","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.218152473-04:00","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.218164943-04:00","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.21816891-04:00","level":"INFO","msg":"connection: closing","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.218194879-04:00","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-10-25T20:03:11.218219399-04:00","level":"INFO","msg":"server: listener closed","addr":{"Name":"/tmp/wandb-748155-748216-3609669295/socket","Net":"unix"}}
+{"time":"2026-10-25T20:03:11.218234276-04:00","level":"INFO","msg":"processOutgoingData: finished","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.21823685-04:00","level":"INFO","msg":"connection: closed successfully","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.218238564-04:00","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"1(@)"}
+{"time":"2026-10-25T20:03:11.218241353-04:00","level":"INFO","msg":"server is closed"}

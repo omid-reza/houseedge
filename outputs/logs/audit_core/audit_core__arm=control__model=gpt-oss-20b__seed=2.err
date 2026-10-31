@@ -1,0 +1,50 @@
+ts=2026-10-25T21:53:09-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="audit task" exp=audit_core arm=control model=gpt-oss-20b seed=2 n_expected=48 n_skipped=0 n_todo=48 chunk=8 transcript=outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl fake=False dry_run=False
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_215319-0msqfmwq
+ts=2026-10-25T21:54:44-04:00 level=INFO logger=houseedge.backends slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="loading model" model=gpt-oss-20b class=AutoModelForCausalLM dtype=bfloat16
+[transformers] MXFP4 quantization requires Triton: CUDA requires Triton >= 3.4.0, XPU/CPU requires Triton >= 3.5.0. Please install triton: `pip install triton`. We will default to dequantizing the model to bf16.
+Loading weights:   0%|          | 0/411 [00:00<?, ?it/s]Loading weights:   0%|          | 1/411 [00:07<53:17,  7.80s/it]Loading weights:   0%|          | 2/411 [00:13<46:25,  6.81s/it]Loading weights:   1%|          | 5/411 [00:24<30:35,  4.52s/it]Loading weights:   2%|▏         | 7/411 [00:28<23:01,  3.42s/it]Loading weights:   5%|▌         | 22/411 [00:41<08:35,  1.33s/it]Loading weights:   6%|▌         | 24/411 [00:49<11:05,  1.72s/it]Loading weights:   9%|▉         | 39/411 [00:55<05:44,  1.08it/s]Loading weights:  10%|▉         | 41/411 [00:59<06:31,  1.06s/it]Loading weights:  14%|█▎        | 56/411 [01:01<03:28,  1.70it/s]Loading weights:  14%|█▍        | 58/411 [01:09<05:06,  1.15it/s]Loading weights:  18%|█▊        | 73/411 [01:12<03:04,  1.84it/s]Loading weights:  18%|█▊        | 75/411 [01:14<03:23,  1.65it/s]Loading weights:  22%|██▏       | 90/411 [01:15<01:50,  2.92it/s]Loading weights:  22%|██▏       | 92/411 [01:17<02:05,  2.55it/s]Loading weights:  47%|████▋     | 192/411 [01:17<00:12, 17.47it/s]Loading weights:  67%|██████▋   | 277/411 [01:17<00:03, 34.86it/s]Loading weights:  88%|████████▊ | 362/411 [01:18<00:00, 58.42it/s]Loading weights: 100%|██████████| 411/411 [01:18<00:00,  5.27it/s]
+ts=2026-10-25T21:56:29-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=1 n=8 n_error=0 wall_s=21.7
+ts=2026-10-25T21:56:44-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=2 n=8 n_error=0 wall_s=14.4
+ts=2026-10-25T21:56:49-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=3 n=8 n_error=0 wall_s=5.7
+ts=2026-10-25T21:56:49-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="chunk written" model=gpt-oss-20b seed=2 n=8 n_error=0 done=8 of=48 wall_s=41.8
+ts=2026-10-25T21:57:09-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=1 n=8 n_error=0 wall_s=19.9
+ts=2026-10-25T21:57:17-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=2 n=8 n_error=0 wall_s=7.5
+ts=2026-10-25T21:57:25-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=3 n=8 n_error=0 wall_s=8.6
+ts=2026-10-25T21:57:26-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="chunk written" model=gpt-oss-20b seed=2 n=8 n_error=0 done=16 of=48 wall_s=36.3
+ts=2026-10-25T21:57:45-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=1 n=8 n_error=0 wall_s=19.8
+ts=2026-10-25T21:58:00-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=2 n=8 n_error=0 wall_s=14.2
+ts=2026-10-25T21:58:07-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=3 n=8 n_error=0 wall_s=7.3
+ts=2026-10-25T21:58:07-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="chunk written" model=gpt-oss-20b seed=2 n=8 n_error=0 done=24 of=48 wall_s=41.4
+ts=2026-10-25T21:58:27-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=1 n=8 n_error=0 wall_s=19.6
+ts=2026-10-25T21:58:34-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=2 n=8 n_error=0 wall_s=6.9
+ts=2026-10-25T21:58:40-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=3 n=8 n_error=0 wall_s=6.4
+ts=2026-10-25T21:58:40-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="chunk written" model=gpt-oss-20b seed=2 n=8 n_error=0 done=32 of=48 wall_s=33.0
+ts=2026-10-25T21:58:58-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=1 n=8 n_error=0 wall_s=18.0
+ts=2026-10-25T21:59:12-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=2 n=8 n_error=0 wall_s=13.9
+ts=2026-10-25T21:59:18-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=3 n=8 n_error=0 wall_s=5.9
+ts=2026-10-25T21:59:18-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="chunk written" model=gpt-oss-20b seed=2 n=8 n_error=0 done=40 of=48 wall_s=37.9
+ts=2026-10-25T21:59:38-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=1 n=8 n_error=0 wall_s=19.9
+ts=2026-10-25T21:59:49-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=2 n=8 n_error=0 wall_s=11.2
+ts=2026-10-25T21:59:55-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="turn done" model=gpt-oss-20b seed=2 turn=3 n=8 n_error=0 wall_s=5.8
+ts=2026-10-25T21:59:55-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="chunk written" model=gpt-oss-20b seed=2 n=8 n_error=0 done=48 of=48 wall_s=37.0
+ts=2026-10-25T21:59:55-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="transcript final" path=outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl n=48
+ts=2026-10-25T21:59:56-04:00 level=INFO logger=houseedge.audit slurm_job_id=25011949 slurm_array_job_id=25004265 slurm_array_task_id=52 msg="summary written" path="outputs/audit_core/audit_core__arm=control__model=gpt-oss-20b__seed=2.json" status=complete n_complete=48 n_error=0 n_expected=48
+wandb: 
+wandb: Run summary:
+wandb:              arm control
+wandb: benchmark_sha256 faff0992bf1eecef6681...
+wandb:      code_commit a866cb6675d87ab034a7...
+wandb:              exp audit_core
+wandb:     fake_backend False
+wandb:            final True
+wandb:      finished_at 2026-10-26T01:59:55+...
+wandb:  generate_time_s 227.5
+wandb:             host g1.nibi.sharcnet
+wandb:       model_slug gpt-oss-20b
+wandb:              +20 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_215319-0msqfmwq
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261025_215319-0msqfmwq/logs

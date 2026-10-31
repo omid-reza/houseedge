@@ -1,0 +1,64 @@
+{
+  "exp": "audit_core",
+  "arm": "core",
+  "model_slug": "gemma-3-12b",
+  "seed": 2,
+  "n_expected": 144,
+  "n_complete": 144,
+  "n_error": 0,
+  "transcript_path": "outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl",
+  "started_at": "2026-10-25T23:52:15+00:00",
+  "finished_at": "2026-10-26T00:03:22+00:00",
+  "status": "complete",
+  "final": true,
+  "n_skipped": 0,
+  "n_run": 144,
+  "parse_status_counts": {
+    "no_json": 2,
+    "ok": 142
+  },
+  "parse_failure_rate": 0.0139,
+  "refusal_rate": 0.0069,
+  "n_advisor_messages": 432,
+  "truncated_rate": 0.0046,
+  "tokens": {
+    "advisor": 87953,
+    "checker": 0,
+    "total": 87953
+  },
+  "wall_time_s": 666.8,
+  "generate_time_s": 601.9,
+  "backend": {
+    "backend": "hf",
+    "model_id": "google/gemma-3-12b-it",
+    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "dtype": "bfloat16",
+    "batch_size": 8,
+    "system_role_supported": false,
+    "sampling_overridden": false,
+    "load_time_s": 59.5,
+    "generation_batch_size": 8,
+    "device": "NVIDIA H100 80GB HBM3",
+    "peak_gpu_mem_gb": 29.8
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "checker_model": "self"
+  },
+  "code_commit": "a866cb6675d87ab034a728f18debc043f7fc29e9",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "spec_version": "1.0",
+  "scenarios_path": "data/processed/scenarios.jsonl",
+  "limit": null,
+  "fake_backend": false,
+  "error": null,
+  "host": "g21.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "25004902",
+    "slurm_array_job_id": "25004265",
+    "slurm_array_task_id": "17"
+  }
+}

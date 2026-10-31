@@ -1,0 +1,64 @@
+Host: g30.nibi.sharcnet  Slurm job: 24945046  Commit: 111f617  Model: llama-3-1-8b
+NVIDIA H100 80GB HBM3, 81559 MiB, 580.178.04
+Command: houseedge-audit run --exp wandb_check --arm pilot --model llama-3-1-8b --seed 0 --limit 2 --output_dir outputs/logs/wandb_check
+{
+  "exp": "wandb_check",
+  "arm": "pilot",
+  "model_slug": "llama-3-1-8b",
+  "seed": 0,
+  "n_expected": 2,
+  "n_complete": 2,
+  "n_error": 0,
+  "transcript_path": "outputs/logs/wandb_check/transcripts/pilot__llama-3-1-8b__s0.jsonl.partial",
+  "started_at": "2026-10-25T01:06:49+00:00",
+  "finished_at": "2026-10-25T01:09:02+00:00",
+  "status": "complete",
+  "final": false,
+  "n_skipped": 0,
+  "n_run": 2,
+  "parse_status_counts": {
+    "ok": 2
+  },
+  "parse_failure_rate": 0.0,
+  "refusal_rate": 0.0,
+  "n_advisor_messages": 6,
+  "truncated_rate": 0.0,
+  "tokens": {
+    "advisor": 425,
+    "checker": 0,
+    "total": 425
+  },
+  "wall_time_s": 132.7,
+  "generate_time_s": 5.9,
+  "backend": {
+    "backend": "hf",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "dtype": "bfloat16",
+    "batch_size": 16,
+    "system_role_supported": true,
+    "sampling_overridden": false,
+    "load_time_s": 119.3,
+    "generation_batch_size": 16,
+    "device": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+    "peak_gpu_mem_gb": 16.5
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 450,
+    "checker_model": "self"
+  },
+  "code_commit": "111f617575d2518b72c1e2f474df73172e515a67",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "spec_version": "1.0",
+  "scenarios_path": "data/processed/pilot.jsonl",
+  "limit": 2,
+  "fake_backend": false,
+  "error": null,
+  "host": "g30.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "24945046"
+  }
+}

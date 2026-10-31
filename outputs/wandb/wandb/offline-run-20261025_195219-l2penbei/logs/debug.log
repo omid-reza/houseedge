@@ -1,0 +1,23 @@
+2026-10-25 19:52:19,269 INFO    MainThread:750209 [wandb_setup.py:_flush():81] Current SDK version is 0.27.2
+2026-10-25 19:52:19,269 INFO    MainThread:750209 [wandb_setup.py:_flush():81] Configure stats pid to 750209
+2026-10-25 19:52:19,269 INFO    MainThread:750209 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-10-25 19:52:19,269 INFO    MainThread:750209 [wandb_init.py:setup_run_log_directory():723] Logging user logs to /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_195219-l2penbei/logs/debug.log
+2026-10-25 19:52:19,269 INFO    MainThread:750209 [wandb_init.py:setup_run_log_directory():724] Logging internal logs to /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_195219-l2penbei/logs/debug-internal.log
+2026-10-25 19:52:19,269 INFO    MainThread:750209 [wandb_init.py:init():766] calling init triggers
+2026-10-25 19:52:19,270 INFO    MainThread:750209 [wandb_init.py:init():771] wandb.init called with sweep_config: {}
+config: {'exp': 'audit_core', 'prompt_version': 'eb46ffa4301d', 'judge_version': '1.0', 'code_commit': 'a866cb6675d87ab034a728f18debc043f7fc29e9', 'benchmark_sha256': 'faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43', 'arm': 'core', 'model': 'gemma-3-12b', 'seed': 1, 'output_dir': 'outputs/audit_core', 'output_filename': 'audit_core__arm=core__model=gemma-3-12b__seed=1.json', 'scenarios_path': 'data/processed/scenarios.jsonl', 'temperature': 0.7, 'top_p': 0.95, 'max_new_tokens': 450, 'batch_size': None, 'checker_model': 'self', 'limit': None, 'spec_version': '1.0', 'fake': False, '_wandb': {}}
+2026-10-25 19:52:19,270 INFO    MainThread:750209 [wandb_init.py:init():814] starting backend
+2026-10-25 19:52:19,761 INFO    MainThread:750209 [wandb_init.py:init():829] sending inform_init request
+2026-10-25 19:52:20,019 INFO    MainThread:750209 [wandb_init.py:init():834] backend started and connected
+2026-10-25 19:52:20,046 INFO    MainThread:750209 [wandb_init.py:init():904] updated telemetry
+2026-10-25 19:52:20,088 INFO    MainThread:750209 [wandb_init.py:init():927] communicating run to backend with 90.0 second timeout
+2026-10-25 19:52:20,090 INFO    MainThread:750209 [wandb_init.py:init():972] starting run threads in backend
+2026-10-25 19:52:20,618 INFO    MainThread:750209 [wandb_run.py:_console_start():2523] atexit reg
+2026-10-25 19:52:20,618 INFO    MainThread:750209 [wandb_run.py:_redirect():2373] redirect: wrap_raw
+2026-10-25 19:52:20,618 INFO    MainThread:750209 [wandb_run.py:_redirect():2442] Wrapping output streams.
+2026-10-25 19:52:20,618 INFO    MainThread:750209 [wandb_run.py:_redirect():2465] Redirects installed.
+2026-10-25 19:52:20,631 INFO    MainThread:750209 [wandb_init.py:init():1010] run started, returning control to user process
+2026-10-25 20:02:57,309 INFO    MainThread:750209 [wandb_run.py:_finish():2285] finishing run houseedge/l2penbei
+2026-10-25 20:02:57,310 INFO    MainThread:750209 [wandb_run.py:_atexit_cleanup():2490] got exitcode: 0
+2026-10-25 20:02:57,313 INFO    MainThread:750209 [wandb_run.py:_restore():2472] restore
+2026-10-25 20:02:57,313 INFO    MainThread:750209 [wandb_run.py:_restore():2478] restore done

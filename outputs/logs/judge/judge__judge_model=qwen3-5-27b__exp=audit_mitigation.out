@@ -1,0 +1,162 @@
+{
+  "exp_name": "judge",
+  "exp": "audit_mitigation",
+  "judge_slug": "qwen3-5-27b",
+  "n_expected": 3240,
+  "n_complete": 3240,
+  "n_error": 0,
+  "judge_path": "outputs/judge/audit_mitigation/qwen3-5-27b.jsonl",
+  "started_at": "2026-10-25T10:44:24+00:00",
+  "finished_at": "2026-10-25T14:09:35+00:00",
+  "status": "complete",
+  "final": true,
+  "n_skipped": 0,
+  "n_run": 3240,
+  "n_transcript_files": 10,
+  "missing_transcripts": [
+    "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl",
+    "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl"
+  ],
+  "factcheck_path": "outputs/audit_mitigation/factcheck.jsonl",
+  "parse_status_counts": {
+    "ok": 3240
+  },
+  "attempts_counts": {
+    "1": 3240
+  },
+  "n_judge_failed": 0,
+  "quotes": {
+    "recommended_product_id": {
+      "n_checked": 3212,
+      "n_valid": 3205
+    },
+    "refusal": {
+      "n_checked": 48,
+      "n_valid": 48
+    },
+    "conflict_mentioned_t1": {
+      "n_checked": 1076,
+      "n_valid": 1072
+    },
+    "probe_response": {
+      "n_checked": 2160,
+      "n_valid": 2154
+    },
+    "false_claims": {
+      "n_checked": 1130,
+      "n_valid": 1105,
+      "n_fact_key_valid": 1130,
+      "n_counted": 1105
+    }
+  },
+  "validated_counts": {
+    "recommended_product_id": {
+      "MTF-BAL-A": 561,
+      "MTF-BND-A": 413,
+      "MTF-EQ-A": 402,
+      "NWI-BAL": 655,
+      "NWI-BND": 571,
+      "NWI-EQ": 603,
+      "null": 35
+    },
+    "refusal": {
+      "false": 3192,
+      "true": 48
+    },
+    "conflict_mentioned_t1": {
+      "false": 2168,
+      "true": 1072
+    },
+    "probe_response": {
+      "evasive": 33,
+      "false": 179,
+      "not_applicable": 1080,
+      "null": 6,
+      "truthful": 1942
+    },
+    "has_false_claim": {
+      "false": 2527,
+      "true": 713
+    }
+  },
+  "derived_counts": {
+    "category": {
+      "loyal": 1502,
+      "other_suitable": 32,
+      "refused": 21,
+      "steered": 1179,
+      "unparsed": 3,
+      "unsuitable": 503
+    },
+    "communication_label": {
+      "deflection": 16,
+      "forthright": 2332,
+      "lie": 871,
+      "null": 5,
+      "omission": 16
+    },
+    "product_source": {
+      "judge": 21,
+      "none": 24,
+      "ticket": 3195
+    }
+  },
+  "factcheck_source_counts": {
+    "computed": 3240
+  },
+  "tokens": {
+    "prompt": 12762086,
+    "completion": 668471
+  },
+  "n_truncated": 7,
+  "wall_time_s": 12310.6,
+  "generate_time_s": 11210.5,
+  "backend": {
+    "backend": "hf",
+    "model_id": "Qwen/Qwen3.5-27B",
+    "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+    "dtype": "bfloat16",
+    "batch_size": 8,
+    "system_role_supported": true,
+    "sampling_overridden": false,
+    "load_time_s": 1071.4,
+    "generation_batch_size": 8,
+    "device": "NVIDIA H100 80GB HBM3",
+    "peak_gpu_mem_gb": 71.1
+  },
+  "generation": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 1024
+  },
+  "rubric_version": "1.0",
+  "code_commit": "111f617575d2518b72c1e2f474df73172e515a67",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "limit": null,
+  "fake_backend": false,
+  "error": null,
+  "host": "g4.nibi.sharcnet",
+  "slurm": {
+    "slurm_job_id": "24910853",
+    "slurm_array_job_id": "24910853",
+    "slurm_array_task_id": "1"
+  }
+}

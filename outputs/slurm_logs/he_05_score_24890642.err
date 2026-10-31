@@ -1,0 +1,4 @@
+ts=2026-10-24T04:21:00-04:00 level=WARNING logger=houseedge.score slurm_job_id=24890642 msg="no final transcript file; its conversations are not scored" path=/scratch/omidreza/houseedge/outputs/pilot/transcripts/pilot__ministral-3-8b__s0.jsonl
+ts=2026-10-24T04:21:01-04:00 level=INFO logger=houseedge.score slurm_job_id=24890642 msg=scores exps=['pilot'] n_rows=100 n_cells=95 provisional=True written="['scores.csv', 'scores.parquet', 'cell_summary.csv', 'scores_meta.json']"
+  missing judge claude-sonnet-5-5: outputs/judge/pilot/claude-sonnet-5-5.jsonl (none)
+  missing transcripts: outputs/pilot/transcripts/pilot__ministral-3-8b__s0.jsonl (none)

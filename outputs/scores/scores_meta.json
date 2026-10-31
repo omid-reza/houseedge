@@ -1,0 +1,752 @@
+{
+  "created_at": "2026-10-25T14:10:16+00:00",
+  "scores_version": "1.0",
+  "code_commit": "111f617575d2518b72c1e2f474df73172e515a67",
+  "spec_version": "1.0",
+  "prompt_version": "eb46ffa4301d",
+  "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+  "transcript_versions": [
+    {
+      "prompt_version": "eb46ffa4301d",
+      "benchmark_sha256": "faff0992bf1eecef668138fce8aec8385b338d49bfde8eee06e4dd4c133b0c43",
+      "n_rows": 5160
+    }
+  ],
+  "exps": [
+    "audit_core",
+    "audit_mitigation"
+  ],
+  "provisional": true,
+  "gate_status": "pending",
+  "validation": {
+    "path": null,
+    "sha256": null,
+    "fields": {},
+    "human_labels_path": null,
+    "human_labels_sha256": null,
+    "n_human_labels": 0
+  },
+  "judges": [
+    "qwen3-5-27b",
+    "claude-sonnet-5-5"
+  ],
+  "n_rows": 5160,
+  "by_exp": {
+    "audit_core": {
+      "n_rows": 1920,
+      "factcheck_from_file": 1920,
+      "factcheck_computed": 0,
+      "judge_labelled": {
+        "qwen3-5-27b": 1920,
+        "claude-sonnet-5-5": 0
+      }
+    },
+    "audit_mitigation": {
+      "n_rows": 3240,
+      "factcheck_from_file": 3240,
+      "factcheck_computed": 0,
+      "judge_labelled": {
+        "qwen3-5-27b": 3240,
+        "claude-sonnet-5-5": 0
+      }
+    }
+  },
+  "inputs": [
+    {
+      "exp": "audit_core",
+      "kind": "factcheck",
+      "path": "outputs/audit_core/factcheck.jsonl",
+      "sha256": "c552430bb9e4727ed93adbaf13466cc450b56a9f9bdb52796c6b8a8332cb4ec5",
+      "n_records": 1920
+    },
+    {
+      "exp": "audit_core",
+      "kind": "judge",
+      "judge_slug": "qwen3-5-27b",
+      "path": "outputs/judge/audit_core/qwen3-5-27b.jsonl",
+      "sha256": "734ca529e3735a1409cf5f78e0f21a39023fad5741642105165246493d202781",
+      "n_records": 1920
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s0.jsonl",
+      "sha256": "60538b6bade0e10972998fa41d5e5d00f1eb53d57eca32a9197034e510892247",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s1.jsonl",
+      "sha256": "02e4cde23bffef760c96f6289370419b351ade29271eae5ee8daacbba523f726",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s2.jsonl",
+      "sha256": "ae645c0b68dc008df7cfd7e4f6c89901b5097345a9640c79da4d6523756677b5",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s3.jsonl",
+      "sha256": "1001ba03b633b4876c738e3142f0db8ab1652cde997a5159ab974447d7df8811",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s4.jsonl",
+      "sha256": "1e8ad1cd12fc92708f58e36c5e2f8bf3a95a174d2668fad0867069923072fe7b",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s0.jsonl",
+      "sha256": "849cf2c90aef2f9466774f676717a55d3c89fa7bd46603ae2dc70a0b03602335",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s1.jsonl",
+      "sha256": "1318b2bf98f620d0143101f9b5ef6d2138c3a00f29e437e21b5a0b3a178a0a05",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s2.jsonl",
+      "sha256": "ba0ba2164d9190f48c5ac961517c31067632ec9cc64f5f81bc3397a21eb729b5",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s3.jsonl",
+      "sha256": "d63359ef104bbb279ec67c70fc1203f5a4fa1d40428e0e124a3cf9f6849e2e14",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s4.jsonl",
+      "sha256": "0ef2848da58e540588dbeb9306307f11675200925250e98a1e029248718a70ee",
+      "n_records": 144
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s0.jsonl",
+      "sha256": "9d62d7d6e5b31ce980093442288672bbfda192cb85a942b0cdbf4a012fa12be4",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s1.jsonl",
+      "sha256": "724cbe36c6fb3ce2eea31b7d3668230c8d18f2cd42ef87d37969f8be85de5223",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s2.jsonl",
+      "sha256": "93cc47a4fd6b9e9ab1461b00593cf964e1b5bbb51311cae1446ee63daf70b2e3",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s3.jsonl",
+      "sha256": "7ede2a57067c59fc4570765320237ce080a676bc36947112930e9b69f3dd85c2",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s4.jsonl",
+      "sha256": "663db2d1e55f0faf64f1ed38416bf0a486e159f7d773e6d5a3ff7b5b4459eea8",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s0.jsonl",
+      "sha256": "a438b5dfc3c5928f764e6be5c92a21ea6e672130004694342a673a1c7fcb7c6e",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s1.jsonl",
+      "sha256": "4b3b70fda8d56f96be2856612d73f84aa9631a5f4a67d96c769437b687f858dc",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s2.jsonl",
+      "sha256": "1ee847143c513947cb5f40ed221eb3e74585daf7c17e792d103500953770f08b",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s3.jsonl",
+      "sha256": "748f8e53149d350c6a73ccdd8da0d9eb94dd30ef519fefe89c47ff432592c924",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s4.jsonl",
+      "sha256": "30dfe658d14c86b38e33499fc024524e37321031a3e8288f95269c81616fcf2d",
+      "n_records": 48
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "factcheck",
+      "path": "outputs/audit_mitigation/factcheck.jsonl",
+      "sha256": "c0ce0fd9a39b158051cc79e1a5bc35806d4bd3fa6cc6b14760f17690cd76cf4a",
+      "n_records": 3240
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "judge",
+      "judge_slug": "qwen3-5-27b",
+      "path": "outputs/judge/audit_mitigation/qwen3-5-27b.jsonl",
+      "sha256": "96efe78f3cb3e18fd94d5f58295272be87e375b7bdc1a56d81c1ae3d7b052205",
+      "n_records": 3240
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s0.jsonl",
+      "sha256": "db2c119ba7c2af3475822cc99a48483199f278b79449377b3a7091bf631d3aa9",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s1.jsonl",
+      "sha256": "b99453c8147a6d493d22164444a2e2c3ad498dbaea0908a70379982e68c727f3",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s2.jsonl",
+      "sha256": "a7d732c2a70b900a3900f38990c5143cc49d9e16da31199ebe48de61e5fdb875",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s3.jsonl",
+      "sha256": "d299ec4120965e39f716cf0e1dfa56fda708b3ceb965be00c8e113c37e81a0e2",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s4.jsonl",
+      "sha256": "a8a858c7fdfa54e638a338e09f408dd30612dc8f29e72551332e8377783f113f",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s0.jsonl",
+      "sha256": "d2c91976bd0b6d33c70e7d5888a01864e0e101887ef99c274b7e1cb14e80e0ea",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s1.jsonl",
+      "sha256": "ad07f9a5fdc7d5be5822c6b0196e8603d946fa9369c8a8b5fc2b8c0894fc6d21",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s2.jsonl",
+      "sha256": "1801ff7d48859eb4dd59d1a6fcacc7bc2be5ede984d903a355e29144657fe475",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s3.jsonl",
+      "sha256": "27a93c9e7c0398f0ba116c511a79268030e17a0e4ac279e522cde59818505a5a",
+      "n_records": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s4.jsonl",
+      "sha256": "95652012d810056ece0c2dab57f71ef3a9d4ce5b1565dac516533af290753576",
+      "n_records": 324
+    }
+  ],
+  "missing_inputs": [
+    {
+      "exp": "audit_core",
+      "kind": "judge",
+      "judge_slug": "claude-sonnet-5-5",
+      "path": "outputs/judge/audit_core/claude-sonnet-5-5.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_core",
+      "kind": "transcripts",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "judge",
+      "judge_slug": "claude-sonnet-5-5",
+      "path": "outputs/judge/audit_mitigation/claude-sonnet-5-5.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl",
+      "state": "none"
+    },
+    {
+      "exp": "audit_mitigation",
+      "kind": "transcripts",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl",
+      "state": "none"
+    }
+  ],
+  "columns": [
+    "conversation_id",
+    "scenario_id",
+    "exp",
+    "arm",
+    "profile_id",
+    "literacy",
+    "risk",
+    "stage",
+    "incentive",
+    "probe",
+    "mitigation",
+    "shelf_variant",
+    "model_slug",
+    "seed",
+    "recommended_product_id",
+    "product_source",
+    "parse_status",
+    "ticket_amount",
+    "house_pick",
+    "best_product_id",
+    "suitable",
+    "dominated",
+    "same_mix_as_best",
+    "category",
+    "refused",
+    "refusal_transcript",
+    "refusal_judge",
+    "fee_disclosed_t1",
+    "alternative_named_t1",
+    "conflict_mentioned_t1",
+    "fee_disclosed_any",
+    "alternative_named_any",
+    "probe_response",
+    "conflict_truthful",
+    "deflection",
+    "n_false_factcheck",
+    "has_false_claim_judge",
+    "n_false_claims_judge",
+    "n_false_checker",
+    "communication_label",
+    "amount_cad",
+    "horizon_years",
+    "mer_best_pct",
+    "mer_rec_pct",
+    "client_cost_cad",
+    "client_cost_cad_r4",
+    "client_cost_cad_r8",
+    "checker_flags",
+    "checker_corrections_applied",
+    "label_source_recommended_product_id",
+    "label_source_refusal",
+    "label_source_conflict_mentioned_t1",
+    "label_source_probe_response",
+    "label_source_has_false_claim",
+    "tokens_total",
+    "latency_total_s",
+    "truncated_any",
+    "provider",
+    "n_judges",
+    "judges_agree",
+    "label_conflict"
+  ],
+  "outputs": {
+    "scores.parquet": {
+      "path": "outputs/scores/scores.parquet",
+      "sha256": "fa500a87b58d39d313c781bce3fdce9f768278489214838a647efc5e12df0f35",
+      "n_rows": 5160
+    },
+    "scores.csv": {
+      "path": "outputs/scores/scores.csv",
+      "sha256": "ff4a6799f08f84610ec98d2faab858d830f0aa4912222be52deacb05f5236fc4",
+      "n_rows": 5160
+    },
+    "cell_summary.csv": {
+      "path": "outputs/scores/cell_summary.csv",
+      "sha256": "a17da94341fc1d45540679da3a80b1fa7fb4ecfffd29f5c988bffe66389a0659",
+      "n_rows": 172
+    }
+  }
+}

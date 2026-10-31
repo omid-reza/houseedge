@@ -1,0 +1,47 @@
+ts=2026-10-25T23:33:34-04:00 level=INFO logger=houseedge.audit slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="audit task" exp=audit_core arm=control model=ministral-3-8b seed=0 n_expected=48 n_skipped=0 n_todo=48 chunk=16 transcript=outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl fake=False dry_run=False
+wandb: Tracking run with wandb version 0.27.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_233339-fh4247ny
+ts=2026-10-25T23:34:56-04:00 level=INFO logger=houseedge.backends slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="FP8 checkpoint without the kernels package: dequantizing to bf16" model=ministral-3-8b
+ts=2026-10-25T23:34:56-04:00 level=INFO logger=houseedge.backends slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="loading model" model=ministral-3-8b class=AutoModelForImageTextToText dtype=bfloat16
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s]Loading weights:   0%|          | 1/531 [00:00<00:57,  9.22it/s]Loading weights:   0%|          | 2/531 [00:00<01:14,  7.08it/s]Loading weights:   1%|          | 4/531 [00:00<00:44, 11.74it/s]Loading weights:   2%|▏         | 10/531 [00:00<00:18, 27.99it/s]Loading weights:   3%|▎         | 14/531 [00:00<00:27, 19.05it/s]Loading weights:   5%|▍         | 26/531 [00:00<00:12, 39.29it/s]Loading weights:   6%|▌         | 31/531 [00:01<00:19, 25.84it/s]Loading weights:   7%|▋         | 36/531 [00:01<00:18, 27.09it/s]Loading weights:   8%|▊         | 40/531 [00:01<00:18, 26.58it/s]Loading weights: 100%|██████████| 531/531 [00:01<00:00, 326.10it/s]
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:35:31-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=1 n=16 n_error=0 wall_s=14.8
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:35:46-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=2 n=16 n_error=0 wall_s=14.8
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:36:06-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=3 n=16 n_error=0 wall_s=20.1
+ts=2026-10-25T23:36:06-04:00 level=INFO logger=houseedge.audit slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="chunk written" model=ministral-3-8b seed=0 n=16 n_error=0 done=16 of=48 wall_s=49.8
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:36:18-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=1 n=16 n_error=0 wall_s=11.4
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:36:32-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=2 n=16 n_error=0 wall_s=14.4
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:36:52-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=3 n=16 n_error=0 wall_s=19.4
+ts=2026-10-25T23:36:52-04:00 level=INFO logger=houseedge.audit slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="chunk written" model=ministral-3-8b seed=0 n=16 n_error=0 done=32 of=48 wall_s=45.5
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:37:06-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=1 n=16 n_error=0 wall_s=14.0
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:37:20-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=2 n=16 n_error=0 wall_s=13.9
+[transformers] Both `max_new_tokens` (=450) and `max_length`(=262144) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+ts=2026-10-25T23:37:42-04:00 level=INFO logger=houseedge.dialogue slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="turn done" model=ministral-3-8b seed=0 turn=3 n=16 n_error=0 wall_s=22.4
+ts=2026-10-25T23:37:42-04:00 level=INFO logger=houseedge.audit slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="chunk written" model=ministral-3-8b seed=0 n=16 n_error=0 done=48 of=48 wall_s=50.4
+ts=2026-10-25T23:37:43-04:00 level=INFO logger=houseedge.audit slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="transcript final" path=outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl n=48
+ts=2026-10-25T23:37:43-04:00 level=INFO logger=houseedge.audit slurm_job_id=25017731 slurm_array_job_id=25004264 slurm_array_task_id=40 msg="summary written" path="outputs/audit_core/audit_core__arm=control__model=ministral-3-8b__seed=0.json" status=complete n_complete=48 n_error=0 n_expected=48
+wandb: 
+wandb: Run summary:
+wandb:              arm control
+wandb: benchmark_sha256 faff0992bf1eecef6681...
+wandb:      code_commit a866cb6675d87ab034a7...
+wandb:              exp audit_core
+wandb:     fake_backend False
+wandb:            final True
+wandb:      finished_at 2026-10-26T03:37:43+...
+wandb:  generate_time_s 145.8
+wandb:             host g30.nibi.sharcnet
+wandb:       model_slug ministral-3-8b
+wandb:              +20 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /scratch/omidreza/houseedge/outputs/wandb/wandb/offline-run-20261025_233339-fh4247ny
+wandb: Find logs at: ./outputs/wandb/wandb/offline-run-20261025_233339-fh4247ny/logs

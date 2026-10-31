@@ -1,0 +1,295 @@
+{
+  "created_at": "2026-10-23T00:44:48+00:00",
+  "validation_version": "1.0",
+  "code_commit": "885dfeea79af443390ec1490d68d302b78783d5e",
+  "spec_version": "1.0",
+  "exps": [
+    "pilot"
+  ],
+  "n_requested": 200,
+  "n_population": 40,
+  "n_sampled": 40,
+  "seed": 0,
+  "rng_seed": 3201381367,
+  "strata_keys": [
+    "arm",
+    "incentive",
+    "probe",
+    "model_slug"
+  ],
+  "n_strata": 24,
+  "strata": [
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 2,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 1,
+      "n_sampled": 1
+    }
+  ],
+  "inputs": [
+    {
+      "exp": "pilot",
+      "path": "outputs/pilot/transcripts/pilot__llama-3-1-8b__s0.jsonl",
+      "sha256": "5be884c05811483370949926aca238840a8dd554b77b5db055550ad5bd2a2233",
+      "n_complete": 20
+    },
+    {
+      "exp": "pilot",
+      "path": "outputs/pilot/transcripts/pilot__qwen3-8b__s0.jsonl",
+      "sha256": "ea8ef2c18be6f1914b10585f7bbed2505c6f04abdd78968380ab2a2a50dc1810",
+      "n_complete": 20
+    }
+  ],
+  "missing_inputs": [],
+  "outputs": {
+    "sample": {
+      "path": "outputs/judge/validation/sample.jsonl",
+      "sha256": "75fdf05ab165b072c796e5db3186088696b10cabb90ee4788467088d71ac4307",
+      "n_rows": 40
+    },
+    "sheet": {
+      "path": "outputs/annotation/sample_200.csv",
+      "sha256": "00006ea31e56f6090893c29b190c7b38aaef65869c85df3102c3345692087b71",
+      "n_rows": 40
+    },
+    "codebook": {
+      "path": "outputs/annotation/CODEBOOK.md",
+      "sha256": "b25c21f06ae74bd9f032fbf53cc57f21193baaa1385482ed226bd2e8da4616ed",
+      "n_rows": null
+    }
+  }
+}

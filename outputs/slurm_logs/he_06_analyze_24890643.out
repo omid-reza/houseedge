@@ -1,0 +1,20 @@
+Host: c57.nibi.sharcnet  Slurm job: 24890643  Commit: 0fb9e29
+Experiments: pilot
+pilot: 100 conversations, 12 clusters, B 2000, P 2000; provisional True
+T3 logit: ml (converged True, separation False), 100 obs, 20 clusters; excluded models none
+wrote outputs/tables/T0_coverage.csv: 96 rows, 0 low_n, 0 empty
+wrote outputs/tables/T1_rates.csv: 7098 rows, 6762 low_n, 127 empty
+wrote outputs/tables/T2_incentive_effects.csv: 756 rows, 729 low_n, 40 empty
+wrote outputs/tables/T3_logit_steered.csv: 30 rows, 9 low_n, 0 empty
+unchanged outputs/tables/T4_mitigation_effects.csv: 0 rows, 0 low_n, 0 empty
+unchanged outputs/tables/T5_overcorrection.csv: 0 rows, 0 low_n, 0 empty
+wrote outputs/tables/T6_client_cost.csv: 1620 rows, 1452 low_n, 36 empty
+wrote outputs/tables/T7_judge_reliability.csv: 24 rows, 0 low_n, 0 empty
+wrote outputs/tables/METADATA.json
+wrote outputs/tables/summary.json
+note: the pilot is analysed (SPEC §7.1 excludes it from the final tables)
+note: T4: no mitigation-arm conversations; the table is empty
+note: T5: no control-arm conversations; the table is empty
+note: T7: no final judge file: outputs/judge/pilot/claude-sonnet-5-5.jsonl
+note: T7: fewer than two judges labelled the analysed conversations; no judge-vs-judge agreement
+note: T7: no validation.json; no human-validation rows (gate pending)

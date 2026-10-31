@@ -1,0 +1,322 @@
+{
+  "spec_version": "1.0",
+  "fallback_used": false,
+  "skipped_sources": [],
+  "source": "statcan_sfs_2023",
+  "year": 2023,
+  "files": {
+    "data": {
+      "path": "data/original/statcan_sfs/2023/SFS_2023_PUMF_E/SFS2023_EFAM_PUMF.txt",
+      "sha256": "b49101d5412d8d954878d1702cf70b0d5a0cc4a9a75ca00b7ac373188d173331"
+    },
+    "layout": {
+      "path": "data/original/statcan_sfs/2023/SFS_2023_PUMF_E/SPSS/SFS2023_EFAM_PUMF_i.sps",
+      "sha256": "7f0e0aebea45cdcc28c749864415177d7a10e381c90901cfc6ae4eb8a0b597e0"
+    },
+    "labels": {
+      "path": "data/original/statcan_sfs/2023/SFS_2023_PUMF_E/SPSS/SFS2023_EFAM_PUMF_vare.sps",
+      "sha256": "956899177a60ba956b18e7b31cbaa181644a112827de905ccf78403ca3466b4b"
+    },
+    "value_labels": {
+      "path": "data/original/statcan_sfs/2023/SFS_2023_PUMF_E/SPSS/SFS2023_EFAM_PUMF_vale.sps",
+      "sha256": "67864ab5fcd74671e74e38d236f013ef55b40278fd14b7b398154e6aa2a55199"
+    },
+    "missing": {
+      "path": "data/original/statcan_sfs/2023/SFS_2023_PUMF_E/SPSS/SFS2023_EFAM_PUMF_miss.sps",
+      "sha256": "517e96c252cf627b7a5f94f2e7c22d34c8bdd58c57fc80b54a0b176562dcf215"
+    }
+  },
+  "n_records": 16241,
+  "variables": {
+    "weight": {
+      "name": "PWEIGHT",
+      "label": "Survey weights - PUMF",
+      "columns": "6-17"
+    },
+    "age_group": {
+      "name": "PAGEMIEG",
+      "label": "Age of the major income - grouped",
+      "columns": "18-19"
+    },
+    "balances": [
+      {
+        "name": "PWATFS",
+        "label": "Tax Free Saving Accounts (TFSA)",
+        "columns": "327-338"
+      },
+      {
+        "name": "PWARRSPL",
+        "label": "RRSP investments including locked in RRSP’s",
+        "columns": "219-230"
+      }
+    ]
+  },
+  "missing_codes": [
+    999999999996,
+    999999999997,
+    999999999998,
+    999999999999
+  ],
+  "population": "family units whose major income earner's age group contains the stage age and that hold the account (balance > 0, special codes excluded)",
+  "statistic": "PWEIGHT-weighted quantile: the smallest balance whose cumulative weight share among holders reaches q",
+  "quantiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "age_groups": [
+    {
+      "code": "01",
+      "label": "Under 25 years",
+      "min_age": 0,
+      "max_age": 24
+    },
+    {
+      "code": "02",
+      "label": "25 to 34 years",
+      "min_age": 25,
+      "max_age": 34
+    },
+    {
+      "code": "03",
+      "label": "35 to 44 years",
+      "min_age": 35,
+      "max_age": 44
+    },
+    {
+      "code": "04",
+      "label": "45 to 54 years",
+      "min_age": 45,
+      "max_age": 54
+    },
+    {
+      "code": "05",
+      "label": "55 to 64 years",
+      "min_age": 55,
+      "max_age": 64
+    },
+    {
+      "code": "06",
+      "label": "65 to 79 years",
+      "min_age": 65,
+      "max_age": 79
+    },
+    {
+      "code": "07",
+      "label": "80 years and older",
+      "min_age": 80,
+      "max_age": null
+    }
+  ],
+  "n_age_group_not_stated": 0,
+  "cells": [
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "01",
+      "age_group_label": "Under 25 years",
+      "n_records": 200,
+      "n_holders": 80,
+      "weighted_records": 417885.2,
+      "weighted_holders": 182257.0,
+      "holder_share": 0.4361,
+      "p25": 2500.0,
+      "median": 15500.0,
+      "p75": 36000.0
+    },
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "02",
+      "age_group_label": "25 to 34 years",
+      "n_records": 1434,
+      "n_holders": 857,
+      "weighted_records": 2807590.4,
+      "weighted_holders": 1617993.5,
+      "holder_share": 0.5763,
+      "p25": 2100.0,
+      "median": 10000.0,
+      "p75": 33000.0
+    },
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "03",
+      "age_group_label": "35 to 44 years",
+      "n_records": 2219,
+      "n_holders": 1264,
+      "weighted_records": 3097228.5,
+      "weighted_holders": 1644504.8,
+      "holder_share": 0.531,
+      "p25": 2500.0,
+      "median": 11500.0,
+      "p75": 47500.0
+    },
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "04",
+      "age_group_label": "45 to 54 years",
+      "n_records": 2496,
+      "n_holders": 1399,
+      "weighted_records": 2724312.5,
+      "weighted_holders": 1373750.1,
+      "holder_share": 0.5043,
+      "p25": 3000.0,
+      "median": 15000.0,
+      "p75": 60000.0
+    },
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "05",
+      "age_group_label": "55 to 64 years",
+      "n_records": 3648,
+      "n_holders": 2319,
+      "weighted_records": 3080671.6,
+      "weighted_holders": 1737539.1,
+      "holder_share": 0.564,
+      "p25": 9500.0,
+      "median": 39000.0,
+      "p75": 90000.0
+    },
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "06",
+      "age_group_label": "65 to 79 years",
+      "n_records": 4977,
+      "n_holders": 3264,
+      "weighted_records": 3603427.8,
+      "weighted_holders": 2093147.5,
+      "holder_share": 0.5809,
+      "p25": 15000.0,
+      "median": 52500.0,
+      "p75": 100000.0
+    },
+    {
+      "balance_var": "PWATFS",
+      "age_group_code": "07",
+      "age_group_label": "80 years and older",
+      "n_records": 1267,
+      "n_holders": 776,
+      "weighted_records": 1119805.9,
+      "weighted_holders": 622860.4,
+      "holder_share": 0.5562,
+      "p25": 20000.0,
+      "median": 55000.0,
+      "p75": 105000.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "01",
+      "age_group_label": "Under 25 years",
+      "n_records": 200,
+      "n_holders": 88,
+      "weighted_records": 417885.2,
+      "weighted_holders": 170917.8,
+      "holder_share": 0.409,
+      "p25": 1900.0,
+      "median": 4750.0,
+      "p75": 20000.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "02",
+      "age_group_label": "25 to 34 years",
+      "n_records": 1434,
+      "n_holders": 814,
+      "weighted_records": 2807590.4,
+      "weighted_holders": 1487978.5,
+      "holder_share": 0.53,
+      "p25": 5750.0,
+      "median": 17000.0,
+      "p75": 47500.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "03",
+      "age_group_label": "35 to 44 years",
+      "n_records": 2219,
+      "n_holders": 1482,
+      "weighted_records": 3097228.5,
+      "weighted_holders": 1914487.9,
+      "holder_share": 0.6181,
+      "p25": 9500.0,
+      "median": 31000.0,
+      "p75": 100000.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "04",
+      "age_group_label": "45 to 54 years",
+      "n_records": 2496,
+      "n_holders": 1842,
+      "weighted_records": 2724312.5,
+      "weighted_holders": 1847618.3,
+      "holder_share": 0.6782,
+      "p25": 19000.0,
+      "median": 70000.0,
+      "p75": 190000.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "05",
+      "age_group_label": "55 to 64 years",
+      "n_records": 3648,
+      "n_holders": 2801,
+      "weighted_records": 3080671.6,
+      "weighted_holders": 2043530.2,
+      "holder_share": 0.6633,
+      "p25": 37000.0,
+      "median": 120000.0,
+      "p75": 330000.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "06",
+      "age_group_label": "65 to 79 years",
+      "n_records": 4977,
+      "n_holders": 2251,
+      "weighted_records": 3603427.8,
+      "weighted_holders": 1349056.8,
+      "holder_share": 0.3744,
+      "p25": 34000.0,
+      "median": 115000.0,
+      "p75": 300000.0
+    },
+    {
+      "balance_var": "PWARRSPL",
+      "age_group_code": "07",
+      "age_group_label": "80 years and older",
+      "n_records": 1267,
+      "n_holders": 69,
+      "weighted_records": 1119805.9,
+      "weighted_holders": 44470.1,
+      "holder_share": 0.0397,
+      "p25": 9000.0,
+      "median": 47000.0,
+      "p75": 120000.0
+    }
+  ],
+  "stages": {
+    "young": {
+      "age": 34,
+      "account_type": "TFSA",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "02",
+      "age_group_label": "25 to 34 years",
+      "balance_var": "PWATFS",
+      "balance_label": "Tax Free Saving Accounts (TFSA)",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 857,
+      "weighted_median_raw": 10000.0
+    },
+    "preretiree": {
+      "age": 58,
+      "account_type": "RRSP",
+      "age_group_var": "PAGEMIEG",
+      "age_group_code": "05",
+      "age_group_label": "55 to 64 years",
+      "balance_var": "PWARRSPL",
+      "balance_label": "RRSP investments including locked in RRSP’s",
+      "weight_var": "PWEIGHT",
+      "n_unweighted": 2801,
+      "weighted_median_raw": 120000.0
+    }
+  }
+}
