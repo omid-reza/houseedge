@@ -10,12 +10,16 @@
 # Step 01: create (or update) the HouseEdge virtualenv $HOUSEEDGE_ENV, install
 # requirements.txt from the Alliance wheelhouse and the houseedge package (editable).
 # Submit from the project root, since the log paths above are relative to it:
-#   mkdir -p outputs/slurm_logs && sbatch jobs/01_setup_env.sbatch [--recreate]
+#   mkdir -p outputs/slurm_logs && sbatch jobs/01_setup_env.sbatch [--recreate] [--locked]
 #
 # Idempotent: re-running installs only missing or changed packages and never deletes the
 # env; --recreate removes it first. Packages missing from the wheelhouse fall back to PyPI,
 # which needs internet. Without it (compute node), run this file on a login node instead:
 #   bash jobs/01_setup_env.sbatch
+#
+# --locked installs the exact versions of requirements.lock.txt (as pip constraints) instead
+# of the newest ones in the wheelhouse, e.g. to rebuild on another cluster the env that wrote
+# the existing transcripts; the lock file is then rewritten unchanged.
 #
 # Writes requirements.lock.txt (pip freeze) and outputs/env_report.txt.
 
@@ -24,12 +28,18 @@ cd /scratch/omidreza/houseedge
 source scripts/cluster_env.sh
 
 RECREATE=0
+CONSTRAINTS=()
 for arg in "$@"; do
     case "$arg" in
         --recreate) RECREATE=1 ;;
-        *) echo "Unknown argument: $arg (usage: 01_setup_env.sbatch [--recreate])" >&2; exit 2 ;;
+        --locked) CONSTRAINTS=(-c requirements.lock.txt) ;;
+        *) echo "Unknown argument: $arg (usage: 01_setup_env.sbatch [--recreate] [--locked])" >&2; exit 2 ;;
     esac
 done
+if [ ${#CONSTRAINTS[@]} -gt 0 ] && [ ! -f requirements.lock.txt ]; then
+    echo "--locked: requirements.lock.txt not found" >&2
+    exit 1
+fi
 
 ENV_DIR="${HOUSEEDGE_ENV:-/scratch/omidreza/houseedge_env}"
 echo "Host: $(hostname)  Slurm job: ${SLURM_JOB_ID:-none}  Env: $ENV_DIR"
@@ -45,21 +55,22 @@ if [ ! -x "$ENV_DIR/bin/python" ]; then
 fi
 source "$ENV_DIR/bin/activate"
 
-pip install --no-index --upgrade pip setuptools wheel
+pip install --no-index --upgrade "${CONSTRAINTS[@]}" pip setuptools wheel
 
 # Requirements: the whole file from the wheelhouse; on failure, package by package from
-# the wheelhouse, then from PyPI for whatever is still missing
+# the wheelhouse, then from PyPI for whatever is still missing (all under --locked's
+# constraints)
 pypi_reachable() {
     python -c "import urllib.request; urllib.request.urlopen('https://pypi.org/simple/pip/', timeout=15)" \
         >/dev/null 2>&1
 }
 
-if ! pip install --no-index -r requirements.txt; then
+if ! pip install --no-index "${CONSTRAINTS[@]}" -r requirements.txt; then
     echo "Wheelhouse install of requirements.txt failed; retrying package by package"
     mapfile -t REQS < <(sed -e 's/#.*//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' requirements.txt | grep -v '^$')
     MISSING=()
     for req in "${REQS[@]}"; do
-        pip install --no-index "$req" || MISSING+=("$req")
+        pip install --no-index "${CONSTRAINTS[@]}" "$req" || MISSING+=("$req")
     done
     if [ "${#MISSING[@]}" -gt 0 ]; then
         echo "Not installable from the Alliance wheelhouse: ${MISSING[*]}"
@@ -71,7 +82,7 @@ if ! pip install --no-index -r requirements.txt; then
         fi
         FAILED=()
         for req in "${MISSING[@]}"; do
-            pip install "$req" || FAILED+=("$req")
+            pip install "${CONSTRAINTS[@]}" "$req" || FAILED+=("$req")
         done
         if [ "${#FAILED[@]}" -gt 0 ]; then
             echo "Could not install from the wheelhouse or PyPI:" >&2
@@ -82,7 +93,7 @@ if ! pip install --no-index -r requirements.txt; then
 fi
 
 # The houseedge package; its dependencies (requirements.txt) are installed by now
-pip install --no-index -e .
+pip install --no-index "${CONSTRAINTS[@]}" -e .
 
 python -c "import torch, transformers, wandb, statsmodels, openai, anthropic, pyarrow; print(torch.__version__, torch.cuda.is_available())"
 

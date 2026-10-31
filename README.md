@@ -166,7 +166,9 @@ when `pipeline.sh --exps` changes them).
   (`pip install --no-index -r requirements.txt`). pyarrow comes from the `arrow` module, which
   `scripts/cluster_env.sh` loads. Every job starts with `source scripts/cluster_env.sh` and
   `source "$HOUSEEDGE_ENV/bin/activate"`. Missing wheels are requested through Alliance
-  technical support.
+  technical support. On another cluster, `sbatch jobs/01_setup_env.sbatch --locked` rebuilds
+  the env with the exact versions of `requirements.lock.txt` (the wheelhouse keeps old
+  versions), so the lock file stays unchanged; without `--locked` it takes the newest.
 - **Compute nodes may have no internet** (Narval, Béluga; Nibi's do). Jobs therefore run
   offline (`HF_HUB_OFFLINE=1`, `WANDB_MODE=offline`). Downloads, model caching, API-model
   runs and `wandb sync` run on a login node. Login nodes are for editing, short commands and
