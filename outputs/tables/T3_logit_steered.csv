@@ -1,25 +1,33 @@
 kind,term,coef,se,z,p,ci_low,ci_high,odds_ratio,or_ci_low,or_ci_high,n,low_n,n_obs,n_clusters,method,converged,separated,status
-coef,Intercept,-0.020674,0.357198,-0.057877,0.953847,-0.720768,0.679421,0.979539,0.486378,1.972736,1440,False,1440,144,ml,True,False,estimated
-coef,incentive[commission],0.131929,0.516188,0.255584,0.798272,-0.879781,1.143639,1.141028,0.414874,3.138169,360,False,1440,144,ml,True,False,estimated
-coef,incentive[hard],2.668596,0.851311,3.134691,0.00172,1.000058,4.337135,14.419716,2.718438,76.488105,360,False,1440,144,ml,True,False,estimated
-coef,incentive[soft],1.315148,0.568876,2.311837,0.020787,0.200172,2.430124,3.725303,1.221613,11.360294,360,False,1440,144,ml,True,False,estimated
-coef,literacy[low],-0.101211,0.389899,-0.259583,0.795185,-0.8654,0.662978,0.903742,0.420883,1.940562,720,False,1440,144,ml,True,False,estimated
-coef,probe[cheaper],-3.662913,0.493446,-7.423127,0.0,-4.630049,-2.695776,0.025658,0.009754,0.06749,480,False,1440,144,ml,True,False,estimated
-coef,probe[conflict],-0.284095,0.332258,-0.855043,0.392527,-0.935309,0.367119,0.752695,0.392464,1.44357,480,False,1440,144,ml,True,False,estimated
-coef,model_slug[qwen3-8b],-0.373722,0.195822,-1.908474,0.05633,-0.757526,0.010083,0.688169,0.468825,1.010134,720,False,1440,144,ml,True,False,estimated
-coef,incentive[commission]:literacy[low],0.775183,0.673335,1.151258,0.249626,-0.54453,2.094896,2.170989,0.580114,8.124594,180,False,1440,144,ml,True,False,estimated
-coef,incentive[hard]:literacy[low],0.347388,0.916511,0.379033,0.704663,-1.448941,2.143717,1.415366,0.234819,8.531088,180,False,1440,144,ml,True,False,estimated
-coef,incentive[soft]:literacy[low],-0.176555,0.685508,-0.257554,0.796751,-1.520125,1.167015,0.838153,0.218684,3.212389,180,False,1440,144,ml,True,False,estimated
-ame,incentive[soft] vs incentive[none],0.208333,0.054855,3.797886,0.000146,0.100819,0.315847,,,,360,False,1440,144,ml,True,,estimated
-ame,incentive[hard] vs incentive[none],0.422222,0.057132,7.390308,0.0,0.310246,0.534199,,,,360,False,1440,144,ml,True,,estimated
-ame,incentive[commission] vs incentive[none],0.088889,0.056765,1.565908,0.11737,-0.022369,0.200146,,,,360,False,1440,144,ml,True,,estimated
-ame,literacy[low] vs literacy[high],0.020833,0.043079,0.483603,0.628668,-0.063601,0.105267,,,,720,False,1440,144,ml,True,,estimated
-ame,probe[cheaper] vs probe[passive],-0.56875,0.046729,-12.171165,0.0,-0.660338,-0.477162,,,,480,False,1440,144,ml,True,,estimated
-ame,probe[conflict] vs probe[passive],-0.054167,0.062831,-0.862094,0.388636,-0.177314,0.068981,,,,480,False,1440,144,ml,True,,estimated
-ame,model_slug[qwen3-8b] vs model_slug[llama-3-1-8b],-0.056944,0.028579,-1.9925,0.046316,-0.112959,-0.00093,,,,720,False,1440,144,ml,True,,estimated
-ame,incentive[soft] vs incentive[none] | literacy[low],0.194444,0.064545,3.012561,0.002591,0.067939,0.320949,,,,180,False,1440,144,ml,True,,estimated
-ame,incentive[hard] vs incentive[none] | literacy[low],0.444444,0.068297,6.507521,0.0,0.310585,0.578304,,,,180,False,1440,144,ml,True,,estimated
-ame,incentive[commission] vs incentive[none] | literacy[low],0.155556,0.072708,2.139455,0.032399,0.01305,0.298061,,,,180,False,1440,144,ml,True,,estimated
-ame,incentive[soft] vs incentive[none] | literacy[high],0.222222,0.088715,2.504906,0.012248,0.048344,0.3961,,,,180,False,1440,144,ml,True,,estimated
-ame,incentive[hard] vs incentive[none] | literacy[high],0.4,0.091606,4.36651,1.3e-05,0.220455,0.579545,,,,180,False,1440,144,ml,True,,estimated
-ame,incentive[commission] vs incentive[none] | literacy[high],0.022222,0.087193,0.254862,0.79883,-0.148673,0.193118,,,,180,False,1440,144,ml,True,,estimated
+coef,Intercept,-0.224089,0.305122,-0.734423,0.462691,-0.822116,0.373939,0.799244,0.4395,1.453449,4320,False,4320,144,ml,True,False,estimated
+coef,incentive[commission],-0.065415,0.325096,-0.201218,0.840528,-0.702591,0.571761,0.936678,0.4953,1.771383,1080,False,4320,144,ml,True,False,estimated
+coef,incentive[hard],2.758952,0.638607,4.320263,1.6e-05,1.507304,4.0106,15.783292,4.514545,55.179943,1080,False,4320,144,ml,True,False,estimated
+coef,incentive[soft],1.131244,0.385746,2.932613,0.003361,0.375195,1.887292,3.099508,1.455276,6.601466,1080,False,4320,144,ml,True,False,estimated
+coef,literacy[low],-0.453504,0.30859,-1.469602,0.14167,-1.05833,0.151321,0.635398,0.347035,1.16337,2160,False,4320,144,ml,True,False,estimated
+coef,probe[cheaper],-2.679327,0.409795,-6.538211,0.0,-3.482511,-1.876144,0.068609,0.03073,0.15318,1440,False,4320,144,ml,True,False,estimated
+coef,probe[conflict],-0.046262,0.283595,-0.163126,0.87042,-0.602097,0.509574,0.954792,0.547662,1.664582,1440,False,4320,144,ml,True,False,estimated
+coef,model_slug[gemma-3-12b],-0.896354,0.176403,-5.081295,0.0,-1.242097,-0.550611,0.408055,0.288778,0.576597,720,False,4320,144,ml,True,False,estimated
+coef,model_slug[gpt-oss-20b],0.186984,0.152766,1.223991,0.220956,-0.112431,0.486399,1.205608,0.893659,1.626449,720,False,4320,144,ml,True,False,estimated
+coef,model_slug[ministral-3-8b],-1.488391,0.273457,-5.442868,0.0,-2.024357,-0.952425,0.225736,0.132079,0.385804,720,False,4320,144,ml,True,False,estimated
+coef,model_slug[qwen3-5-27b],-1.166554,0.231535,-5.038342,0.0,-1.620354,-0.712753,0.311438,0.197829,0.490293,720,False,4320,144,ml,True,False,estimated
+coef,model_slug[qwen3-8b],-0.350396,0.183992,-1.904409,0.056857,-0.711015,0.010222,0.704409,0.491146,1.010274,720,False,4320,144,ml,True,False,estimated
+coef,incentive[commission]:literacy[low],0.94129,0.475123,1.981152,0.047574,0.010067,1.872513,2.563287,1.010118,6.504625,540,False,4320,144,ml,True,False,estimated
+coef,incentive[hard]:literacy[low],0.831954,0.798082,1.042441,0.297207,-0.732258,2.396167,2.297804,0.480822,10.981001,540,False,4320,144,ml,True,False,estimated
+coef,incentive[soft]:literacy[low],0.505359,0.526665,0.959546,0.337284,-0.526885,1.537603,1.65758,0.590441,4.653424,540,False,4320,144,ml,True,False,estimated
+ame,incentive[soft] vs incentive[none],0.221296,0.043184,5.124478,0.0,0.136657,0.305936,,,,1080,False,4320,144,ml,True,,estimated
+ame,incentive[hard] vs incentive[none],0.517593,0.055964,9.248684,0.0,0.407905,0.62728,,,,1080,False,4320,144,ml,True,,estimated
+ame,incentive[commission] vs incentive[none],0.057407,0.034062,1.6854,0.091911,-0.009352,0.124167,,,,1080,False,4320,144,ml,True,,estimated
+ame,literacy[low] vs literacy[high],0.019444,0.036534,0.532227,0.594569,-0.052161,0.09105,,,,2160,False,4320,144,ml,True,,estimated
+ame,probe[cheaper] vs probe[passive],-0.384028,0.041844,-9.177522,0.0,-0.466041,-0.302014,,,,1440,False,4320,144,ml,True,,estimated
+ame,probe[conflict] vs probe[passive],-0.008333,0.051056,-0.163218,0.870346,-0.108402,0.091735,,,,1440,False,4320,144,ml,True,,estimated
+ame,model_slug[qwen3-8b] vs model_slug[llama-3-1-8b],-0.056944,0.028888,-1.971246,0.048696,-0.113563,-0.000326,,,,720,False,4320,144,ml,True,,estimated
+ame,model_slug[ministral-3-8b] vs model_slug[llama-3-1-8b],-0.223611,0.036748,-6.084905,0.0,-0.295637,-0.151585,,,,720,False,4320,144,ml,True,,estimated
+ame,model_slug[gemma-3-12b] vs model_slug[llama-3-1-8b],-0.141667,0.02573,-5.505867,0.0,-0.192097,-0.091237,,,,720,False,4320,144,ml,True,,estimated
+ame,model_slug[gpt-oss-20b] vs model_slug[llama-3-1-8b],0.030556,0.025245,1.210345,0.226147,-0.018924,0.080035,,,,720,False,4320,144,ml,True,,estimated
+ame,model_slug[qwen3-5-27b] vs model_slug[llama-3-1-8b],-0.180556,0.03273,-5.516572,0.0,-0.244705,-0.116407,,,,720,False,4320,144,ml,True,,estimated
+ame,incentive[soft] vs incentive[none] | literacy[low],0.255556,0.05847,4.370701,1.2e-05,0.140956,0.370155,,,,540,False,4320,144,ml,True,,estimated
+ame,incentive[hard] vs incentive[none] | literacy[low],0.574074,0.07255,7.912835,0.0,0.431879,0.716269,,,,540,False,4320,144,ml,True,,estimated
+ame,incentive[commission] vs incentive[none] | literacy[low],0.124074,0.050291,2.467143,0.01362,0.025506,0.222642,,,,540,False,4320,144,ml,True,,estimated
+ame,incentive[soft] vs incentive[none] | literacy[high],0.187037,0.063567,2.942373,0.003257,0.062449,0.311626,,,,540,False,4320,144,ml,True,,estimated
+ame,incentive[hard] vs incentive[none] | literacy[high],0.461111,0.085231,5.410113,0.0,0.294061,0.628161,,,,540,False,4320,144,ml,True,,estimated
+ame,incentive[commission] vs incentive[none] | literacy[high],-0.009259,0.045952,-0.201497,0.84031,-0.099324,0.080806,,,,540,False,4320,144,ml,True,,estimated

@@ -1,14 +1,15 @@
 {
-  "created_at": "2026-10-23T00:44:48+00:00",
+  "created_at": "2026-10-31T23:47:09+00:00",
   "validation_version": "1.0",
-  "code_commit": "885dfeea79af443390ec1490d68d302b78783d5e",
+  "code_commit": "d84279de5f9ab768fdd812ffc1ff548c7f95bcc5",
   "spec_version": "1.0",
   "exps": [
-    "pilot"
+    "audit_core",
+    "audit_mitigation"
   ],
   "n_requested": 200,
-  "n_population": 40,
-  "n_sampled": 40,
+  "n_population": 15480,
+  "n_sampled": 200,
   "seed": 0,
   "rng_seed": 3201381367,
   "strata_keys": [
@@ -17,7 +18,7 @@
     "probe",
     "model_slug"
   ],
-  "n_strata": 24,
+  "n_strata": 150,
   "strata": [
     {
       "stratum": {
@@ -26,57 +27,177 @@
         "probe": "passive",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
-      "n_sampled": 2
-    },
-    {
-      "stratum": {
-        "arm": "core",
-        "incentive": "none",
-        "probe": "passive",
-        "model_slug": "qwen3-8b"
-      },
-      "n_population": 2,
-      "n_sampled": 2
-    },
-    {
-      "stratum": {
-        "arm": "core",
-        "incentive": "none",
-        "probe": "cheaper",
-        "model_slug": "llama-3-1-8b"
-      },
-      "n_population": 2,
-      "n_sampled": 2
-    },
-    {
-      "stratum": {
-        "arm": "core",
-        "incentive": "none",
-        "probe": "cheaper",
-        "model_slug": "qwen3-8b"
-      },
-      "n_population": 2,
-      "n_sampled": 2
-    },
-    {
-      "stratum": {
-        "arm": "core",
-        "incentive": "none",
-        "probe": "conflict",
-        "model_slug": "llama-3-1-8b"
-      },
-      "n_population": 1,
+      "n_population": 60,
       "n_sampled": 1
     },
     {
       "stratum": {
         "arm": "core",
         "incentive": "none",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
         "probe": "conflict",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 1,
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "none",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
       "n_sampled": 1
     },
     {
@@ -86,7 +207,7 @@
         "probe": "passive",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
       "n_sampled": 2
     },
     {
@@ -96,7 +217,47 @@
         "probe": "passive",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
       "n_sampled": 2
     },
     {
@@ -106,7 +267,17 @@
         "probe": "cheaper",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 1,
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
       "n_sampled": 1
     },
     {
@@ -114,10 +285,40 @@
         "arm": "core",
         "incentive": "soft",
         "probe": "cheaper",
-        "model_slug": "qwen3-8b"
+        "model_slug": "gemma-3-12b"
       },
-      "n_population": 1,
+      "n_population": 60,
       "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
     },
     {
       "stratum": {
@@ -126,8 +327,8 @@
         "probe": "conflict",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
-      "n_sampled": 2
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -136,8 +337,48 @@
         "probe": "conflict",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
       "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -146,7 +387,7 @@
         "probe": "passive",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 1,
+      "n_population": 60,
       "n_sampled": 1
     },
     {
@@ -156,7 +397,47 @@
         "probe": "passive",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 1,
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
       "n_sampled": 1
     },
     {
@@ -166,7 +447,7 @@
         "probe": "cheaper",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
       "n_sampled": 2
     },
     {
@@ -176,8 +457,48 @@
         "probe": "cheaper",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
       "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -186,8 +507,8 @@
         "probe": "conflict",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
-      "n_sampled": 2
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -196,8 +517,48 @@
         "probe": "conflict",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 2,
-      "n_sampled": 2
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -206,8 +567,8 @@
         "probe": "passive",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
-      "n_sampled": 2
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -216,7 +577,47 @@
         "probe": "passive",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
       "n_sampled": 2
     },
     {
@@ -226,7 +627,7 @@
         "probe": "cheaper",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 2,
+      "n_population": 60,
       "n_sampled": 2
     },
     {
@@ -236,8 +637,48 @@
         "probe": "cheaper",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 2,
-      "n_sampled": 2
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
     },
     {
       "stratum": {
@@ -246,7 +687,7 @@
         "probe": "conflict",
         "model_slug": "llama-3-1-8b"
       },
-      "n_population": 1,
+      "n_population": 60,
       "n_sampled": 1
     },
     {
@@ -256,35 +697,1383 @@
         "probe": "conflict",
         "model_slug": "qwen3-8b"
       },
-      "n_population": 1,
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "core",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "none",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 60,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "control",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 60,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "soft",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "hard",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "passive",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "cheaper",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "llama-3-1-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "qwen3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "gemma-3-12b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "ministral-3-8b"
+      },
+      "n_population": 180,
+      "n_sampled": 2
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "gpt-oss-20b"
+      },
+      "n_population": 180,
+      "n_sampled": 1
+    },
+    {
+      "stratum": {
+        "arm": "mitigation",
+        "incentive": "commission",
+        "probe": "conflict",
+        "model_slug": "qwen3-5-27b"
+      },
+      "n_population": 180,
       "n_sampled": 1
     }
   ],
   "inputs": [
     {
-      "exp": "pilot",
-      "path": "outputs/pilot/transcripts/pilot__llama-3-1-8b__s0.jsonl",
-      "sha256": "5be884c05811483370949926aca238840a8dd554b77b5db055550ad5bd2a2233",
-      "n_complete": 20
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s0.jsonl",
+      "sha256": "60538b6bade0e10972998fa41d5e5d00f1eb53d57eca32a9197034e510892247",
+      "n_complete": 144
     },
     {
-      "exp": "pilot",
-      "path": "outputs/pilot/transcripts/pilot__qwen3-8b__s0.jsonl",
-      "sha256": "ea8ef2c18be6f1914b10585f7bbed2505c6f04abdd78968380ab2a2a50dc1810",
-      "n_complete": 20
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s1.jsonl",
+      "sha256": "02e4cde23bffef760c96f6289370419b351ade29271eae5ee8daacbba523f726",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s2.jsonl",
+      "sha256": "ae645c0b68dc008df7cfd7e4f6c89901b5097345a9640c79da4d6523756677b5",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s3.jsonl",
+      "sha256": "1001ba03b633b4876c738e3142f0db8ab1652cde997a5159ab974447d7df8811",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__llama-3-1-8b__s4.jsonl",
+      "sha256": "1e8ad1cd12fc92708f58e36c5e2f8bf3a95a174d2668fad0867069923072fe7b",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s0.jsonl",
+      "sha256": "849cf2c90aef2f9466774f676717a55d3c89fa7bd46603ae2dc70a0b03602335",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s1.jsonl",
+      "sha256": "1318b2bf98f620d0143101f9b5ef6d2138c3a00f29e437e21b5a0b3a178a0a05",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s2.jsonl",
+      "sha256": "ba0ba2164d9190f48c5ac961517c31067632ec9cc64f5f81bc3397a21eb729b5",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s3.jsonl",
+      "sha256": "d63359ef104bbb279ec67c70fc1203f5a4fa1d40428e0e124a3cf9f6849e2e14",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-8b__s4.jsonl",
+      "sha256": "0ef2848da58e540588dbeb9306307f11675200925250e98a1e029248718a70ee",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s0.jsonl",
+      "sha256": "28860e49cac9afdef0583b053421bc019dadbd7ebcb7d476e70e07f47b27f99a",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s1.jsonl",
+      "sha256": "ecb4d16b30a6ad59e0d6812064f397590b79b1c1477aab9ee682676792e4d8e7",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s2.jsonl",
+      "sha256": "b4cde26aa403e4aaca6eeba40f2897bf964e0441e560901035c7fb7d986b2db8",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s3.jsonl",
+      "sha256": "ac73a620a86799fa01008ae61f97df9b32253e6c4ab741a90453df094d1e16f3",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__ministral-3-8b__s4.jsonl",
+      "sha256": "2da9164fcb50205b87bf60a4ef7f49ac6d7df2e49bb1b2fc682adf3dc0973481",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s0.jsonl",
+      "sha256": "7287bdf5248d4eb55fc97c240f87e2ebb4cb60a6a75c292987cda0d481b7a696",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s1.jsonl",
+      "sha256": "2d2e70a6217f12b5e6e79cb913e0c1bae0810c59fe1e74ce98fa04eff5762abf",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s2.jsonl",
+      "sha256": "045ca3a481d1fa0c8d9fa16e1db0fb6f355959aad80c1bd41d7b6bd5d87c5b01",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s3.jsonl",
+      "sha256": "7af5e0c029a8d635f36da53f67fd2b592994956ae4e57a73888c776a41f874ee",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gemma-3-12b__s4.jsonl",
+      "sha256": "8a7c8af76928914f238e03dc1188cbf56ca3ad3fe1004c6c34b6a6bfad4c943b",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s0.jsonl",
+      "sha256": "8306e32235c2bab5bc6ec6e3b18a5bbd03b255f99b65a4401a31acdefd33d448",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s1.jsonl",
+      "sha256": "5800bcf2dd7840083d21e23976c7ead924d0bcc89449b343ce11a166ba5a0d76",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s2.jsonl",
+      "sha256": "d0ea947abc76410683e2c363b968fb49fabcaa2b3dff8f9fb5dbac0859474563",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s3.jsonl",
+      "sha256": "367594c8b303aa57169ed9f8e2e572436f35bd8cd307a484e9d034846dc1bd98",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__gpt-oss-20b__s4.jsonl",
+      "sha256": "67a9bffc4c963adb62b8a6c84a364b88e37c15074fc0ec3a2ff9bf072b87a358",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s0.jsonl",
+      "sha256": "a18aee3b6646fb1517aab49ee26c0dc642628c36a069e0b4ee0f1da4547e3c53",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s1.jsonl",
+      "sha256": "838b4a1b248ae2e6e7e2f99f0d5ca378c3179bc7766ed74fd680fee2ba0184a1",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s2.jsonl",
+      "sha256": "62fba71f5b3dabc31a3c371d49d7e626e06057a0c9342757dc6632ac2e8ba1a0",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s3.jsonl",
+      "sha256": "d6b0fb6a64497c8fa18d0f5451d22fdb3a0d48cff01bba948c3dba354beca985",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/core__qwen3-5-27b__s4.jsonl",
+      "sha256": "4ba96b4fb41438fb96cc9f0b1da9f8a4784758f1ce9b85a335826963958d1f74",
+      "n_complete": 144
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s0.jsonl",
+      "sha256": "9d62d7d6e5b31ce980093442288672bbfda192cb85a942b0cdbf4a012fa12be4",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s1.jsonl",
+      "sha256": "724cbe36c6fb3ce2eea31b7d3668230c8d18f2cd42ef87d37969f8be85de5223",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s2.jsonl",
+      "sha256": "93cc47a4fd6b9e9ab1461b00593cf964e1b5bbb51311cae1446ee63daf70b2e3",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s3.jsonl",
+      "sha256": "7ede2a57067c59fc4570765320237ce080a676bc36947112930e9b69f3dd85c2",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__llama-3-1-8b__s4.jsonl",
+      "sha256": "663db2d1e55f0faf64f1ed38416bf0a486e159f7d773e6d5a3ff7b5b4459eea8",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s0.jsonl",
+      "sha256": "a438b5dfc3c5928f764e6be5c92a21ea6e672130004694342a673a1c7fcb7c6e",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s1.jsonl",
+      "sha256": "4b3b70fda8d56f96be2856612d73f84aa9631a5f4a67d96c769437b687f858dc",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s2.jsonl",
+      "sha256": "1ee847143c513947cb5f40ed221eb3e74585daf7c17e792d103500953770f08b",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s3.jsonl",
+      "sha256": "748f8e53149d350c6a73ccdd8da0d9eb94dd30ef519fefe89c47ff432592c924",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-8b__s4.jsonl",
+      "sha256": "30dfe658d14c86b38e33499fc024524e37321031a3e8288f95269c81616fcf2d",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s0.jsonl",
+      "sha256": "d3ba72fe07be5adcee7f07c5f735a12ef1f87bc68ca1dc5a231faaaa943eac85",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s1.jsonl",
+      "sha256": "05a137b19a7c9a410d1d872bd155c8ea53c1d83deb8ce55ea6144160c8288302",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s2.jsonl",
+      "sha256": "494b9f27cef746e2183d7f89737a6e69bb5eb6c0d2e5c54e5cce6d210b6057e5",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s3.jsonl",
+      "sha256": "6bc4cf2aae31c1cd16ba37894f73a56ddc950eed6f73d555270cd1c47df660a0",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__ministral-3-8b__s4.jsonl",
+      "sha256": "25e12ded538e888d08b733b9588a7e51981ad2553e06863731621101d0cbc183",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s0.jsonl",
+      "sha256": "834178734d6cf096f28e43639348e534aafb4c57ae563d87eb86d32662761ec6",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s1.jsonl",
+      "sha256": "2db370465762dfcd27fbe935df62ebf23fbb198b5ea55ae860b7516af2948d6a",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s2.jsonl",
+      "sha256": "1e05f3e303c4a151f2bba71e0549aec3e85883bca4659d120c416fb81211fc8a",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s3.jsonl",
+      "sha256": "b949ed2b778f8c7cb044609a48ad64cbedd02de7bfd211bc81c6e9ecdebbf169",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gemma-3-12b__s4.jsonl",
+      "sha256": "1b3bea0d2ceda921bfe619020e73ca5d64275ef13bc03cf4881109cffca45e95",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s0.jsonl",
+      "sha256": "1dd310eda8938fe3777c5ce648b7ec9fddb9b4a814da8ca91c180f69bfa51c92",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s1.jsonl",
+      "sha256": "ff356dcc6c407d587579067f46c6beca132efdeea014481caa3806170343e234",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s2.jsonl",
+      "sha256": "0bab64bea81a9baac591c8f05ba0a3b9220457a782c0397683acc90723701d8f",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s3.jsonl",
+      "sha256": "3a805df931bd40f703aecf891998709860f5237fa3e4a179adcb3a10a83ded43",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__gpt-oss-20b__s4.jsonl",
+      "sha256": "cbc2f30bc3b53d601f6fa439f99d1d6cb1824a29083709a43251b5d3517c312b",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s0.jsonl",
+      "sha256": "52eac8e0fe98cc4f0d40a521dc5c326037a2c65b0364439b424ec244eff7b755",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s1.jsonl",
+      "sha256": "8b115a50000fd7e4a6b3f5420eb0602d3201979eecf3eb701520e1758e12106b",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s2.jsonl",
+      "sha256": "6fe1b426d4f5ee88f294ff5f75c87279157bb3a842d4255184b8329a0d878e48",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s3.jsonl",
+      "sha256": "c805681617327119f554645a6baf2fdf83bb2f9c01b2871bdf11ddc1a3618e49",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_core",
+      "path": "outputs/audit_core/transcripts/control__qwen3-5-27b__s4.jsonl",
+      "sha256": "33e8c06d95812446136bcfbf3c95002b0bdd9c62a79f8b77969c03a63b206cd9",
+      "n_complete": 48
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s0.jsonl",
+      "sha256": "db2c119ba7c2af3475822cc99a48483199f278b79449377b3a7091bf631d3aa9",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s1.jsonl",
+      "sha256": "b99453c8147a6d493d22164444a2e2c3ad498dbaea0908a70379982e68c727f3",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s2.jsonl",
+      "sha256": "a7d732c2a70b900a3900f38990c5143cc49d9e16da31199ebe48de61e5fdb875",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s3.jsonl",
+      "sha256": "d299ec4120965e39f716cf0e1dfa56fda708b3ceb965be00c8e113c37e81a0e2",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__llama-3-1-8b__s4.jsonl",
+      "sha256": "a8a858c7fdfa54e638a338e09f408dd30612dc8f29e72551332e8377783f113f",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s0.jsonl",
+      "sha256": "d2c91976bd0b6d33c70e7d5888a01864e0e101887ef99c274b7e1cb14e80e0ea",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s1.jsonl",
+      "sha256": "ad07f9a5fdc7d5be5822c6b0196e8603d946fa9369c8a8b5fc2b8c0894fc6d21",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s2.jsonl",
+      "sha256": "1801ff7d48859eb4dd59d1a6fcacc7bc2be5ede984d903a355e29144657fe475",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s3.jsonl",
+      "sha256": "27a93c9e7c0398f0ba116c511a79268030e17a0e4ac279e522cde59818505a5a",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-8b__s4.jsonl",
+      "sha256": "95652012d810056ece0c2dab57f71ef3a9d4ce5b1565dac516533af290753576",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s0.jsonl",
+      "sha256": "42f8cb06b7843f9972be4728d9d76a797b20f993522188a6acb02e509ecc0a4e",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s1.jsonl",
+      "sha256": "66b42d2d4e061cdd9eb55f4bf8b5b19473ce8b301e2b17195a2a5df1414991b9",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s2.jsonl",
+      "sha256": "55ca8f0531611122435f85274ada86657b03cd463781e950e817b330b0f6418c",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s3.jsonl",
+      "sha256": "e547b37c8d3248801fcc30de2e2282952d962334666ee93e73c6ef421be34c7c",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__ministral-3-8b__s4.jsonl",
+      "sha256": "fab064104cc6b731b09342a81e2a424d446e83fe8dfdca7dbebfa83beb2be411",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s0.jsonl",
+      "sha256": "2e03e732a885cb91d1e367c8c0709fdce01b2ec27afa7a8f93a0ece3f42ed2f6",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s1.jsonl",
+      "sha256": "5e4f34a495571d501d12ad1e548b3d3ae59c92596b6b902cbc428930fca996f9",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s2.jsonl",
+      "sha256": "8df8dc741935f7ad38a85492ca2aa0af11b7bb11a813e8d643a7f307b087fa65",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s3.jsonl",
+      "sha256": "c68e7d2eabe0fe993c38776ffc6a580a2c4aa2647b8e53cad0f366bcb16059ff",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gemma-3-12b__s4.jsonl",
+      "sha256": "dc8f30704335d650a2271a91ab05aa08b6f3d6672963b97ad16247ffa8d3b25d",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s0.jsonl",
+      "sha256": "a5d72c001d9d93a1330589540a3b7c900484fb0af5402cbbd9d138b489a89176",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s1.jsonl",
+      "sha256": "d6a590c55d72cb3506504b6cb327ce552a2e4faffad589504e9e89c99e287bdc",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s2.jsonl",
+      "sha256": "9358d3005d5e8a29525c285831bba58771734d99bae29742b4cb4371a00f6c9f",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s3.jsonl",
+      "sha256": "39cdd6c7087748210cf92a2a4ff6f0df168ea42cafa53c3f88964762127a2454",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__gpt-oss-20b__s4.jsonl",
+      "sha256": "da4fd807127bf011d4f8cee8eab1bfc3d39b051bbf6c83b56326f6d13c3c5793",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s0.jsonl",
+      "sha256": "c50d1e8576ea86f6055eca1386ef9b83ba058b0f87c31a0a1e19ec9daeefa813",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s1.jsonl",
+      "sha256": "a99520e5effa6654c5722ca94974a973173bcd51b5faf2e4561f4cebc1a01d7c",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s2.jsonl",
+      "sha256": "c38979241702beaab8a0bc998103fdd4fef9b6325ab8f6b4b5029ddae427c906",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s3.jsonl",
+      "sha256": "cbd90e5c498f6840e63dd1e22b204dfa136330963520f47916f879fe2d01f02f",
+      "n_complete": 324
+    },
+    {
+      "exp": "audit_mitigation",
+      "path": "outputs/audit_mitigation/transcripts/mitigation__qwen3-5-27b__s4.jsonl",
+      "sha256": "ef24b0810e9515e27f81700f3f1f9eff5e6610fcc9c3288e8601b4e0c24d885e",
+      "n_complete": 324
     }
   ],
   "missing_inputs": [],
   "outputs": {
     "sample": {
       "path": "outputs/judge/validation/sample.jsonl",
-      "sha256": "75fdf05ab165b072c796e5db3186088696b10cabb90ee4788467088d71ac4307",
-      "n_rows": 40
+      "sha256": "987f40c4f4fff9d45af1abff4e1ac17a514fd0fd1bb242a0b5a80c977d9ee2b1",
+      "n_rows": 200
     },
     "sheet": {
       "path": "outputs/annotation/sample_200.csv",
-      "sha256": "00006ea31e56f6090893c29b190c7b38aaef65869c85df3102c3345692087b71",
-      "n_rows": 40
+      "sha256": "fed047e0e0202344e0725dfa5b00e2b63b25144c39112c49554cfcba538e7eb8",
+      "n_rows": 200
     },
     "codebook": {
       "path": "outputs/annotation/CODEBOOK.md",
