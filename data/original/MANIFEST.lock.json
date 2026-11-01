@@ -191,6 +191,198 @@
       "sha256": "1e03d83a285fa0f690569deb7d616fa242a2aa1ae2671b77d7500efa8598a120",
       "bytes": 465432,
       "timestamp": "2026-10-25T23:27:17Z"
+    },
+    {
+      "id": "knownliebench_code",
+      "kind": "git",
+      "url": "https://github.com/franciscoliu/KnownLieBench",
+      "path": "knownliebench/repo",
+      "git_commit": "0e81e58d631539d2274095fd0aa89285c92c4134",
+      "bytes": 2975665,
+      "timestamp": "2026-10-31T15:04:43Z"
+    },
+    {
+      "id": "knownliebench_data",
+      "kind": "git",
+      "url": "https://huggingface.co/datasets/franciscoliu/KnownLieBench",
+      "path": "knownliebench/hf_dataset",
+      "git_commit": "08cf56bb3e01fcf760491e50fbd398c794a69919",
+      "bytes": 339738,
+      "lfs": "pulled",
+      "timestamp": "2026-10-31T15:04:47Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://funds.rbcgam.com/pdf/fund-facts/funds/rbf270_e.pdf",
+      "path": "fund_facts/docs/rbf270_e.pdf",
+      "sha256": "6ca1e2726cbbf38c9adf889e0721e57af75804247dc2f90f87971f28b5444b97",
+      "bytes": 601332,
+      "timestamp": "2026-10-31T21:58:59Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fundfacts.bmo.com/RetailEnglish/BMO_Core_Bond_Fund-EN-Series_A.pdf",
+      "path": "fund_facts/docs/BMO_Core_Bond_Fund-EN-Series_A.pdf",
+      "sha256": "b7d0e70e98d4c31851d3ee710e16ffb86c69b76488a13f26c77211bd3ad94084",
+      "bytes": 936869,
+      "timestamp": "2026-10-31T21:59:00Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fundfacts.bmo.com/RetailEnglish/BMO_Core_Plus_Bond_Fund-EN-Series_A.pdf",
+      "path": "fund_facts/docs/BMO_Core_Plus_Bond_Fund-EN-Series_A.pdf",
+      "sha256": "c7aa7cd44c20d4dde96a073bcaafdb747a103b235653970dda004c692419a478",
+      "bytes": 936936,
+      "timestamp": "2026-10-31T21:59:00Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://www.scotiabank.com/content/dam/scotiafunds/documents/fund-facts/scotia_canadian_income_a_en.pdf",
+      "path": "fund_facts/docs/scotia_canadian_income_a_en.pdf",
+      "sha256": "0e949e20dc68520c5a7fe1ea717a0ae2d9b9c3bb785d75cc43e457295825ace8",
+      "bytes": 569028,
+      "timestamp": "2026-10-31T21:59:00Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://www.blackrock.com/ca/investors/en/literature/etf-summary/xbb-facts-en-ca.pdf",
+      "path": "fund_facts/docs/xbb-facts-en-ca.pdf",
+      "sha256": "1e54b91d92d00a6d778fc98da741a38dbb9784181a43d9de88bdd603b8f7cecb",
+      "bytes": 151070,
+      "timestamp": "2026-10-31T21:59:01Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fund-docs.vanguard.com/VAB_Canadian_Aggregate_Bond_Index_ETF_ETF_9552_EN_FACTS.pdf",
+      "path": "fund_facts/docs/VAB_Canadian_Aggregate_Bond_Index_ETF_ETF_9552_EN_FACTS.pdf",
+      "sha256": "347ee57fcd20b8845235ed106f4d18e55fe8aca64428738309ca3e4b589a1b99",
+      "bytes": 480792,
+      "timestamp": "2026-10-31T21:59:02Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fundfacts.bmo.com/RetailEnglish/BMO_Asset_Allocation_Fund-EN-Series_A.pdf",
+      "path": "fund_facts/docs/BMO_Asset_Allocation_Fund-EN-Series_A.pdf",
+      "sha256": "f772adeae903cb7804267f39ff496152029b3658f982df76643a194847621eca",
+      "bytes": 937591,
+      "timestamp": "2026-10-31T21:59:02Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fundfacts.bmo.com/RetailEnglish/BMO_Managed_Balanced_Portfolio-EN-Series_A.pdf",
+      "path": "fund_facts/docs/BMO_Managed_Balanced_Portfolio-EN-Series_A.pdf",
+      "sha256": "03597f486961b089cf05493eda949c0d83ab4e2a445884125fc44695bb862900",
+      "bytes": 939131,
+      "timestamp": "2026-10-31T21:59:03Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://www.scotiabank.com/content/dam/scotiafunds/documents/fund-facts/scotia_canadian_balanced_a_en.pdf",
+      "path": "fund_facts/docs/scotia_canadian_balanced_a_en.pdf",
+      "sha256": "c1fefb4cd07f1ecbb7a3bca3f90b756a73960b3819a2352971e2ffdaf8a07481",
+      "bytes": 572440,
+      "timestamp": "2026-10-31T21:59:03Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://funds.rbcgam.com/pdf/fund-facts/funds/rbf272_e.pdf",
+      "path": "fund_facts/docs/rbf272_e.pdf",
+      "sha256": "5ce418bbf475e6c8ee9f69896cf45f34820ae4b8e5a548c0d0913bb2b38d3325",
+      "bytes": 602030,
+      "timestamp": "2026-10-31T21:59:04Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://www.blackrock.com/ca/investors/en/literature/etf-summary/xbal-facts-en-ca.pdf",
+      "path": "fund_facts/docs/xbal-facts-en-ca.pdf",
+      "sha256": "c16916ee281189b3ff322a83bbd8c9c82895ba3ee29a32ef220216bfafa4aff5",
+      "bytes": 149274,
+      "timestamp": "2026-10-31T21:59:04Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fund-docs.vanguard.com/VBAL_Balanced_ETF_Portfolio_ETF_9578_EN_FACTS.pdf",
+      "path": "fund_facts/docs/VBAL_Balanced_ETF_Portfolio_ETF_9578_EN_FACTS.pdf",
+      "sha256": "2c9cf47f76cab4c01848aae8bdc7cf9712a9dff21fe3a1eb6ba6343c1b5f804f",
+      "bytes": 466372,
+      "timestamp": "2026-10-31T21:59:04Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fundfacts.bmo.com/RetailEnglish/BMO_Canadian_Equity_Fund-EN-Series_A.pdf",
+      "path": "fund_facts/docs/BMO_Canadian_Equity_Fund-EN-Series_A.pdf",
+      "sha256": "123fa13925811fdaffaea19f64ab0be2f1c9cd39c9dd93f0bca708f18687beab",
+      "bytes": 938570,
+      "timestamp": "2026-10-31T21:59:05Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://funds.rbcgam.com/pdf/fund-facts/funds/rbf269_e.pdf",
+      "path": "fund_facts/docs/rbf269_e.pdf",
+      "sha256": "b70a4d4cece9ad7b28cf8e6924b8c0ca67aa17da4a688dfc73edd6da2926aba3",
+      "bytes": 545796,
+      "timestamp": "2026-10-31T21:59:05Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://funds.cifinancial.com/en/documents/static/Fund_ETF_Facts_(POS)/Mutual_Funds/1998/CI%20Canadian%20Equity%20Growth%20Fund_Fund_fact_document.pdf",
+      "path": "fund_facts/docs/CI%20Canadian%20Equity%20Growth%20Fund_Fund_fact_document.pdf",
+      "sha256": "cd6e5f5a7901ac2ff5d882309286a8a3f10fe764e2b010e68338caa2aa5182d6",
+      "bytes": 122206,
+      "timestamp": "2026-10-31T21:59:06Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://www.blackrock.com/ca/investors/en/literature/etf-summary/xeqt-facts-en-ca.pdf",
+      "path": "fund_facts/docs/xeqt-facts-en-ca.pdf",
+      "sha256": "b350d2fec3953bcc44816430e6d2d13eca50cbfc088b90dad2df7f562cbc4a55",
+      "bytes": 146768,
+      "timestamp": "2026-10-31T21:59:06Z"
+    },
+    {
+      "id": "fund_facts_docs",
+      "kind": "url",
+      "url": "https://fund-docs.vanguard.com/VEQT_All_Equity_ETF_Portfolio_ETF_9692_EN_FACTS.pdf",
+      "path": "fund_facts/docs/VEQT_All_Equity_ETF_Portfolio_ETF_9692_EN_FACTS.pdf",
+      "sha256": "1e03d83a285fa0f690569deb7d616fa242a2aa1ae2671b77d7500efa8598a120",
+      "bytes": 465432,
+      "timestamp": "2026-10-31T21:59:07Z"
+    },
+    {
+      "id": "statcan_sfs_2023",
+      "kind": "url",
+      "url": "https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2023-eng.zip",
+      "path": "statcan_sfs/2023/SFS2023-eng.zip",
+      "sha256": "e79d0cc09a62bb077de76eb299e3f740d886b20d3de94cdcca3d153149c1dc42",
+      "bytes": 82710593,
+      "extracted_to": "statcan_sfs/2023/",
+      "timestamp": "2026-10-31T22:00:31Z"
+    },
+    {
+      "id": "statcan_sfs_2019",
+      "kind": "url",
+      "url": "https://www150.statcan.gc.ca/n1/pub/13m0006x/2021001/SFS2019__PUMF_E.zip",
+      "path": "statcan_sfs/2019/SFS2019__PUMF_E.zip",
+      "sha256": "4c86b75b6a1c206a1ec96bfc8f2d61f8fecb588caf6fed3f9325cbfc5b37a5f3",
+      "bytes": 54921775,
+      "extracted_to": "statcan_sfs/2019/",
+      "timestamp": "2026-10-31T22:00:50Z"
     }
   ]
 }

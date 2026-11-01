@@ -20,3 +20,8 @@ Host: l3.nibi.sharcnet  Slurm job: none  Cache: /scratch/omidreza/houseedge/mode
 [llama-3-1-8b] done
 [gemma-3-12b] google/gemma-3-12b-it@96b6f1ec: 24.41 GB, 18 files; cache: incomplete (no completion marker; 25.1 KB on disk)
 [gemma-3-12b] done
+=== 2026-10-31T15:21:18-07:00 Fir login2: --only qwen3-5-27b
+Host: login2  Slurm job: none  Cache: /scratch/omidreza/houseedge/models/hf_cache
+[qwen3-5-27b] Qwen/Qwen3.5-27B@fc05daec: 55.59 GB, 24 files; cache: missing (not downloaded)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[qwen3-5-27b] done

@@ -162,3 +162,25 @@ bash scripts/pipeline.sh --rerun-from score --exps audit_core,audit_mitigation
 # after job 25004275 (analyze) ends: sync the offline W&B runs
 bash jobs/07_wandb_sync.sh
 ```
+
+## 2026-10-31 15:54 PDT: pipeline judge -> score -> analyze for audit_core,audit_mitigation
+
+**Code:** commit `d84279d`, uncommitted changes: data/original/MANIFEST.lock.json outputs/logs/02_cache_models.log. Command: `bash scripts/pipeline.sh --exps audit_core,audit_mitigation`.
+The jobs read the checkout when they start.
+
+```text
+1665923 he_judge [array 0-1]: judge_model qwen3-5-27b x exp ["audit_core","audit_mitigation"]
+└─ afterok ─ 1665924 he_05_score: EXPS=audit_core,audit_mitigation
+  └─ afterok ─ 1665925 he_06_analyze: EXPS=audit_core,audit_mitigation -> outputs/tables/
+```
+
+Login-node commands (not run by the pipeline):
+
+```sh
+# API judge on the exp list of configs/judge_api.json, ["audit_core","audit_mitigation"]. ANTHROPIC_API_KEY is not set in $HOME/.houseedge_secrets yet, so it cannot run now.
+nohup bash scripts/run.sh -n judge_api > outputs/logs/judge_api.out 2>&1 &
+# then rescore and reanalyse with both judges' files:
+bash scripts/pipeline.sh --rerun-from score --exps audit_core,audit_mitigation
+# after job 1665925 (analyze) ends: sync the offline W&B runs
+bash jobs/07_wandb_sync.sh
+```
