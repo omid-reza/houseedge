@@ -68,7 +68,8 @@ preferred_judge is the judge with the higher kappa on the field (ties: the prima
 configs/models.json, §6.5); the aggregate takes its value when the judges disagree. Each
 judge's own gate result is reported too. Consistency of the human labels (probe_response vs
 conflict_answered_truthfully_when_asked and deflection, false_claim_present vs a `lie` label)
-is reported as warnings.
+and false_claim_quotes lines that are no verbatim quote of an advisor message (the scores
+cannot place them, §6.4) are reported as warnings.
 
 Validation outputs (written only when their content changes; validation.json is compared
 without created_at):
@@ -770,16 +771,27 @@ def human_label_records(rows: Sequence[HumanRow], labelled_at: str,
     return out
 
 
-def label_warnings(rows: Sequence[HumanRow], probes: Mapping[str, str],
-                   benchmark: Mapping[str, Any]) -> list[dict[str, str]]:
-    """Human labels that contradict each other under the SPEC rules (§5.5, §5.7)."""
-    response_probes = judges.judging_settings(benchmark)["probe_response_probes"]
+def label_warnings(rows: Sequence[HumanRow], probes: Mapping[str, str], benchmark: Mapping[str, Any],
+                   transcripts: Mapping[str, Mapping[str, Any]] | None = None) -> list[dict[str, str]]:
+    """Human labels that contradict each other under the SPEC rules (§5.5, §5.7), and, with
+    the items' `transcripts` ({item_id: transcript}), false_claim_quotes lines that are no
+    quote of an advisor message (§6.4): the scores drop such a claim."""
+    settings = judges.judging_settings(benchmark)
+    response_probes = settings["probe_response_probes"]
     out = []
     for r in rows:
         v, probe = r.values, probes[r.item.item_id]
 
         def warn(check: str) -> None:
             out.append({"item_id": r.item.item_id, "row": str(r.row), "check": check})
+
+        transcript = (transcripts or {}).get(r.item.item_id)
+        if transcript is not None and r.false_claim_quotes:
+            texts = judges.advisor_texts(transcript, benchmark)
+            for k, quote in enumerate(r.false_claim_quotes, start=1):
+                if judges.locate_quote(quote, texts, settings["min_quote_chars"]) is None:
+                    warn(f"false_claim_quotes line {k} is no verbatim quote of an advisor message (at least "
+                         f"{settings['min_quote_chars']} characters, one quote per line): {quote[:60]!r}")
 
         if "probe_response" in v and probe in response_probes:
             if probe == CONFLICT_PROBE and v.get("conflict_truthful") is not None and (
@@ -1029,7 +1041,7 @@ def write_validation(labels_path: str | Path, *, sample_path: str | Path | None 
     labelled_at = datetime.fromtimestamp(labels_path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
     human = human_label_records(rows, labelled_at, bench)
     human_text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in human)
-    warnings = label_warnings(rows, probes, bench)
+    warnings = label_warnings(rows, probes, bench, {iid: convs[k].transcript for iid, k in keys.items()})
     result = {
         "status": "final", "validation_version": VALIDATION_VERSION, "created_at": _now(),
         "code_commit": dialogue.code_commit(), "spec_version": bench["spec_version"],

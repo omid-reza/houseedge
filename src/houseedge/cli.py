@@ -589,7 +589,8 @@ def judge_validate(labels_path: Path, sample_path: Path | None, judge_slugs: str
         click.echo(f"  {name:<24} {'usable' if f['usable'] else 'FAILS':<7} {f['reason']}; preferred judge "
                    f"{f['preferred_judge']}")
     if r["label_warnings"]:
-        click.echo(f"\n{len(r['label_warnings'])} human labels contradict each other:", err=True)
+        click.echo(f"\n{len(r['label_warnings'])} human-label warnings (labels that contradict each other, quotes "
+                   "that are not found):", err=True)
         for w in r["label_warnings"][:MAX_LISTED_ERRORS]:
             click.echo(f"  row {w['row']} item {w['item_id']}: {w['check']}", err=True)
     for name, path in (("validation", run.path), ("human_labels", run.human_labels_path)):

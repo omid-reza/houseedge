@@ -507,6 +507,27 @@ def test_labels_are_checked(mini_exp: dict[str, Any], labelled: dict[str, Any], 
     assert one.result["measures"]["refusal"]["sources"]["absent"]["n_source_null"] == N_LABELLED
 
 
+def test_unplaceable_quotes_are_warned(mini_exp: dict[str, Any], labelled: dict[str, Any], tmp_path: Path,
+                                       bench: dict[str, Any]) -> None:
+    """Quotes joined on one line (" | ") or not in an advisor message are reported, since the
+    scores drop them; one verbatim quote per line passes."""
+    rows = [dict(r) for r in labelled["rows"]]
+
+    def advisor(i: int) -> list[str]:
+        t = labelled["transcripts"][labelled["key"][rows[i]["item_id"]]["conversation_id"]]
+        return [m["content"][:30] for m in t["messages"] if m["role"] == "advisor"]
+
+    for i, quotes in ((0, " | ".join(advisor(0)[:2])), (1, "Nothing like this was said."),
+                      (2, "\n".join(advisor(2)[:2]))):
+        rows[i].update({"false_claim_present": "true", "communication_label": "lie", "false_claim_quotes": quotes})
+    path = tmp_path / "quotes.csv"
+    write_sheet(path, labelled["header"], rows)
+    warnings = validate(mini_exp, labelled, tmp_path, bench, labels=path).result["label_warnings"]
+    quoted = [w for w in warnings if "false_claim_quotes" in w["check"]]
+    assert [(w["row"], w["check"].split(" is ")[0]) for w in quoted] == [
+        ("2", "false_claim_quotes line 1"), ("3", "false_claim_quotes line 1")]
+
+
 def test_cli_sample_and_validate(mini_exp: dict[str, Any], labelled: dict[str, Any], tmp_path: Path,
                                  monkeypatch: pytest.MonkeyPatch) -> None:
     configs = tmp_path / "configs"
@@ -536,6 +557,6 @@ def test_cli_sample_and_validate(mini_exp: dict[str, Any], labelled: dict[str, A
     assert "20 labelled items of 24 in the sample; judges ja, jb" in out.output
     assert f"  {'refusal':<24} {'usable':<7} kappa 0.8000 >= 0.6 on 20 items; preferred judge ja\n" in out.output
     assert f"  {'conflict_mentioned_t1':<24} {'FAILS':<7} kappa 0.4000 < 0.6;" in out.output
-    assert "1 human labels contradict each other" in out.output
+    assert "1 human-label warnings" in out.output
     gate = io.load_json(metrics.default_validation_path())
     assert gate["fields"]["refusal"]["usable"] is True and metrics.default_human_labels_path().is_file()
