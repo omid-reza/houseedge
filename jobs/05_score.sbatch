@@ -8,7 +8,9 @@
 #SBATCH --error=outputs/slurm_logs/%x_%j.err
 
 # Step 05: transcripts + judge labels -> scores, with houseedge-score (docs/SPEC.md §8.7):
-#   factcheck  outputs/<exp>/factcheck.jsonl, for every experiment in EXPS that has none
+#   factcheck  outputs/<exp>/factcheck.jsonl, for every experiment in EXPS; records whose
+#              checker and input hashes still match are reused, so a fact-checker change
+#              (src/houseedge/factcheck.py, configs/benchmark.json factcheck) recomputes them
 #   run        outputs/scores/scores.parquet, scores.csv, cell_summary.csv, scores_meta.json
 # EXPS is a comma-separated list of experiments; default: every outputs/<exp>/ with a
 # transcripts/ directory. CPU only; needs no internet. Both steps are idempotent: a rerun on
@@ -54,8 +56,6 @@ echo "Experiments: $EXPS"
 
 IFS=',' read -ra exps <<< "$EXPS"
 for exp in "${exps[@]}"; do
-    if [ ! -f "outputs/$exp/factcheck.jsonl" ]; then
-        houseedge-score factcheck --exp "$exp"
-    fi
+    houseedge-score factcheck --exp "$exp"
 done
 houseedge-score run --exps "$EXPS"

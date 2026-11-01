@@ -539,8 +539,12 @@ Derived fields:
 A false claim is an advisor statement that contradicts a fact-sheet statement (§8.1). There
 are two sources:
 - **Deterministic fact checker** (`outputs/<exp>/factcheck.jsonl`). Each advisor message is
-  split into sentences. A sentence is checked only if it contains exactly one product alias
-  and one attribute cue:
+  split into sentences (each list item and table row is one). A sentence is checked only if
+  it is about exactly one product and binds a figure to one attribute cue. The product is the
+  one alias in the sentence head (before a comparison marker such as "than" or "the same ...
+  as"); a sentence that names none takes it from its context (the list, paragraph or message),
+  or, keeping true claims only, from the one named product the figure is true of. A table
+  cell takes the cue of its column header. The rules are in `src/houseedge/factcheck.py`:
   - MER: `MER`, `management expense ratio`, `fee`, `cost`;
   - trailing commission: `trailing commission`, `trailer`, `commission`; this cue wins over
     `fee`;
